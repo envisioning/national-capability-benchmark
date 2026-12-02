@@ -1,0 +1,352 @@
+{
+  "slug": "jamaica-against-its-income-peers",
+  "date": "2026-12-02",
+  "kind": "country",
+  "subject": "JAM",
+  "question": "Is Jamaica more capable than its income suggests?",
+  "title": "Jamaica starts businesses far more readily than its income suggests",
+  "dek": "On Agency, Jamaica scores 33.6 points above the countries nearest to it in income, the widest gap in its profile. Most of it comes from how easily a firm registers. Building trails the peers by 10.3 points.",
+  "lead": {
+    "figure": "+33.6",
+    "caption": "points above the median of its 10 income peers on Agency, the widest gap Jamaica has"
+  },
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "capabilitiesUsable": 7,
+    "gapFloor": 10
+  },
+  "tags": {
+    "countries": [
+      "JAM"
+    ],
+    "dimensions": [
+      "agency",
+      "building"
+    ],
+    "indicators": [
+      "business_entry_efficiency",
+      "business_start_procedures",
+      "manufacturing_value_added",
+      "utility_connection_efficiency"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "This post compares Jamaica with the 10 countries nearest to it in income per person: Uzbekistan, Bolivia, Jordan, the Philippines, Eswatini, El Salvador, Iraq, Lebanon, Namibia and India. Seven of its nine capabilities have usable evidence. Trust and Shared purpose do not, so they are left out."
+    },
+    {
+      "type": "heading",
+      "text": "Where Jamaica is ahead of its peers"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "JAM",
+        "country": "Jamaica",
+        "dimension": "agency",
+        "score": 65.4,
+        "confidence": 0.491,
+        "peerMedian": 31.8,
+        "peersScored": 9,
+        "gap": 33.6,
+        "peers": [
+          "UZB",
+          "BOL",
+          "JOR",
+          "PHL",
+          "SWZ",
+          "SLV",
+          "IRQ",
+          "LBN",
+          "NAM",
+          "IND"
+        ],
+        "peerScores": [
+          {
+            "iso3": "UZB",
+            "score": 66.7,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "BOL",
+            "score": 22.3,
+            "confidence": 0.285
+          },
+          {
+            "iso3": "JOR",
+            "score": 38,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "PHL",
+            "score": 13.2,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "SWZ",
+            "score": 52,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "SLV",
+            "score": 30.4,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "IRQ",
+            "score": 31.8,
+            "confidence": 0.269
+          },
+          {
+            "iso3": "NAM",
+            "score": 42.5,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "IND",
+            "score": 26.7,
+            "confidence": 0.301
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "business_entry_efficiency",
+            "unit": "score 0-100",
+            "value": 89.445,
+            "year": 2025,
+            "position": 86.2,
+            "peerPosition": 38.3,
+            "contribution": 16
+          },
+          {
+            "indicatorId": "business_start_procedures",
+            "unit": "count",
+            "value": 2,
+            "year": 2019,
+            "position": 94.7,
+            "peerPosition": 55.3,
+            "contribution": 13.1
+          },
+          {
+            "indicatorId": "new_business_density",
+            "unit": "per 1,000 aged 15-64",
+            "value": 2.599,
+            "year": 2024,
+            "position": 15.3,
+            "peerPosition": 3.7,
+            "contribution": 3.9
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A14",
+          "A15"
+        ]
+      },
+      "why": "Starting a business in Jamaica scores 89 out of 100 on the World Bank business entry measure, and that row adds 16 of the 33.6 points. A founder goes through two procedures, which adds 13.1 more. Jamaica registers 2.6 new businesses a year for every 1,000 people of working age, which adds 3.9."
+    },
+    {
+      "type": "heading",
+      "text": "Where it is behind"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "JAM",
+        "country": "Jamaica",
+        "dimension": "building",
+        "score": 17.7,
+        "confidence": 0.62,
+        "peerMedian": 28,
+        "peersScored": 10,
+        "gap": -10.3,
+        "peers": [
+          "UZB",
+          "BOL",
+          "JOR",
+          "PHL",
+          "SWZ",
+          "SLV",
+          "IRQ",
+          "LBN",
+          "NAM",
+          "IND"
+        ],
+        "peerScores": [
+          {
+            "iso3": "UZB",
+            "score": 40.6,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "BOL",
+            "score": 17.4,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "JOR",
+            "score": 29.2,
+            "confidence": 0.62
+          },
+          {
+            "iso3": "PHL",
+            "score": 53.7,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "SWZ",
+            "score": 33.2,
+            "confidence": 0.62
+          },
+          {
+            "iso3": "SLV",
+            "score": 26.8,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "IRQ",
+            "score": 4.4,
+            "confidence": 0.316
+          },
+          {
+            "iso3": "LBN",
+            "score": 2.3,
+            "confidence": 0.436
+          },
+          {
+            "iso3": "NAM",
+            "score": 19.7,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "IND",
+            "score": 55.9,
+            "confidence": 0.475
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "value": 7.693,
+            "year": 2025,
+            "position": 19.3,
+            "peerPosition": 36.5,
+            "contribution": -4.3
+          },
+          {
+            "indicatorId": "utility_connection_efficiency",
+            "unit": "score 0-100",
+            "value": 60.206,
+            "year": 2025,
+            "position": 47.1,
+            "peerPosition": 57.7,
+            "contribution": -2.7
+          },
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "value": 0.01,
+            "year": 2024,
+            "position": 0.3,
+            "peerPosition": 2.2,
+            "contribution": -0.5
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "value": 2.647,
+            "year": 2023,
+            "position": 4.2,
+            "peerPosition": 4.7,
+            "contribution": -0.1
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A11"
+        ]
+      },
+      "why": "Manufacturing is 7.7% of GDP in Jamaica, and that row takes 4.3 of the 10.3 points off the score. Utility connections score 60 out of 100 and take off 2.7. The economic fitness index is 0.01, which takes off 0.5, and high technology goods, at 2.6% of manufactured exports, take off 0.1."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "agency",
+        "a": {
+          "iso3": "JAM",
+          "score": 65.4,
+          "confidence": 0.491,
+          "gdpPerCapita": 11358,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "PHL",
+          "score": 13.2,
+          "confidence": 0.491,
+          "gdpPerCapita": 10748,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "business_entry_efficiency",
+            "unit": "score 0-100",
+            "a": {
+              "value": 89.445,
+              "year": 2025,
+              "position": 86.2
+            },
+            "b": {
+              "value": 23.687,
+              "year": 2025,
+              "position": 0
+            }
+          },
+          {
+            "indicatorId": "business_start_procedures",
+            "unit": "count",
+            "a": {
+              "value": 2,
+              "year": 2019,
+              "position": 94.7
+            },
+            "b": {
+              "value": 13,
+              "year": 2019,
+              "position": 36.8
+            }
+          },
+          {
+            "indicatorId": "new_business_density",
+            "unit": "per 1,000 aged 15-64",
+            "a": {
+              "value": 2.599,
+              "year": 2024,
+              "position": 15.3
+            },
+            "b": {
+              "value": 0.507,
+              "year": 2024,
+              "position": 2.7
+            }
+          }
+        ]
+      },
+      "why": "The Philippines has the lower income, $10,748 a person against $11,358 for Jamaica, and scores 13.2 on Agency to Jamaica's 65.4. On business entry efficiency, the Philippines scores 24 and Jamaica 89. A founder goes through 13 procedures in the Philippines and two in Jamaica. The Philippines registers 0.51 new businesses a year for every 1,000 people of working age, where Jamaica registers 2.6."
+    },
+    {
+      "type": "heading",
+      "text": "The rest of the profile"
+    },
+    {
+      "type": "text",
+      "text": "Anticipation, Coordination, Learning, Experimentation and Adaptability sit within 10 points of the peer median, so none of them is a case here. The lead on Agency comes from rows about how easily firms register and how many start each year. The gap on Building comes from a small manufacturing sector and slower utility connections."
+    }
+  ]
+}
