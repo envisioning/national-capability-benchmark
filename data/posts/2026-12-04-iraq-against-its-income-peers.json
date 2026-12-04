@@ -1,0 +1,452 @@
+{
+  "slug": "iraq-against-its-income-peers",
+  "date": "2026-12-04",
+  "kind": "country",
+  "subject": "IRQ",
+  "question": "Is Iraq more capable than its income suggests?",
+  "title": "Iraq trails its income peers on every capability with usable evidence",
+  "dek": "On Adaptability, Iraq scores 32.8 points below the countries nearest to it in income, the widest gap in its profile. A concentrated export basket and high unemployment carry it. Anticipation and Learning also trail, and no capability leads.",
+  "lead": {
+    "figure": "-32.8",
+    "caption": "points below the median of its 10 income peers on Adaptability, the widest gap Iraq has"
+  },
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "capabilitiesUsable": 3,
+    "gapFloor": 10
+  },
+  "tags": {
+    "countries": [
+      "IRQ"
+    ],
+    "dimensions": [
+      "adaptability",
+      "anticipation",
+      "learning"
+    ],
+    "indicators": [
+      "export_diversification",
+      "unemployment_rate",
+      "statistical_performance",
+      "sci_articles_per_million",
+      "research_citation_impact",
+      "firm_training_incidence"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "This post compares Iraq with the 10 countries nearest to it in income per person: El Salvador, Uzbekistan, Guatemala, Tunisia, Jamaica, Bolivia, South Africa, Jordan, the Philippines and Eswatini. Only three of its nine capabilities have usable evidence. Agency, Coordination, Trust, Experimentation, Building and Shared purpose do not, so they are left out."
+    },
+    {
+      "type": "heading",
+      "text": "Where Iraq is behind its peers"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "IRQ",
+        "country": "Iraq",
+        "dimension": "adaptability",
+        "score": 25.9,
+        "confidence": 0.579,
+        "peerMedian": 58.7,
+        "peersScored": 10,
+        "gap": -32.8,
+        "peers": [
+          "SLV",
+          "UZB",
+          "GTM",
+          "TUN",
+          "JAM",
+          "BOL",
+          "ZAF",
+          "JOR",
+          "PHL",
+          "SWZ"
+        ],
+        "peerScores": [
+          {
+            "iso3": "SLV",
+            "score": 64.1,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "UZB",
+            "score": 82.4,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "GTM",
+            "score": 74.6,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "TUN",
+            "score": 45.7,
+            "confidence": 0.579
+          },
+          {
+            "iso3": "JAM",
+            "score": 53.2,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "BOL",
+            "score": 65,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "ZAF",
+            "score": 37.8,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "JOR",
+            "score": 47.6,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "PHL",
+            "score": 71.4,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "SWZ",
+            "score": 29.4,
+            "confidence": 0.617
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "value": 0.821,
+            "year": 2025,
+            "position": 2,
+            "peerPosition": 77.6,
+            "contribution": -18.9
+          },
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "value": 15.485,
+            "year": 2025,
+            "position": 25.5,
+            "peerPosition": 83.9,
+            "contribution": -14.6
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "value": 0.4,
+            "year": 2024,
+            "position": 4.5,
+            "peerPosition": 32,
+            "contribution": -6.9
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "value": 31.3,
+            "year": 2021,
+            "position": 71.5,
+            "peerPosition": 55.4,
+            "contribution": 4
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Iraq's exports are highly concentrated, at 0.821 on an index where lower is more diversified, and that row takes 18.9 of the 32.8 points off the score. Unemployment is 15.5% of the labour force and takes off 14.6. Of the products Iraq did not export competitively at the start of the period, it now exports 0.4% competitively, which takes off 6.9. Of the unemployed, 31.3% have been out of work for a year or more, a better position than the peers hold, and that row adds four points back."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "IRQ",
+        "country": "Iraq",
+        "dimension": "anticipation",
+        "score": 20.8,
+        "confidence": 0.455,
+        "peerMedian": 38.9,
+        "peersScored": 10,
+        "gap": -18.1,
+        "peers": [
+          "SLV",
+          "UZB",
+          "GTM",
+          "TUN",
+          "JAM",
+          "BOL",
+          "ZAF",
+          "JOR",
+          "PHL",
+          "SWZ"
+        ],
+        "peerScores": [
+          {
+            "iso3": "SLV",
+            "score": 31.8,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "UZB",
+            "score": 41,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "GTM",
+            "score": 36.7,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "TUN",
+            "score": 41.7,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "JAM",
+            "score": 32.4,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "BOL",
+            "score": 28.7,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "ZAF",
+            "score": 42.9,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "JOR",
+            "score": 45.2,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "PHL",
+            "score": 41.5,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "SWZ",
+            "score": 20.5,
+            "confidence": 0.455
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "statistical_performance",
+            "unit": "index 0-100",
+            "value": 53.983,
+            "year": 2024,
+            "position": 27.5,
+            "peerPosition": 69.3,
+            "contribution": -20.9
+          },
+          {
+            "indicatorId": "sci_articles_per_million",
+            "unit": "articles per million people",
+            "value": 371.036,
+            "year": 2023,
+            "position": 14.1,
+            "peerPosition": 1.8,
+            "contribution": 6.1
+          }
+        ],
+        "rowsCounted": 2,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "One row carries this gap. Iraq scores 54 out of 100 on the World Bank statistical performance index, and that row takes 20.9 points off the score, more than the whole gap of 18.1. Researchers in Iraq publish 371 scientific articles a year per million people, above the peer median, which adds 6.1 back."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "IRQ",
+        "country": "Iraq",
+        "dimension": "learning",
+        "score": 18.7,
+        "confidence": 0.516,
+        "peerMedian": 35.5,
+        "peersScored": 10,
+        "gap": -16.8,
+        "peers": [
+          "SLV",
+          "UZB",
+          "GTM",
+          "TUN",
+          "JAM",
+          "BOL",
+          "ZAF",
+          "JOR",
+          "PHL",
+          "SWZ"
+        ],
+        "peerScores": [
+          {
+            "iso3": "SLV",
+            "score": 31.4,
+            "confidence": 0.535
+          },
+          {
+            "iso3": "UZB",
+            "score": 28.2,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "GTM",
+            "score": 50.5,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "TUN",
+            "score": 35,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "JAM",
+            "score": 39.7,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "BOL",
+            "score": 35.9,
+            "confidence": 0.394
+          },
+          {
+            "iso3": "ZAF",
+            "score": 34,
+            "confidence": 0.477
+          },
+          {
+            "iso3": "JOR",
+            "score": 51,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "PHL",
+            "score": 44.6,
+            "confidence": 0.535
+          },
+          {
+            "iso3": "SWZ",
+            "score": 32.2,
+            "confidence": 0.554
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "research_citation_impact",
+            "unit": "ratio to world average",
+            "value": 0.507,
+            "year": 2021,
+            "position": 18.1,
+            "peerPosition": 39.6,
+            "contribution": -7.2
+          },
+          {
+            "indicatorId": "firm_training_incidence",
+            "unit": "% of firms",
+            "value": 16.757,
+            "year": 2022,
+            "position": 18.2,
+            "peerPosition": 37.3,
+            "contribution": -6.4
+          },
+          {
+            "indicatorId": "human_capital_index",
+            "unit": "index 0-1",
+            "value": 0.408,
+            "year": 2020,
+            "position": 19.7,
+            "peerPosition": 38.3,
+            "contribution": -6.2
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A7"
+        ]
+      },
+      "why": "Research from Iraq is cited at 0.51 of the world average, and that row takes 7.2 of the 16.8 points off the score. In Iraq, 16.8% of firms offer formal training, which takes off 6.4. The Human Capital Index, at 0.41, takes off 6.2."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "adaptability",
+        "a": {
+          "iso3": "IRQ",
+          "score": 25.9,
+          "confidence": 0.579,
+          "gdpPerCapita": 12192,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "UZB",
+          "score": 82.4,
+          "confidence": 0.459,
+          "gdpPerCapita": 11623,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "a": {
+              "value": 0.4,
+              "year": 2024,
+              "position": 4.5
+            },
+            "b": {
+              "value": 8.96,
+              "year": 2024,
+              "position": 100
+            }
+          },
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "a": {
+              "value": 0.821,
+              "year": 2025,
+              "position": 2
+            },
+            "b": {
+              "value": 0.319,
+              "year": 2025,
+              "position": 66.6
+            }
+          },
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "a": {
+              "value": 15.485,
+              "year": 2025,
+              "position": 25.5
+            },
+            "b": {
+              "value": 4.622,
+              "year": 2025,
+              "position": 80.5
+            }
+          }
+        ]
+      },
+      "why": "Uzbekistan has the lower income, $11,623 a person against $12,192 for Iraq, and scores 82.4 on Adaptability to Iraq's 25.9. Uzbekistan now exports 8.96% of the products it did not export competitively at the start of the period, and Iraq 0.4%. Uzbekistan's exports score 0.319 on the concentration index and Iraq's 0.821. Unemployment is 4.6% of the labour force in Uzbekistan and 15.5% in Iraq."
+    },
+    {
+      "type": "heading",
+      "text": "The rest of the profile"
+    },
+    {
+      "type": "text",
+      "text": "None of Iraq's three usable capabilities sits within 10 points of the peer median, and none is ahead of it. The widest shortfall, on Adaptability, comes from a narrow export basket and high unemployment. The other two come from the statistical system, how often Iraq's research is cited, how many firms train their staff and the Human Capital Index."
+    }
+  ]
+}
