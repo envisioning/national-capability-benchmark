@@ -1,7 +1,4 @@
-import { existsSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
-import { readdir } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import { listRepoDir, readRepoText } from './files'
 import {
   attachGlobalInstitutions,
   ChallengeRecord,
@@ -20,7 +17,6 @@ import {
   VelocityFile as VelocityFileSchema,
   PostFile as PostFileSchema,
 } from '@ncb/core'
-import { DATA_DIR } from '@ncb/core/node'
 import type {
   CountryResult,
   InstitutionNetwork,
@@ -40,52 +36,38 @@ import type {
 } from '@ncb/core'
 
 /**
- * Where the scored output lives, decided once at startup.
- *
- * Locally `@ncb/core` resolves it from its own position in the workspace. A
- * deployment can lay the files out differently: the package may be copied
- * rather than linked, and the working directory is the app rather than the
- * repository. So the candidates are tried in order and the first one that has
- * an index wins, which makes this work the same way on a laptop and on a
- * server without either of them being a special case.
+ * Every path is relative to the repository root and read through
+ * `./files`, which reads the disk on Node and the static assets on the
+ * Cloudflare Worker. The list of files a deployment ships is
+ * `runtime-files.mjs`.
  */
-export const DATA_ROOT = ((): string => {
-  const candidates = [
-    DATA_DIR,
-    resolve(process.cwd(), 'data'),
-    resolve(process.cwd(), '../../data'),
-    resolve(dirname(process.cwd()), 'data'),
-  ]
-  return candidates.find((c) => existsSync(resolve(c, 'out/index.json'))) ?? DATA_DIR
-})()
-
 const PATHS = {
-  index: resolve(DATA_ROOT, 'out/index.json'),
-  diagnostics: resolve(DATA_ROOT, 'out/diagnostics.json'),
-  delphiApplied: resolve(DATA_ROOT, 'out/delphi-applied.json'),
-  evidence: resolve(DATA_ROOT, 'evidence/records.json'),
-  disputes: resolve(DATA_ROOT, 'disputes'),
-  country: (iso3: string) => resolve(DATA_ROOT, 'out/countries', `${iso3.toUpperCase()}.json`),
-  indicator: (id: string) => resolve(DATA_ROOT, 'out/indicators', `${id}.json`),
-  institutions: (iso3: string) =>
-    resolve(DATA_ROOT, 'institutions', `${iso3.toUpperCase()}.json`),
-  institutionsGlobal: resolve(DATA_ROOT, 'institutions', 'global.json'),
+  index: 'data/out/index.json',
+  diagnostics: 'data/out/diagnostics.json',
+  delphiApplied: 'data/out/delphi-applied.json',
+  evidence: 'data/evidence/records.json',
+  disputes: 'data/disputes',
+  country: (iso3: string) => `data/out/countries/${iso3.toUpperCase()}.json`,
+  indicator: (id: string) => `data/out/indicators/${id}.json`,
+  institutions: (iso3: string) => `data/institutions/${iso3.toUpperCase()}.json`,
+  institutionsGlobal: 'data/institutions/global.json',
   institutionExplorer: (iso3: string, lang: string) =>
-    resolve(DATA_ROOT, 'out/institutions', `${iso3.toUpperCase()}.${lang}.json`),
+    `data/out/institutions/${iso3.toUpperCase()}.${lang}.json`,
   subnational: (iso3: string, indicatorId: string) =>
-    resolve(DATA_ROOT, 'out/subnational', iso3.toUpperCase(), `${indicatorId}.json`),
-  velocity: resolve(DATA_ROOT, 'out/velocity.json'),
-  leverage: resolve(DATA_ROOT, 'out/leverage.json'),
-  residual: resolve(DATA_ROOT, 'out/residual.json'),
-  factorHistory: resolve(DATA_ROOT, 'out/factor-history.json'),
-  historyIndex: resolve(DATA_ROOT, 'out/history/index.json'),
-  history: (iso3: string) => resolve(DATA_ROOT, 'out/history', `${iso3.toUpperCase()}.json`),
-  posts: resolve(DATA_ROOT, 'posts'),
+    `data/out/subnational/${iso3.toUpperCase()}/${indicatorId}.json`,
+  velocity: 'data/out/velocity.json',
+  leverage: 'data/out/leverage.json',
+  residual: 'data/out/residual.json',
+  factorHistory: 'data/out/factor-history.json',
+  historyDir: 'data/out/history',
+  historyIndex: 'data/out/history/index.json',
+  history: (iso3: string) => `data/out/history/${iso3.toUpperCase()}.json`,
+  posts: 'data/posts',
 }
 
 async function readJson<T>(path: string): Promise<T | null> {
   try {
-    return JSON.parse(await readFile(path, 'utf8')) as T
+    return JSON.parse(await readRepoText(path)) as T
   } catch {
     return null
   }
@@ -150,8 +132,7 @@ export async function loadHistory(iso3: string): Promise<HistoryCountryFileSchem
 
 /** Every country's reconstructed history, for the cohort page. See D178. */
 export async function loadAllHistories(): Promise<HistoryCountryFileSchema[]> {
-  const dir = dirname(PATHS.historyIndex)
-  const names = await readdir(dir).catch(() => [] as string[])
+  const names = await listRepoDir(PATHS.historyDir).catch(() => [] as string[])
   const files = await Promise.all(
     names
       .filter((n) => /^[A-Z]{3}\.json$/.test(n))
@@ -220,7 +201,7 @@ export async function loadEvidence(): Promise<EvidenceRecord[]> {
 export async function loadDisputes(): Promise<ChallengeRecordType[]> {
   let names: string[]
   try {
-    names = (await readdir(PATHS.disputes)).filter((name) => /^\d{4}-\d{2}-\d{2}\.jsonl$/.test(name))
+    names = (await listRepoDir(PATHS.disputes)).filter((name) => /^\d{4}-\d{2}-\d{2}\.jsonl$/.test(name))
   } catch {
     return []
   }
@@ -228,7 +209,7 @@ export async function loadDisputes(): Promise<ChallengeRecordType[]> {
   const files = await Promise.all(
     names.sort().map(async (name) => {
       try {
-        return await readFile(resolve(PATHS.disputes, name), 'utf8')
+        return await readRepoText(`${PATHS.disputes}/${name}`)
       } catch {
         return ''
       }
@@ -271,7 +252,7 @@ export async function loadInstitutionNetwork(
 
   let text: string
   try {
-    text = await readFile(path, 'utf8')
+    text = await readRepoText(path)
   } catch (error) {
     const code =
       typeof error === 'object' && error !== null && 'code' in error
@@ -326,7 +307,7 @@ export async function loadInstitutionNetwork(
    * malformed country file does. See D107. */
   let ledgerText: string | null = null
   try {
-    ledgerText = await readFile(PATHS.institutionsGlobal, 'utf8')
+    ledgerText = await readRepoText(PATHS.institutionsGlobal)
   } catch (error) {
     const code =
       typeof error === 'object' && error !== null && 'code' in error
@@ -419,8 +400,7 @@ export async function loadSubnationalIndicator(
 
 /**
  * A file from the repository's docs directory, for pages that render an
- * internal document (the limits page). Resolved beside DATA_ROOT, so the same
- * candidates logic covers laptop and server layouts.
+ * internal document (the limits page).
  */
 /**
  * The two-page brief in one language, as `pnpm bench brief` wrote it from the
@@ -428,7 +408,7 @@ export async function loadSubnationalIndicator(
  */
 export async function loadBrief(lang: 'en' | 'pt-BR'): Promise<string | null> {
   try {
-    return await readFile(resolve(DATA_ROOT, 'out/brief', `brief.${lang}.md`), 'utf8')
+    return await readRepoText(`data/out/brief/brief.${lang}.md`)
   } catch {
     return null
   }
@@ -436,7 +416,7 @@ export async function loadBrief(lang: 'en' | 'pt-BR'): Promise<string | null> {
 
 export async function loadDoc(name: string): Promise<string | null> {
   try {
-    return await readFile(resolve(DATA_ROOT, '../docs', name), 'utf8')
+    return await readRepoText(`docs/${name}`)
   } catch {
     return null
   }
@@ -452,13 +432,13 @@ export const MISSING_DATA_HINT =
 export async function loadPosts(): Promise<PostFile[]> {
   let names: string[]
   try {
-    names = (await readdir(PATHS.posts)).filter((n) => n.endsWith('.json'))
+    names = (await listRepoDir(PATHS.posts)).filter((n) => n.endsWith('.json'))
   } catch {
     return []
   }
   const posts = await Promise.all(
     names.map(async (name) => {
-      const parsed = PostFileSchema.safeParse(await readJson(resolve(PATHS.posts, name)))
+      const parsed = PostFileSchema.safeParse(await readJson(`${PATHS.posts}/${name}`))
       return parsed.success ? parsed.data : null
     }),
   )

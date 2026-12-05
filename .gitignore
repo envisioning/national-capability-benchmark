@@ -12,3 +12,8 @@ data/observations/snapshots/
 .vercel
 .env*
 .claude/worktrees/
+# OpenNext Cloudflare build and wrangler state (apps/web)
+.open-next/
+.wrangler/
+.dev.vars*
+cloudflare-env.d.ts

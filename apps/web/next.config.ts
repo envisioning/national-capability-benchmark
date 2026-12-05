@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { RUNTIME_FILES } from './runtime-files.mjs'
 
 const config: NextConfig = {
   // @ncb/core is consumed as compiled output from packages/core/dist.
@@ -59,58 +60,13 @@ const config: NextConfig = {
   },
   // The viewer reads its data from data/out at request time, through paths the
   // bundler cannot see. Without this the deployed functions ship without the
-  // JSON and every page 500s. Observations are deliberately absent: 9 MB the
-  // viewer never opens.
+  // JSON and every page 500s. The list lives in runtime-files.mjs, which the
+  // Worker build also reads.
   outputFileTracingIncludes: {
     /* Both spellings on purpose. Whether these globs resolve against the app or
      * against the tracing root has changed between versions, and a miss is
      * silent: the pages render their empty state and nothing errors. */
-    '/**': [
-      '../../data/out/index.json',
-      '../../data/out/diagnostics.json',
-      '../../data/out/velocity.json',
-      '../../data/out/leverage.json',
-      '../../data/out/residual.json',
-      '../../data/out/factor-history.json',
-      '../../data/out/history/*.json',
-      '../../data/out/countries/*.json',
-      '../../data/out/agenda/*.json',
-      '../../data/out/indicators/*.json',
-      '../../data/out/subnational/*.json',
-      '../../data/out/subnational/*/*.json',
-      '../../data/out/institutions/*.json',
-      '../../data/evidence/*.json',
-      '../../data/posts/*.json',
-      '../../data/institutions/*.json',
-      '../../data/out/delphi-applied.json',
-      '../../data/out/brief/*.md',
-      '../../CHANGELOG.md',
-      '../../docs/KNOWN-ARTEFACTS.md',
-      '../../docs/DECISIONS.md',
-      'data/out/index.json',
-      'data/out/diagnostics.json',
-      'data/out/velocity.json',
-      'data/out/leverage.json',
-      'data/out/residual.json',
-      'data/out/factor-history.json',
-      'data/out/history/*.json',
-      'data/out/countries/*.json',
-      'data/out/agenda/*.json',
-      'data/out/indicators/*.json',
-      'data/out/subnational/*.json',
-      'data/out/subnational/*/*.json',
-      'data/out/institutions/*.json',
-      'data/evidence/*.json',
-      'data/posts/*.json',
-      'data/institutions/*.json',
-      'data/out/delphi-applied.json',
-      'data/out/brief/*.md',
-      'CHANGELOG.md',
-      'docs/KNOWN-ARTEFACTS.md',
-      'docs/DECISIONS.md',
-      // The static TTFs the OG cards read through process.cwd().
-      'src/app/fonts/*.ttf',
-    ],
+    '/**': RUNTIME_FILES.flatMap((glob) => [`../../${glob}`, glob]),
   },
 }
 

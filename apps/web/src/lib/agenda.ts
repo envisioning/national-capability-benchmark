@@ -1,7 +1,5 @@
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import type { CountryAgenda } from '@ncb/core'
-import { DATA_ROOT } from './data'
+import { readRepoText } from './files'
 
 /**
  * The computed capability agenda for one country, written by `pnpm bench
@@ -9,10 +7,7 @@ import { DATA_ROOT } from './data'
  */
 export async function loadAgenda(iso3: string): Promise<CountryAgenda | null> {
   try {
-    const raw = await readFile(
-      resolve(DATA_ROOT, 'out/agenda', `${iso3.toUpperCase()}.json`),
-      'utf8',
-    )
+    const raw = await readRepoText(`data/out/agenda/${iso3.toUpperCase()}.json`)
     return JSON.parse(raw) as CountryAgenda
   } catch {
     return null

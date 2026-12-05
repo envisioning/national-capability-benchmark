@@ -10,7 +10,10 @@
     "pretypecheck": "pnpm --dir ../.. changelog:check && pnpm --dir ../.. design:check",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cf:build": "node scripts/check-no-env.mjs && pnpm --filter @ncb/core build && NEXT_PUBLIC_SITE_URL=https://ncb.envisioning.com NEXT_PUBLIC_PLAUSIBLE_DOMAIN=ncb.envisioning.com opennextjs-cloudflare build && node scripts/copy-runtime-files.mjs",
+    "preview": "pnpm cf:build && opennextjs-cloudflare preview",
+    "deploy": "pnpm cf:build && opennextjs-cloudflare deploy"
   },
   "portless": {
     "name": "ncb",
@@ -20,7 +23,8 @@
   "dependencies": {
     "@envisioning/app": "^7.10.0",
     "@ncb/core": "workspace:*",
-    "next": "^16.4.2",
+    "@opennextjs/cloudflare": "^1.20.20",
+    "next": "^16.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -30,6 +34,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.0"
   }
 }

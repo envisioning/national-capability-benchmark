@@ -1,6 +1,4 @@
-import { appendFile, mkdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
-import { resolve } from 'node:path'
 import { NextResponse } from 'next/server'
 import {
   COUNTRIES,
@@ -9,7 +7,8 @@ import {
   DIMENSIONS,
   type Dimension,
 } from '@ncb/core'
-import { DATA_ROOT, loadCountry } from '@/lib/data'
+import { loadCountry } from '@/lib/data'
+import { appendRepoText } from '@/lib/files'
 import { objectionDetailHref } from '@/lib/links'
 
 export const runtime = 'nodejs'
@@ -65,13 +64,22 @@ export async function POST(
     status: 'submitted',
   })
 
-  const directory = resolve(DATA_ROOT, 'disputes')
-  await mkdir(directory, { recursive: true })
-  await appendFile(
-    resolve(directory, `${submittedAt.slice(0, 10)}.jsonl`),
-    `${JSON.stringify(record)}\n`,
-    'utf8',
-  )
+  /* The ledger is a file in the repository. A host with no writable disk
+   * (the Cloudflare Worker) cannot keep it, so it says so instead of
+   * pretending the record was stored. */
+  try {
+    await appendRepoText(
+      `data/disputes/${submittedAt.slice(0, 10)}.jsonl`,
+      `${JSON.stringify(record)}\n`,
+    )
+  } catch (error) {
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : ''
+    if (code === 'EROFS') {
+      return NextResponse.json({ error: 'submissions are not stored on this host' }, { status: 503 })
+    }
+    throw error
+  }
 
   return NextResponse.json(
     { id: record.id, href: objectionDetailHref(record.id) },

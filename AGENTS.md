@@ -623,8 +623,8 @@ port 3888. That entry starts Next directly and does not use the proxy.
 - `docs/KNOWN-ARTEFACTS.md` renders at `/limits` and `docs/DECISIONS.md` at
   `/decisions`, both through the markdown-subset renderer in
   `apps/web/src/lib/markdown.tsx`, and both files are listed in
-  `outputFileTracingIncludes`. A new doc rendered by a page needs the same
-  tracing entry, or the deployed page silently shows its empty state.
+  `apps/web/runtime-files.mjs`. A new doc rendered by a page needs the same
+  entry there, or the deployed page silently shows its empty state.
 - A decision's falsification clause is labelled `**Overturned by.**`. The
   `/objections` page lifts that clause out of every entry, so a differently
   named label drops the decision off the page and nothing errors. See D50.
@@ -712,6 +712,45 @@ you add a tool.
 
 ## Deployment
 
+### Cloudflare Worker (moving here, core#331)
+
+The viewer also deploys to the Cloudflare Worker `ncb` on the Envisioning
+account through the OpenNext Cloudflare adapter (`@opennextjs/cloudflare`):
+https://ncb.envisioning.workers.dev. ncb.envisioning.com moves to the Worker
+when its custom domain is added to `apps/web/wrangler.jsonc` and the Vercel
+DNS record is deleted (core#331 holds the rollback record). Until then Vercel,
+below, serves production.
+
+- Deploy: `pnpm --filter @ncb/web run deploy` from a clean clone. It builds
+  `@ncb/core`, runs the OpenNext build, copies the runtime files and runs
+  `wrangler deploy`. `pnpm --filter @ncb/web run preview` runs the same build
+  locally. `.github/workflows/deploy-worker.yml` deploys every push to `main`
+  once the repo has the secret `CLOUDFLARE_API_TOKEN` and the variable
+  `CF_DEPLOY=true`.
+- The build stops when a `.env`, `.env.local`, `.env.production` or
+  `.env.production.local` exists in `apps/web` or the repo root
+  (`apps/web/scripts/check-no-env.mjs`): the OpenNext build copies them into
+  the Worker. Secrets go in `wrangler secret`:
+  `apps/web/scripts/cf-secrets.sh <env-file>` copies the names it lists
+  without printing them. Non-secret vars are in `vars` in `wrangler.jsonc`;
+  the `NEXT_PUBLIC_*` values are also set at build time in the `cf:build`
+  script, because client code reads them then.
+- A Worker has no disk. `apps/web/runtime-files.mjs` lists every repository
+  file the viewer reads at request time. `next.config.ts` turns it into
+  `outputFileTracingIncludes` for Vercel, and
+  `apps/web/scripts/copy-runtime-files.mjs` copies the same files into the
+  Worker's static assets under `/_files/`, with a `manifest.json` of each
+  directory. Read every repository file through `apps/web/src/lib/files.ts`
+  (`readRepoText`, `readRepoBytes`, `listRepoDir`), never `node:fs`: it reads
+  the disk on Node and the ASSETS binding on the Worker. A new file a page
+  reads goes in `runtime-files.mjs`, or the page shows its empty state on
+  both hosts.
+- The objection ledger (`POST /api/challenge/...`) appends to
+  `data/disputes`. The Worker cannot write files, so there it answers 503.
+- The adapter needs Next >= 16.4.5. Bump Next and the adapter together.
+
+### Vercel
+
 The viewer deploys to Vercel under the `ev-io` scope, project
 `national-capability-benchmark`, with **Root Directory set to `apps/web`**. The
 build command is `pnpm --filter @ncb/core build && next build`, because the app
@@ -723,10 +762,11 @@ Two traps, both of which cost a failed deploy once:
   detected". The Next builder needs the directory holding the app's
   `package.json`, and `apps/web/vercel.json` is the config it reads.
 - The viewer loads its data from `data/out` at request time, through paths no
-  bundler can see. `outputFileTracingIncludes` in `apps/web/next.config.ts` lists
-  them, and `apps/web/src/lib/data.ts` resolves the data root by trying
-  candidates and taking the first with an index. A tracing miss is silent: every
-  page renders its empty state and nothing errors.
+  bundler can see. `outputFileTracingIncludes` in `apps/web/next.config.ts`
+  ships the files `apps/web/runtime-files.mjs` lists, and
+  `apps/web/src/lib/files.ts` resolves the repository root by trying
+  candidates and taking the first with an index. A tracing miss is silent:
+  every page renders its empty state and nothing errors.
 
 After every push to `main`, check that the production deploy went through:
 `gh api repos/envisioning/national-capability-benchmark/commits/<sha>/status`

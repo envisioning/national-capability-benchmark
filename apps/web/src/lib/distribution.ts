@@ -1,11 +1,9 @@
-import { readdir, readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { CHANGELOG_DOC, COUNTRIES, DIMENSIONS } from '@ncb/core'
 import type { CountryResult, Lang } from '@ncb/core'
-import { DATA_ROOT } from './data'
+import { listRepoDir, readRepoText } from './files'
 
-const AGENDA_DIR = resolve(DATA_ROOT, 'out/agenda')
-const CHANGELOG_PATH = resolve(DATA_ROOT, '..', CHANGELOG_DOC)
+const AGENDA_DIR = 'data/out/agenda'
+const CHANGELOG_PATH = CHANGELOG_DOC
 
 export type AgendaFeedEntry = {
   iso3: string
@@ -38,7 +36,7 @@ function firstParagraph(markdown: string): string {
 export async function loadAgendaFeedEntries(): Promise<AgendaFeedEntry[]> {
   let names: string[]
   try {
-    names = await readdir(AGENDA_DIR)
+    names = await listRepoDir(AGENDA_DIR)
   } catch {
     return []
   }
@@ -61,7 +59,7 @@ export async function loadAgendaFeedEntries(): Promise<AgendaFeedEntry[]> {
 
   return Promise.all(
     files.map(async ({ name, iso3, lang }) => {
-      const markdown = await readFile(resolve(AGENDA_DIR, name), 'utf8')
+      const markdown = await readRepoText(`${AGENDA_DIR}/${name}`)
       const heading = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim()
       const date = markdown.match(/^\*(?:Generated|Gerado|Generado el)\s+(\d{4}-\d{2}-\d{2})\*$/m)?.[1]
       const country = COUNTRIES.find((candidate) => candidate.iso3 === iso3)?.name ?? iso3
@@ -79,10 +77,7 @@ export async function loadAgendaFeedEntries(): Promise<AgendaFeedEntry[]> {
 /** Read the one human-curated changelog source used by the viewer and feed. */
 export async function loadChangelog(): Promise<string | null> {
   try {
-    /* The path leaves the data root, so Turbopack would trace the whole
-     * repository into the server bundle. outputFileTracingIncludes already
-     * ships CHANGELOG.md, so the call opts out of the static trace. */
-    return await readFile(/* turbopackIgnore: true */ CHANGELOG_PATH, 'utf8')
+    return await readRepoText(CHANGELOG_PATH)
   } catch {
     return null
   }
