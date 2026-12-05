@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ncb",
+  "account_id": "54d050b7dd845592a4fe69c53822e9be",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The build output, plus the data files under /_files/ that
+  // scripts/copy-runtime-files.mjs adds. src/lib/files.ts reads them through
+  // the binding.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ncb" }],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Non-secret runtime vars. The build sets the same NEXT_PUBLIC_* values
+  // (package.json "cf:build"), because client code reads them at build time.
+  // Secrets: see AGENTS.md ("Deployment").
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://ncb.envisioning.com",
+    "NEXT_PUBLIC_PLAUSIBLE_DOMAIN": "ncb.envisioning.com",
+    // Vercel set this system var; the front page's Dataset JSON-LD reads it.
+    "VERCEL_PROJECT_PRODUCTION_URL": "ncb.envisioning.com"
+  }
+}

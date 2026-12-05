@@ -1,7 +1,6 @@
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import type { ReactNode } from 'react'
 import { COUNTRY_ISO2, DIMENSIONS } from '@ncb/core'
+import { readRepoBytes } from '@/lib/files'
 import { radarAngle, radarPoint, measuredRadarPoints, type RadarGeometry } from './radarGeometry'
 
 export const OG_SIZE = { width: 1200, height: 630 } as const
@@ -38,7 +37,7 @@ export function radarToSvgPath(
   return points.length < 2 ? '' : `M ${points.map(([x, y]) => `${x} ${y}`).join(' L ')} Z`
 }
 
-const OG_FONT_DIR = resolve(process.cwd(), 'src/app/fonts')
+const OG_FONT_DIR = 'apps/web/src/app/fonts'
 
 /* Satori reads TTF, OTF and WOFF but neither the WOFF2 web fonts the pages use
  * nor a variable font, so the cards read static instances kept beside them:
@@ -55,7 +54,7 @@ export async function loadOgFonts() {
   return Promise.all(
     OG_FONT_FILES.map(async ({ file, name, weight }) => ({
       name,
-      data: await readFile(resolve(OG_FONT_DIR, file)),
+      data: await readRepoBytes(`${OG_FONT_DIR}/${file}`),
       weight,
       style: 'normal' as const,
     })),
