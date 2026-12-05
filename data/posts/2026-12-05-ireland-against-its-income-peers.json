@@ -1,0 +1,362 @@
+{
+  "slug": "ireland-against-its-income-peers",
+  "date": "2026-12-05",
+  "kind": "country",
+  "subject": "IRL",
+  "question": "Is Ireland more capable than its income suggests?",
+  "title": "Ireland leads its income peers on Building through manufacturing and high technology exports",
+  "dek": "On Building, Ireland scores 31.9 points above the countries nearest to it in income, the widest gap in its profile. Manufacturing and high technology exports carry most of it. Adaptability trails the peers by 12.4 points.",
+  "lead": {
+    "figure": "+31.9",
+    "caption": "points above the median of its 10 income peers on Building, the widest gap Ireland has"
+  },
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "capabilitiesUsable": 6,
+    "gapFloor": 10
+  },
+  "tags": {
+    "countries": [
+      "IRL"
+    ],
+    "dimensions": [
+      "building",
+      "adaptability"
+    ],
+    "indicators": [
+      "manufacturing_value_added",
+      "high_tech_exports_share",
+      "export_diversification",
+      "new_export_products_rate"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "This post compares Ireland with the 10 countries nearest to it in income per person: Singapore, Norway, Switzerland, the United States, Denmark, the Netherlands, the United Arab Emirates, Austria, Belgium and Sweden. Six of its nine capabilities have usable evidence. Trust, Experimentation and Shared purpose do not, so they are left out."
+    },
+    {
+      "type": "heading",
+      "text": "Where Ireland is ahead of its peers"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "IRL",
+        "country": "Ireland",
+        "dimension": "building",
+        "score": 79.7,
+        "confidence": 0.634,
+        "peerMedian": 47.8,
+        "peersScored": 10,
+        "gap": 31.9,
+        "peers": [
+          "SGP",
+          "NOR",
+          "CHE",
+          "USA",
+          "DNK",
+          "NLD",
+          "ARE",
+          "AUT",
+          "BEL",
+          "SWE"
+        ],
+        "peerScores": [
+          {
+            "iso3": "SGP",
+            "score": 79.2,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "NOR",
+            "score": 23.7,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "CHE",
+            "score": 67.6,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "USA",
+            "score": 62.4,
+            "confidence": 0.594
+          },
+          {
+            "iso3": "DNK",
+            "score": 42.9,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "NLD",
+            "score": 55.1,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "ARE",
+            "score": 22.5,
+            "confidence": 0.462
+          },
+          {
+            "iso3": "AUT",
+            "score": 42.5,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "BEL",
+            "score": 52.8,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "SWE",
+            "score": 40.4,
+            "confidence": 0.634
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "value": 33.925,
+            "year": 2025,
+            "position": 100,
+            "peerPosition": 32,
+            "contribution": 17
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "value": 53.518,
+            "year": 2024,
+            "position": 88.6,
+            "peerPosition": 35.8,
+            "contribution": 13.2
+          },
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "value": 2.271,
+            "year": 2024,
+            "position": 76.8,
+            "peerPosition": 61.9,
+            "contribution": 3.7
+          },
+          {
+            "indicatorId": "utility_connection_efficiency",
+            "unit": "score 0-100",
+            "value": 64.712,
+            "year": 2025,
+            "position": 53.4,
+            "peerPosition": 70.3,
+            "contribution": -4.2
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A11"
+        ]
+      },
+      "why": "Manufacturing is 33.9% of Ireland's GDP, and that row adds 17 of the 31.9 points. High technology goods are 53.5% of manufactured exports, which adds 13.2. Ireland scores 2.27 on the economic complexity index, which adds 3.7. Utility connections score 65 out of 100, below the peers, and take 4.2 points back."
+    },
+    {
+      "type": "heading",
+      "text": "Where it is behind"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "IRL",
+        "country": "Ireland",
+        "dimension": "adaptability",
+        "score": 59.9,
+        "confidence": 0.617,
+        "peerMedian": 72.3,
+        "peersScored": 10,
+        "gap": -12.4,
+        "peers": [
+          "SGP",
+          "NOR",
+          "CHE",
+          "USA",
+          "DNK",
+          "NLD",
+          "ARE",
+          "AUT",
+          "BEL",
+          "SWE"
+        ],
+        "peerScores": [
+          {
+            "iso3": "SGP",
+            "score": 72.1,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "NOR",
+            "score": 58.6,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "CHE",
+            "score": 55.2,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "USA",
+            "score": 72.4,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "DNK",
+            "score": 78.6,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "NLD",
+            "score": 81.6,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "ARE",
+            "score": 74,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "AUT",
+            "score": 75.4,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "BEL",
+            "score": 70.3,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "SWE",
+            "score": 68.5,
+            "confidence": 0.617
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "value": 0.33,
+            "year": 2025,
+            "position": 65.1,
+            "peerPosition": 93.9,
+            "contribution": -7.2
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "value": 1.27,
+            "year": 2024,
+            "position": 14.2,
+            "peerPosition": 38.3,
+            "contribution": -6
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "value": 23.4,
+            "year": 2025,
+            "position": 80,
+            "peerPosition": 87.1,
+            "contribution": -1.8
+          },
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "value": 4.632,
+            "year": 2025,
+            "position": 80.5,
+            "peerPosition": 79.9,
+            "contribution": 0.1
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Ireland's exports score 0.33 on a concentration index where lower is more diversified, and that row takes 7.2 of the 12.4 points off the score. Of the products Ireland did not export competitively at the start of the period, it now exports 1.27% competitively, which takes off six. Of the unemployed, 23.4% have been out of work for a year or more, which takes off 1.8. Unemployment, at 4.6% of the labour force, sits level with the peers and adds 0.1."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "building",
+        "a": {
+          "iso3": "IRL",
+          "score": 79.7,
+          "confidence": 0.634,
+          "gdpPerCapita": 131338,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "ARE",
+          "score": 22.5,
+          "confidence": 0.462,
+          "gdpPerCapita": 69702,
+          "incomeYear": 2024
+        },
+        "rows": [
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "a": {
+              "value": 33.925,
+              "year": 2025,
+              "position": 100
+            },
+            "b": {
+              "value": 9.374,
+              "year": 2024,
+              "position": 24.5
+            }
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "a": {
+              "value": 53.518,
+              "year": 2024,
+              "position": 88.6
+            },
+            "b": {
+              "value": 8.96,
+              "year": 2023,
+              "position": 14.7
+            }
+          },
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "a": {
+              "value": 2.271,
+              "year": 2024,
+              "position": 76.8
+            },
+            "b": {
+              "value": 0.839,
+              "year": 2024,
+              "position": 28.4
+            }
+          }
+        ]
+      },
+      "why": "The United Arab Emirates has the lower income, $69,702 a person against $131,338 for Ireland, and scores 22.5 on Building to Ireland's 79.7. Manufacturing is 33.9% of GDP in Ireland and 9.4% in the United Arab Emirates. High technology goods are 53.5% of Ireland's manufactured exports and 8.96% of the Emirates'. Ireland scores 2.27 on the economic complexity index and the Emirates 0.84."
+    },
+    {
+      "type": "heading",
+      "text": "The rest of the profile"
+    },
+    {
+      "type": "text",
+      "text": "Anticipation, Agency, Coordination and Learning sit within 10 points of the peer median, so none of them is a case here. Ireland's lead on Building comes from how much it manufactures and how much of that is high technology. Its gap on Adaptability comes from a concentrated export basket and few new export products."
+    }
+  ]
+}
