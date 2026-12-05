@@ -724,9 +724,9 @@ below, serves production.
 - Deploy: `pnpm --filter @ncb/web run deploy` from a clean clone. It builds
   `@ncb/core`, runs the OpenNext build, copies the runtime files and runs
   `wrangler deploy`. `pnpm --filter @ncb/web run preview` runs the same build
-  locally. `.github/workflows/deploy-worker.yml` deploys every push to `main`
-  once the repo has the secret `CLOUDFLARE_API_TOKEN` and the variable
-  `CF_DEPLOY=true`.
+  locally. `.github/workflows/deploy-worker.yml` deploys every push to `main`, one
+  deploy at a time, with the org secret `CLOUDFLARE_API_TOKEN` and the org
+  variable `CLOUDFLARE_ACCOUNT_ID`. `workflow_dispatch` on `main` redeploys.
 - The build stops when a `.env`, `.env.local`, `.env.production` or
   `.env.production.local` exists in `apps/web` or the repo root
   (`apps/web/scripts/check-no-env.mjs`): the OpenNext build copies them into
