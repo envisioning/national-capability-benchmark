@@ -1,0 +1,749 @@
+{
+  "slug": "coordination-follows-income-only-in-part",
+  "date": "2026-12-07",
+  "kind": "capability",
+  "subject": "coordination",
+  "question": "Do people and institutions need a rich country to work together?",
+  "title": "Coordination follows income only in part",
+  "dek": "Across 130 countries, Coordination correlates 0.44 with income per person. Each country that breaks the pattern does so on its own row: trade compliance for some, civil society or how closely spending follows the budget for others.",
+  "lead": {
+    "figure": "0.44",
+    "caption": "the correlation between Coordination and income per person across 130 countries"
+  },
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "incomeR": 0.44,
+    "incomeN": 130,
+    "scored": 58,
+    "level": 30,
+    "gapFloor": 10,
+    "hrvRowSum": 5.8,
+    "hrvPeerRowMean": 78.1,
+    "lvaRowSum": 6.6,
+    "lvaPeerRowMean": 76.4
+  },
+  "tags": {
+    "countries": [
+      "HRV",
+      "MDA",
+      "LVA",
+      "AGO",
+      "TUR",
+      "CMR"
+    ],
+    "dimensions": [
+      "coordination"
+    ],
+    "indicators": [
+      "trade_compliance_efficiency",
+      "budget_execution_fidelity",
+      "civil_society_strength"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Coordination asks how well independent actors organize around a shared goal. Today its score reads three rows: the World Bank's B-READY score for the time and cost firms report to meet export and import rules, how far government spending lands from the approved budget, and the V-Dem index of civil society participation."
+    },
+    {
+      "type": "text",
+      "text": "Across 130 countries, Coordination correlates 0.44 with income per person, so income explains only part of it. Of the 58 countries compared with the 10 nearest to them in income, 30 sit within 10 points of their peers' median. The cases below are the widest gaps on each side."
+    },
+    {
+      "type": "heading",
+      "text": "Ahead of their income peers"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "HRV",
+        "country": "Croatia",
+        "dimension": "coordination",
+        "score": 83.9,
+        "confidence": 0.453,
+        "peerMedian": 66.4,
+        "peersScored": 10,
+        "gap": 17.5,
+        "peers": [
+          "PRT",
+          "RUS",
+          "EST",
+          "POL",
+          "HUN",
+          "ROU",
+          "SVK",
+          "ISR",
+          "NZL",
+          "JPN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "PRT",
+            "score": 75.6,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "RUS",
+            "score": 50.3,
+            "confidence": 0.266
+          },
+          {
+            "iso3": "EST",
+            "score": 93.4,
+            "confidence": 0.44
+          },
+          {
+            "iso3": "POL",
+            "score": 79.8,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "HUN",
+            "score": 61.4,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "ROU",
+            "score": 81.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "SVK",
+            "score": 63.7,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "ISR",
+            "score": 69.1,
+            "confidence": 0.29
+          },
+          {
+            "iso3": "NZL",
+            "score": 61.8,
+            "confidence": 0.29
+          },
+          {
+            "iso3": "JPN",
+            "score": 59.7,
+            "confidence": 0.266
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "trade_compliance_efficiency",
+            "unit": "score 0-100",
+            "value": 88.216,
+            "year": 2025,
+            "position": 94.2,
+            "peerPosition": 82.8,
+            "contribution": 3.8
+          },
+          {
+            "indicatorId": "budget_execution_fidelity",
+            "unit": "percentage points from approved budget",
+            "value": 5.2,
+            "year": 2022,
+            "position": 89.1,
+            "peerPosition": 85.5,
+            "contribution": 1.2
+          },
+          {
+            "indicatorId": "civil_society_strength",
+            "unit": "index 0-1",
+            "value": 0.694,
+            "year": 2025,
+            "position": 68.3,
+            "peerPosition": 65.9,
+            "contribution": 0.8
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A3",
+          "A6",
+          "A12"
+        ]
+      },
+      "why": "Croatia sits above its peers on all three rows, by a little on each. Firms rate its trade compliance 88 out of 100, which adds 3.8 points. Spending landed 5.2 percentage points from the approved budget, which adds 1.2, and civil society, at 0.69 on the V-Dem index, adds 0.8. Row by row, that makes 5.8 points. The rest comes from the peers' scores: their median is 66.4, lower than the 78.1 a peer at the middle of every row would score."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "MDA",
+        "country": "Moldova",
+        "dimension": "coordination",
+        "score": 83.4,
+        "confidence": 0.48,
+        "peerMedian": 66.9,
+        "peersScored": 9,
+        "gap": 16.5,
+        "peers": [
+          "PRY",
+          "EGY",
+          "IRN",
+          "BWA",
+          "MNG",
+          "UKR",
+          "PER",
+          "COL",
+          "VNM",
+          "IDN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "PRY",
+            "score": 49.5,
+            "confidence": 0.44
+          },
+          {
+            "iso3": "EGY",
+            "score": 53.9,
+            "confidence": 0.266
+          },
+          {
+            "iso3": "BWA",
+            "score": 74.6,
+            "confidence": 0.467
+          },
+          {
+            "iso3": "MNG",
+            "score": 77.9,
+            "confidence": 0.278
+          },
+          {
+            "iso3": "UKR",
+            "score": 66.9,
+            "confidence": 0.278
+          },
+          {
+            "iso3": "PER",
+            "score": 59.4,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "COL",
+            "score": 62.5,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "VNM",
+            "score": 81.4,
+            "confidence": 0.467
+          },
+          {
+            "iso3": "IDN",
+            "score": 69.3,
+            "confidence": 0.48
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "trade_compliance_efficiency",
+            "unit": "score 0-100",
+            "value": 68.675,
+            "year": 2025,
+            "position": 72.6,
+            "peerPosition": 35.6,
+            "contribution": 12.3
+          },
+          {
+            "indicatorId": "budget_execution_fidelity",
+            "unit": "percentage points from approved budget",
+            "value": 0.5,
+            "year": 2024,
+            "position": 99,
+            "peerPosition": 82.5,
+            "contribution": 5.5
+          },
+          {
+            "indicatorId": "civil_society_strength",
+            "unit": "index 0-1",
+            "value": 0.787,
+            "year": 2025,
+            "position": 78.7,
+            "peerPosition": 68.1,
+            "contribution": 3.5
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A3",
+          "A6",
+          "A12"
+        ]
+      },
+      "why": "Firms rate Moldova's trade compliance 69 out of 100, well above where its income peers sit, and that row adds 12.3 of the 16.5 points. Spending landed 0.5 percentage points from the approved budget, close to an exact match, which adds 5.5. Civil society, at 0.79 on the V-Dem index, adds 3.5."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "LVA",
+        "country": "Latvia",
+        "dimension": "coordination",
+        "score": 82.9,
+        "confidence": 0.453,
+        "peerMedian": 66.6,
+        "peersScored": 10,
+        "gap": 16.3,
+        "peers": [
+          "GRC",
+          "KAZ",
+          "PAN",
+          "TUR",
+          "SVK",
+          "ROU",
+          "HUN",
+          "EST",
+          "RUS",
+          "MYS"
+        ],
+        "peerScores": [
+          {
+            "iso3": "GRC",
+            "score": 74.1,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "KAZ",
+            "score": 65.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "PAN",
+            "score": 68.1,
+            "confidence": 0.254
+          },
+          {
+            "iso3": "TUR",
+            "score": 52.5,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "SVK",
+            "score": 63.7,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "ROU",
+            "score": 81.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "HUN",
+            "score": 61.4,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "EST",
+            "score": 93.4,
+            "confidence": 0.44
+          },
+          {
+            "iso3": "RUS",
+            "score": 50.3,
+            "confidence": 0.266
+          },
+          {
+            "iso3": "MYS",
+            "score": 76.1,
+            "confidence": 0.48
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "civil_society_strength",
+            "unit": "index 0-1",
+            "value": 0.892,
+            "year": 2025,
+            "position": 90.3,
+            "peerPosition": 62.8,
+            "contribution": 9.2
+          },
+          {
+            "indicatorId": "budget_execution_fidelity",
+            "unit": "percentage points from approved budget",
+            "value": 9.4,
+            "year": 2022,
+            "position": 80.4,
+            "peerPosition": 79.4,
+            "contribution": 0.3
+          },
+          {
+            "indicatorId": "trade_compliance_efficiency",
+            "unit": "score 0-100",
+            "value": 73.612,
+            "year": 2025,
+            "position": 78.1,
+            "peerPosition": 86.9,
+            "contribution": -2.9
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A3",
+          "A6",
+          "A12"
+        ]
+      },
+      "why": "Latvia scores 0.89 on the V-Dem civil society index, and that row adds 9.2 points. Spending landed 9.4 percentage points from the approved budget, which adds 0.3, and trade compliance, at 74 out of 100, takes 2.9 back. Row by row, that makes 6.6 points. The rest comes from the peers' scores: their median is 66.6, lower than the 76.4 a peer at the middle of every row would score."
+    },
+    {
+      "type": "heading",
+      "text": "Behind their income peers"
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "AGO",
+        "country": "Angola",
+        "dimension": "coordination",
+        "score": 28.1,
+        "confidence": 0.467,
+        "peerMedian": 67.9,
+        "peersScored": 10,
+        "gap": -39.8,
+        "peers": [
+          "BGD",
+          "LAO",
+          "NGA",
+          "MAR",
+          "NIC",
+          "KGZ",
+          "IND",
+          "NAM",
+          "GHA",
+          "LBN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "BGD",
+            "score": 68.5,
+            "confidence": 0.467
+          },
+          {
+            "iso3": "LAO",
+            "score": 57.3,
+            "confidence": 0.387
+          },
+          {
+            "iso3": "NGA",
+            "score": 39.3,
+            "confidence": 0.29
+          },
+          {
+            "iso3": "MAR",
+            "score": 82.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "NIC",
+            "score": 16,
+            "confidence": 0.254
+          },
+          {
+            "iso3": "KGZ",
+            "score": 67.3,
+            "confidence": 0.467
+          },
+          {
+            "iso3": "IND",
+            "score": 82.8,
+            "confidence": 0.29
+          },
+          {
+            "iso3": "NAM",
+            "score": 64.9,
+            "confidence": 0.467
+          },
+          {
+            "iso3": "GHA",
+            "score": 72.9,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "LBN",
+            "score": 85.7,
+            "confidence": 0.242
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "trade_compliance_efficiency",
+            "unit": "score 0-100",
+            "value": 2.848,
+            "year": 2025,
+            "position": 0,
+            "peerPosition": 62.9,
+            "contribution": -21
+          },
+          {
+            "indicatorId": "budget_execution_fidelity",
+            "unit": "percentage points from approved budget",
+            "value": 26.5,
+            "year": 2023,
+            "position": 44.9,
+            "peerPosition": 89.4,
+            "contribution": -14.8
+          },
+          {
+            "indicatorId": "civil_society_strength",
+            "unit": "index 0-1",
+            "value": 0.433,
+            "year": 2025,
+            "position": 39.3,
+            "peerPosition": 66.8,
+            "contribution": -9.2
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A3",
+          "A6",
+          "A12"
+        ]
+      },
+      "why": "Firms rate Angola's trade compliance 2.8 out of 100, the bottom of the scale, and that row takes 21 of the 39.8 points off the score. Spending landed 26.5 percentage points from the approved budget, which takes off 14.8. Civil society, at 0.43 on the V-Dem index, takes off another 9.2."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "TUR",
+        "country": "Turkey",
+        "dimension": "coordination",
+        "score": 52.5,
+        "confidence": 0.453,
+        "peerMedian": 75.1,
+        "peersScored": 10,
+        "gap": -22.6,
+        "peers": [
+          "PAN",
+          "KAZ",
+          "GRC",
+          "LVA",
+          "MYS",
+          "BGR",
+          "SVK",
+          "ROU",
+          "HUN",
+          "EST"
+        ],
+        "peerScores": [
+          {
+            "iso3": "PAN",
+            "score": 68.1,
+            "confidence": 0.254
+          },
+          {
+            "iso3": "KAZ",
+            "score": 65.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "GRC",
+            "score": 74.1,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "LVA",
+            "score": 82.9,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "MYS",
+            "score": 76.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "BGR",
+            "score": 83.3,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "SVK",
+            "score": 63.7,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "ROU",
+            "score": 81.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "HUN",
+            "score": 61.4,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "EST",
+            "score": 93.4,
+            "confidence": 0.44
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "civil_society_strength",
+            "unit": "index 0-1",
+            "value": 0.355,
+            "year": 2025,
+            "position": 30.7,
+            "peerPosition": 69.8,
+            "contribution": -13
+          },
+          {
+            "indicatorId": "trade_compliance_efficiency",
+            "unit": "score 0-100",
+            "value": 53.765,
+            "year": 2025,
+            "position": 56.2,
+            "peerPosition": 90.5,
+            "contribution": -11.4
+          },
+          {
+            "indicatorId": "budget_execution_fidelity",
+            "unit": "percentage points from approved budget",
+            "value": 14.1,
+            "year": 2022,
+            "position": 70.7,
+            "peerPosition": 77.6,
+            "contribution": -2.3
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A3",
+          "A6",
+          "A12"
+        ]
+      },
+      "why": "Turkey scores 0.355 on the V-Dem civil society index, and that row takes 13 of the 22.6 points off the score. Trade compliance, at 54 out of 100, takes off 11.4. Spending landed 14.1 percentage points from the approved budget, which takes off 2.3."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "CMR",
+        "country": "Cameroon",
+        "dimension": "coordination",
+        "score": 38.6,
+        "confidence": 0.48,
+        "peerMedian": 57.7,
+        "peersScored": 10,
+        "gap": -19.1,
+        "peers": [
+          "TJK",
+          "MMR",
+          "SEN",
+          "NPL",
+          "PNG",
+          "ZWE",
+          "PAK",
+          "GIN",
+          "TLS",
+          "KEN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "TJK",
+            "score": 51,
+            "confidence": 0.453
+          },
+          {
+            "iso3": "MMR",
+            "score": 50.7,
+            "confidence": 0.218
+          },
+          {
+            "iso3": "SEN",
+            "score": 81,
+            "confidence": 0.387
+          },
+          {
+            "iso3": "NPL",
+            "score": 70.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "PNG",
+            "score": 56.4,
+            "confidence": 0.427
+          },
+          {
+            "iso3": "ZWE",
+            "score": 58.7,
+            "confidence": 0.254
+          },
+          {
+            "iso3": "PAK",
+            "score": 56.7,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "GIN",
+            "score": 60.5,
+            "confidence": 0.193
+          },
+          {
+            "iso3": "TLS",
+            "score": 50.1,
+            "confidence": 0.48
+          },
+          {
+            "iso3": "KEN",
+            "score": 71.2,
+            "confidence": 0.29
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "budget_execution_fidelity",
+            "unit": "percentage points from approved budget",
+            "value": 57.4,
+            "year": 2024,
+            "position": 0,
+            "peerPosition": 76.5,
+            "contribution": -25.5
+          },
+          {
+            "indicatorId": "civil_society_strength",
+            "unit": "index 0-1",
+            "value": 0.467,
+            "year": 2025,
+            "position": 43.1,
+            "peerPosition": 67.3,
+            "contribution": -8.1
+          },
+          {
+            "indicatorId": "trade_compliance_efficiency",
+            "unit": "score 0-100",
+            "value": 68.707,
+            "year": 2025,
+            "position": 72.6,
+            "peerPosition": 40.1,
+            "contribution": 10.8
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A3",
+          "A6",
+          "A12"
+        ]
+      },
+      "why": "Government spending in Cameroon landed 57.4 percentage points from the approved budget in 2024, the bottom of the scale. That row takes 25.5 points off the score, more than the whole gap of 19.1. Civil society, at 0.47 on the V-Dem index, takes off 8.1. Trade compliance, at 69 out of 100, wins back 10.8."
+    },
+    {
+      "type": "heading",
+      "text": "What the six have in common"
+    },
+    {
+      "type": "text",
+      "text": "No single row sets the pattern. Trade compliance carries Moldova's lead and the largest part of Angola's gap. Civil society carries Latvia's lead and Turkey's gap, and budget execution carries Cameroon's. For Croatia and Latvia the rows add up to less than half of the lead, and the peers' low median makes up the rest. The budget row reads each country's latest year, which runs from 2022 to 2024 across these six."
+    }
+  ]
+}
