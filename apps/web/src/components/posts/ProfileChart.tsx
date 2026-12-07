@@ -1,3 +1,4 @@
+import { COUNTRY_NAMES } from '@ncb/core'
 import type { Dimension, Profile } from '@ncb/core'
 import { dimensionLabel } from '@/lib/labels'
 
@@ -30,6 +31,9 @@ export function ProfileChart({ profile, cases = [] }: { profile: Profile; cases?
   })
   return (
     <figure className="max-w-4xl">
+      <p className="mb-4 text-xs font-medium">
+        Where {COUNTRY_NAMES[profile.iso3] ?? profile.iso3} is ahead of countries with similar income, and where it is behind
+      </p>
       <div className={`${ROW} mb-2 text-xs text-[var(--muted)]`}>
         <span />
         <span className="relative h-4">

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { COUNTRY_NAMES, EN, indicatorName, unitName } from '@ncb/core'
 import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
-import { Card, CountryLabel, Eyebrow, Headline, PageTitle, Score, Confidence, ConfidenceText, Scroller, Table, Td, Th } from '@/components/ui'
+import { Card, CountryLabel, Headline, PageTitle, Score, Confidence, ConfidenceText, Scroller, Table, Td, Th } from '@/components/ui'
 import { conditionValue } from '@/components/views/ConditionList'
 import { GapGlyph } from '@/components/posts/GapGlyph'
 import { ProfileChart } from '@/components/posts/ProfileChart'
@@ -51,13 +51,19 @@ function Tags({ post }: { post: PostFile }) {
   )
 }
 
-function Dateline({ post }: { post: PostFile }) {
+/** The date, and on the post page the way to how posts are made. The dataset version sits at the foot (D201). */
+function Dateline({ post, link = true }: { post: PostFile; link?: boolean }) {
   return (
     <p className="mt-3 text-xs text-[var(--muted)]">
-      {dateLabel(post.date)} · Dataset {post.datasetVersion} ·{' '}
-      <Link href={decisionHref('D195')} className="underline underline-offset-2">
-        How posts are made
-      </Link>
+      {dateLabel(post.date)}
+      {link ? (
+        <>
+          {' · '}
+          <Link href={decisionHref('D195')} className="underline underline-offset-2">
+            How posts are made
+          </Link>
+        </>
+      ) : null}
     </p>
   )
 }
@@ -92,8 +98,7 @@ const filterLabel = (filter: PostFilter): string | null =>
 export function PostCard({ post }: { post: PostFile }) {
   return (
     <Card tone="plain" padding="lg" className="flex h-full flex-col">
-      <Eyebrow>{post.question}</Eyebrow>
-      <h2 className="mt-2 text-2xl font-light leading-tight">
+      <h2 className="text-2xl font-light leading-tight">
         <Link href={postHref(post.slug)} className="hover:underline">
           {post.title}
         </Link>
@@ -111,7 +116,7 @@ export function PostCard({ post }: { post: PostFile }) {
       </div>
       <div className="mt-auto pt-5">
         <Tags post={post} />
-        <Dateline post={post} />
+        <Dateline post={post} link={false} />
       </div>
     </Card>
   )
@@ -286,8 +291,7 @@ export function PostTop({ post }: { post: PostFile }) {
   return (
     <header className="hero-band full-bleed -mt-12 mb-12 sm:-mt-16">
       <div className="m-auto max-w-6xl px-6 py-12 sm:px-12 sm:py-16">
-        <Eyebrow>{post.question}</Eyebrow>
-        <div className="mt-3 max-w-4xl">
+        <div className="max-w-4xl">
           <PageTitle>{post.title}</PageTitle>
         </div>
         <Dateline post={post} />
@@ -356,6 +360,7 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
             How a post is drawn
           </Link>
         </p>
+        <p className="mt-3 text-xs text-[var(--muted)]">Read from dataset {post.datasetVersion}, which this post keeps as published.</p>
         <div className="mt-6">
           <Tags post={post} />
         </div>

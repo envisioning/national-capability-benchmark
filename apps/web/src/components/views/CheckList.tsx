@@ -17,7 +17,7 @@ export function CheckList({ checks }: { checks: CheckResult[] }) {
 
   return (
     <div className="mt-6 rounded-lg border border-[var(--rule)] bg-[var(--surface-sunken)] p-4">
-      <p className="mb-1 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-1 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
         <Icon name="eye" size={14} />
         Behavioral check, not scored
       </p>

@@ -130,7 +130,7 @@ export function CiteLine({ datasetVersion }: { datasetVersion: string }) {
   const text = fill(c.template, { version: datasetVersion, url: absoluteHref(pathname ?? '/'), date })
   return (
     <aside aria-label={c.heading} className="mt-16 max-w-3xl rounded-lg border border-[var(--rule)] px-4 py-4">
-      <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">{c.heading}</p>
+      <p className="text-xs font-medium text-[var(--muted)]">{c.heading}</p>
       <p className="mt-2 text-xs text-[var(--muted)]">{c.lead}</p>
       <p className="mt-1 break-words text-xs" suppressHydrationWarning>
         {text}

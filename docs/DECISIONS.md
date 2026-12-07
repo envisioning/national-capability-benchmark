@@ -11127,7 +11127,13 @@ always built on data and charts.
    row bars from one zero line, each row's value in its own unit ("89 of
    100", "2"), and the part no row accounts for is a sentence under the
    chart, not a bar. This supersedes the walk D197 drew.
-6. **The rule binds from `SHORT_FROM` (2026-12-08).** `bench validate` fails
+6. **No eyebrows, and one studio.** No page, card or social image carries an
+   uppercase kicker above its title: `Eyebrow` is gone and
+   `pnpm design:check` warns on `uppercase`. A post card shows the date, not
+   the dataset version, which moves to the foot of the post. The rules for
+   every chart are `docs/INFO-DESIGN.md`, and `/charts` becomes the studio
+   that draws them beside every chart the viewer ships, with live data.
+7. **The rule binds from `SHORT_FROM` (2026-12-08).** `bench validate` fails
    a newer post that breaks it and warns on an older one. Older posts may be
    rewritten to the contract: their numbers, cases and dataset version stay
    as published, and only prose and the new chart blocks change.

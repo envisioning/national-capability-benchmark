@@ -32,7 +32,7 @@ export function ComparePicker({
 
   return (
     <Card className="mb-10">
-      <p className="mb-3 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-3 text-xs font-medium text-[var(--muted)]">
         Countries in this comparison
       </p>
 

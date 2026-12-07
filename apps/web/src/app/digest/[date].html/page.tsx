@@ -2,7 +2,7 @@ import { dimensionLabel } from '@/lib/labels'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { COUNTRIES, DIMENSION_LABELS } from '@ncb/core'
-import { CountryLabel, Delta, Eyebrow, PageTitle, Score, Section, Table, Td, Th } from '@/components/ui'
+import { CountryLabel, Delta, Meta, PageTitle, Score, Section, Table, Td, Th } from '@/components/ui'
 import { loadIndex } from '@/lib/data'
 import { countryCsvHref, countryProfileHref, digestHref } from '@/lib/links'
 import { countryForDigest, digestDimensions, parseDigestDate } from '@/lib/digest'
@@ -41,11 +41,12 @@ export default async function DigestPage({ params }: { params: Promise<{ date: s
 
   return (
     <>
-      <Eyebrow>Country of the week</Eyebrow>
       <PageTitle>
         <CountryLabel iso3={country.iso3} name={country.country} />
       </PageTitle>
-      <p className="mt-3 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">Week of {value}</p>
+      <p className="mt-3">
+        <Meta icon="calendar">Country of the week, {value}</Meta>
+      </p>
 
       <Section title={`${dimensionLabel(striking.dimension)} is this country's largest difference`}>
         <p className="max-w-3xl text-lg leading-relaxed">

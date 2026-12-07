@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { COUNTRY_NAMES, EN } from '@ncb/core'
 import Link from 'next/link'
 import { InstitutionsView } from '@/components/views/InstitutionsView'
-import { Empty, Eyebrow, Headline, Note, PageTitle } from '@/components/ui'
+import { Empty, Headline, Meta, Note, PageTitle } from '@/components/ui'
 import { loadInstitutionNetwork } from '@/lib/data'
 import { institutionGraphDatasetHref } from '@/lib/links'
 
@@ -49,8 +49,10 @@ export default async function CountryInstitutionsPage({
 
   return (
     <>
-      <Eyebrow>Institutional map of {name} · experimental version {network.version}</Eyebrow>
-      <PageTitle>How the country is organized to act</PageTitle>
+      <PageTitle>How {name} is organized to act</PageTitle>
+      <p className="mt-3">
+        <Meta>Experimental version {network.version}</Meta>
+      </p>
       <Headline>
         Choose an institution to see what it does, who limits its power and which relationships its action depends on.
       </Headline>

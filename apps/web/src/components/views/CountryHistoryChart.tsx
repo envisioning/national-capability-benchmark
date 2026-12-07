@@ -92,7 +92,7 @@ export function CountryHistoryChart({
 
   return (
     <div className="mb-6">
-      <p className="mb-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-2 text-xs font-medium text-[var(--muted)]">
         <DefineLink term="Reconstructed history">{words.term}</DefineLink>
         {fill(words.eyebrow, { from: first.year, to: last.year })}
       </p>

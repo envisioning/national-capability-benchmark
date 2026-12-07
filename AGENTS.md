@@ -214,6 +214,12 @@ port 3888. That entry starts Next directly and does not use the proxy.
   coverage figure and the mark beside it can never count different rows. Never
   draw a coverage ratio as a meter: seven rows do not make a percentage. See
   D114.
+- **Information design has one rulebook and one studio.** `docs/INFO-DESIGN.md`
+  holds the rules every chart follows and the checklist to review against;
+  `/charts` is the studio that renders those rules beside every chart the
+  viewer ships, with live data, plus the post blocks through
+  `PostBlockSpecimens`. A new chart gets a specimen there in the same change.
+  See D201.
 - `pnpm design:check` reads the rules above that a machine can check: a stroke
   width written by hand, a `text-sm`, a dash in reader copy, a bare `docs/*.md`
   path. It warns and never fails, and it runs before every build and typecheck.
@@ -991,7 +997,9 @@ as the reference, and see NOTICE.md before reusing the brand.
 - Type scale: page title `text-3xl sm:text-4xl font-light`, section header
   `text-2xl sm:text-3xl font-light`, prose heading `text-xl font-medium
   tracking-tight`, body `text-lg leading-relaxed` (18px), labels and table text
-  `text-xs font-medium`, eyebrow `text-xs uppercase tracking-[0.05em]`. There is
+  `text-xs font-medium`. There is no eyebrow: no uppercase kicker above a title
+  and no `Eyebrow` component, and `pnpm design:check` warns on `uppercase`
+  (D201). There is
   no `text-sm` in the scale.
 - Titles are `font-light` (300). The quietness is deliberate: the lime carries
   the visual weight.

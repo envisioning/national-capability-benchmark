@@ -205,10 +205,10 @@ function RelationLedger({
   return (
     <div>
       <div className="mb-4 hidden grid-cols-2 gap-6 sm:grid">
-        <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)] sm:text-right">
+        <p className="text-xs font-medium text-[var(--muted)] sm:text-right">
           {s.incomingHeading}
         </p>
-        <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+        <p className="text-xs font-medium text-[var(--muted)]">
           {s.outgoingHeading}
         </p>
       </div>
@@ -612,7 +612,7 @@ export function InstitutionsView({
     <>
       <section>
         <Card>
-          <p className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
             <Icon name="list-filter" size={14} />
             {s.findHeading}
           </p>
@@ -739,7 +739,7 @@ export function InstitutionsView({
         className="mt-16 scroll-mt-8 border-t border-[var(--rule)] pt-10"
       >
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+          <p className="text-xs font-medium text-[var(--muted)]">
             {s.levels[selected.level]} · {s.natures[selected.legalNature]}
           </p>
           <h2 className="mt-2 text-2xl font-light sm:text-3xl">{selected.officialName}</h2>

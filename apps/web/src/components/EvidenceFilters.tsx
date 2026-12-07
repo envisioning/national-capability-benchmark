@@ -120,7 +120,7 @@ export function EvidenceFilters({
 
   return (
     <Card className="mb-8">
-      <p className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
         <Icon name="list-filter" size={14} />
         Narrow the list
       </p>

@@ -30,6 +30,9 @@ export function SpreadChart({ spread, cases = [] }: { spread: Spread; cases?: st
   const marked = spread.points.filter((p) => cases.includes(p.iso3))
   return (
     <figure className="max-w-4xl">
+      <p className="mb-4 text-xs font-medium">
+        How closely {dimensionLabel(spread.dimension)} follows income per person
+      </p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full text-[var(--foreground)]"

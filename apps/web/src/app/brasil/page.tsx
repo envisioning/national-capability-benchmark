@@ -219,7 +219,7 @@ export default async function BrazilLayerPage() {
               {(['raise', 'measure', 'hold'] as const).map((kind) =>
                 split[kind].length > 0 ? (
                   <div key={kind}>
-                    <div className="mb-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+                    <div className="mb-2 text-xs font-medium text-[var(--muted)]">
                       {kindLabel[kind]}
                     </div>
                     <div className="flex flex-wrap gap-2">

@@ -57,7 +57,7 @@ export function ConditionList({
 
   return (
     <div className="mt-6 rounded-lg border border-[var(--rule)] p-4">
-      <p className="mb-1 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-1 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
         <Icon name="package" size={14} />
         {words.label}
       </p>

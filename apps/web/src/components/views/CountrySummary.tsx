@@ -66,7 +66,7 @@ export function CountrySummary({
         A score is a position among the {frameSize} countries, not a percentage.
       </p>
 
-      <div aria-hidden="true" className={`hidden pb-2 text-[10px] font-medium uppercase tracking-[0.05em] text-[var(--muted)] ${ROW_GRID}`}>
+      <div aria-hidden="true" className={`hidden pb-2 text-[10px] font-medium text-[var(--muted)] ${ROW_GRID}`}>
         <span>Capability</span>
         <span>0 to 100</span>
         <span className="text-right">Score</span>
@@ -80,7 +80,7 @@ export function CountrySummary({
           .filter((g) => g.dimensions.length > 0)
           .map((g) => (
             <section key={g.label} aria-label={g.label}>
-              <p className="border-b border-[var(--rule)] pb-2 text-xs font-medium uppercase tracking-[0.05em] text-[var(--muted)]">
+              <p className="border-b border-[var(--rule)] pb-2 text-xs font-medium text-[var(--muted)]">
                 {g.label}
               </p>
               <ul>

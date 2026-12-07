@@ -15,6 +15,11 @@ and may skip versions that were never committed.
   profile against countries of the same income, and a capability post on
   every country's score against income. The sentences under each chart say
   what it means and no longer repeat its numbers. Decision D201.
+- **Charts a reader can read cold.** The case header names each number, the
+  bars under it say what the gap is made of in the row's own units, and the
+  profile runs from the widest lead to the widest gap.
+- **No labels above titles.** Pages, post cards and social images open on
+  their title. Post cards show the date only.
 
 ## App 1.51.0 — 2026-11-21
 

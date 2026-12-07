@@ -14,7 +14,7 @@ const COLORS = {
   rule: '#525252',
 } as const
 
-/* Sized so the eyebrow, the title and the radar fit between the header and the
+/* Sized so the title and the radar fit between the header and the
  * footer rule. At 430 the centred block overflowed and rode up over the
  * wordmark's subtitle. */
 const OG_RADAR: RadarGeometry = { size: 300, radius: 120 }
@@ -62,13 +62,11 @@ export async function loadOgFonts() {
 }
 
 export function OgFrame({
-  eyebrow,
   title,
   children,
   footer = 'Nine capabilities from public data, each with the confidence behind it',
   titleSize = 54,
 }: {
-  eyebrow: string
   title: string
   children: ReactNode
   /** The line under the rule, in the card's language. */
@@ -110,10 +108,7 @@ export function OgFrame({
       </div>
 
       <div style={{ display: 'flex', flex: 1, flexDirection: 'column', justifyContent: 'center', minHeight: 0, padding: '16px 0' }}>
-        <div style={{ color: COLORS.accent, display: 'flex', fontSize: 18, letterSpacing: 1.2, textTransform: 'uppercase' }}>
-          {eyebrow}
-        </div>
-        <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 400, lineHeight: 1.1, marginTop: 14 }}>
+        <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 400, lineHeight: 1.1 }}>
           {title}
         </div>
         {children}

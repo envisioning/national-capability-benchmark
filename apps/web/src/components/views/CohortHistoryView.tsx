@@ -211,7 +211,7 @@ export function CohortHistoryView({ data }: { data: HistoryPageData }) {
 function Choice({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={label}>
         {children}
       </div>

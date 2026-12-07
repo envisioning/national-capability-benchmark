@@ -33,7 +33,6 @@ import {
   Confidence,
   ConfidenceLegend,
   CountryLabel,
-  Eyebrow,
   Meta,
   PageTitle,
   Score,
@@ -136,7 +135,6 @@ export function AgendaView({
   return (
     <>
       <div className="mb-10">
-        <Eyebrow>{fill(s.title, { country: '' }).replace(/[:：]\s*$/, '')}</Eyebrow>
         <PageTitle>
           <CountryLabel iso3={agenda.iso3} name={name} />
         </PageTitle>
