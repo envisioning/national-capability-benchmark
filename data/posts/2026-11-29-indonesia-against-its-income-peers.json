@@ -5,17 +5,14 @@
   "subject": "IDN",
   "question": "Is Indonesia more capable than its income suggests?",
   "title": "Indonesia leads its income peers on Building and nowhere else",
-  "dek": "On Building, Indonesia scores 33.7 points above the countries nearest to it in income. The largest part of that lead comes from the economic fitness of its export basket. Every other capability with usable evidence sits within 10 points of the peer median.",
+  "dek": "Indonesia scores 33.7 points above its income peers on Building. Everywhere else it is level with them.",
   "lead": {
     "figure": "+33.7",
-    "caption": "points above the median of its 10 income peers on Building, Indonesia's only gap of 10 points or more"
+    "caption": "points above its income peers on Building, its only wide gap"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 7,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "IDN"
@@ -30,12 +27,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Indonesia with the 10 countries nearest to it in income per person: Vietnam, Sri Lanka, Ecuador, Peru, Ukraine, South Africa, Iran, Moldova, Paraguay and Egypt. Seven of its nine capabilities have usable evidence. Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Indonesia is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "IDN",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 42,
+            "peerMedian": 40.1,
+            "gap": 1.9,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 34.4,
+            "peerMedian": 40.9,
+            "gap": -6.5,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 69.3,
+            "peerMedian": 72.4,
+            "gap": -3.1,
+            "confidence": 0.48
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 26.4,
+            "peerMedian": 33.5,
+            "gap": -7.1,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 18.8,
+            "peerMedian": 17.5,
+            "gap": 1.3,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 74.7,
+            "peerMedian": 67.7,
+            "gap": 7,
+            "confidence": 0.604
+          },
+          {
+            "dimension": "building",
+            "score": 57.5,
+            "peerMedian": 23.8,
+            "gap": 33.7,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -157,7 +218,7 @@
           "A11"
         ]
       },
-      "why": "Indonesia's export basket scores 2.1 on the economic fitness index, and that row adds 15.3 of the 33.7 points. Utility connections score 92 out of 100 and add 7.7. Manufacturing is 19% of GDP and adds four, and high technology goods, at 8.7% of manufactured exports, add 1.4."
+      "why": "The economic complexity index is 2.08, far above its peers, and utility connections score 92 out of 100."
     },
     {
       "type": "pair",
@@ -222,15 +283,11 @@
           }
         ]
       },
-      "why": "Ukraine has the higher income, $16,155 a person against $15,091 for Indonesia, and scores 14.4 on Building to Indonesia's 57.5. On the economic fitness index, Ukraine scores 0.35 and Indonesia 2.1. Manufacturing is 8.3% of GDP in Ukraine and 19% in Indonesia. High technology goods are 6.4% of Ukraine's manufactured exports and 8.7% of Indonesia's."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Ukraine earns a little more, $16,155 a person to $15,091, and scores 14.4 on Building to 57.5. Manufacturing is 19.1% of Indonesia's GDP and 8.3% of Ukraine's."
     },
     {
       "type": "text",
-      "text": "Anticipation, Agency, Coordination, Learning, Experimentation and Adaptability sit within 10 points of the peer median, so none of them is a case here, and no capability trails the peers by 10 points or more. Outside Building, Indonesia's profile tracks its income. On Building, the lead rests on what the country makes and exports and on how efficiently its utilities connect new users."
+      "text": "Indonesia's one lead is in what it makes. On the other six capabilities with data, it looks like any country of its income."
     }
   ]
 }

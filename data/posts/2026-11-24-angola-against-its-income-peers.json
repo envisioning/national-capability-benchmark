@@ -5,17 +5,14 @@
   "subject": "AGO",
   "question": "Is Angola more capable than its income suggests?",
   "title": "Angola coordinates far less than its income peers",
-  "dek": "On Coordination, Angola scores 40 points below the countries nearest to it in income, the widest gap in its profile. Border compliance and budget execution carry most of it. Adaptability and Learning also trail, and Agency is the one capability where it leads.",
+  "dek": "Angola trails countries of its income by 39.8 points on Coordination. Firms rate its trade compliance 2.8 out of 100; in Morocco, at similar income, 78.7.",
   "lead": {
     "figure": "-39.8",
-    "caption": "points below the median of its 10 income peers on Coordination, the widest gap Angola has"
+    "caption": "points below its income peers on Coordination, the widest gap Angola has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 6,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "AGO"
@@ -23,8 +20,7 @@
     "dimensions": [
       "agency",
       "coordination",
-      "adaptability",
-      "learning"
+      "adaptability"
     ],
     "indicators": [
       "business_entry_efficiency",
@@ -32,19 +28,81 @@
       "trade_compliance_efficiency",
       "budget_execution_fidelity",
       "export_diversification",
-      "unemployment_rate",
-      "research_citation_impact",
-      "human_capital_index"
+      "unemployment_rate"
     ]
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Angola with the 10 countries nearest to it in income per person: Bangladesh, Laos, Nigeria, Morocco, Nicaragua, Kyrgyzstan, India, Namibia, Ghana and Lebanon. Six of its nine capabilities have usable evidence. Trust, Experimentation and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Angola is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "AGO",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 17.5,
+            "peerMedian": 27.2,
+            "gap": -9.7,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 52.5,
+            "peerMedian": 38.3,
+            "gap": 14.2,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 28.1,
+            "peerMedian": 67.9,
+            "gap": -39.8,
+            "confidence": 0.467
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 21.9,
+            "peerMedian": 35.2,
+            "gap": -13.3,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 18.3,
+            "peerMedian": 56.9,
+            "gap": -38.6,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 24.5,
+            "peerMedian": 24,
+            "gap": 0.5,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -148,11 +206,7 @@
           "A15"
         ]
       },
-      "why": "One row carries this gap. Starting a business in Angola scores 89 on the World Bank business entry measure, and that row adds 12 of the 14 points. New business density, at 1.5 a year for every 1,000 people of working age, sits close to the peer median."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "Business entry scores 89 out of 100, far above its peers, though few firms register: 1.5 a year per 1,000 working-age people."
     },
     {
       "type": "gap",
@@ -266,7 +320,7 @@
           "A12"
         ]
       },
-      "why": "Firms rate Angola's border compliance 2.8 out of 100, the bottom of the scale, and that row takes 21 of the 40 points off the score. Government spending ended 26.5 percentage points away from the approved budget, which takes 14.8 more. Civil society scores 0.43 on an index from zero to one and takes another 9.2."
+      "why": "Firms rate trade compliance 2.8 out of 100, and government spending landed 26.5 percentage points from the approved budget."
     },
     {
       "type": "gap",
@@ -385,119 +439,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Angola's exports are highly concentrated, at 0.75 on an index where lower is more diversified, and 14.1% of its labour force is unemployed. Those two rows carry 28 of the 39 points. Of the unemployed, 78.5% have been out of work for a year or more, which takes seven more, and new products make up 0.81% of its exports, which takes 5.7."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "AGO",
-        "country": "Angola",
-        "dimension": "learning",
-        "score": 21.9,
-        "confidence": 0.554,
-        "peerMedian": 35.2,
-        "peersScored": 10,
-        "gap": -13.3,
-        "peers": [
-          "BGD",
-          "LAO",
-          "NGA",
-          "MAR",
-          "NIC",
-          "KGZ",
-          "IND",
-          "NAM",
-          "GHA",
-          "LBN"
-        ],
-        "peerScores": [
-          {
-            "iso3": "BGD",
-            "score": 29.9,
-            "confidence": 0.516
-          },
-          {
-            "iso3": "LAO",
-            "score": 38.5,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "NGA",
-            "score": 26.2,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "MAR",
-            "score": 24.8,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "NIC",
-            "score": 42,
-            "confidence": 0.401
-          },
-          {
-            "iso3": "KGZ",
-            "score": 31.9,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "IND",
-            "score": 22,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "NAM",
-            "score": 52.8,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "GHA",
-            "score": 52.9,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "LBN",
-            "score": 40.7,
-            "confidence": 0.459
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "research_citation_impact",
-            "unit": "ratio to world average",
-            "value": 0.504,
-            "year": 2021,
-            "position": 17.9,
-            "peerPosition": 39.1,
-            "contribution": -7.1
-          },
-          {
-            "indicatorId": "human_capital_index",
-            "unit": "index 0-1",
-            "value": 0.362,
-            "year": 2020,
-            "position": 12,
-            "peerPosition": 31.9,
-            "contribution": -6.6
-          },
-          {
-            "indicatorId": "firm_training_incidence",
-            "unit": "% of firms",
-            "value": 30.202,
-            "year": 2024,
-            "position": 35.8,
-            "peerPosition": 34.4,
-            "contribution": 0.5
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A7"
-        ]
-      },
-      "why": "Angola's research is cited at a ratio of 0.50 to the world average, and that row takes 7.1 of the 13 points off the score. The Human Capital Index, at 0.36, takes 6.6 more. In Angola, 30% of firms offer formal training, close to the peer median."
+      "why": "Exports rest on few products, with a concentration index of 0.75, and unemployment is 14.1% of the labour force."
     },
     {
       "type": "pair",
@@ -562,15 +504,11 @@
           }
         ]
       },
-      "why": "Morocco has the higher income, $9,495 a person against $8,760 for Angola, and scores 82.1 on Coordination to Angola's 28.1. Firms rate Morocco's border compliance 79 out of 100 and Angola's 2.8. Morocco's spending ended 0.5 percentage points from its approved budget, where Angola's ended 26.5 away. On civil society, Morocco scores 0.65 and Angola 0.43."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Morocco earns a little more, $9,495 a person to $8,760, and scores 82.1 on Coordination to 28.1. Its spending landed 0.5 percentage points from the budget; Angola's, 26.5."
     },
     {
       "type": "text",
-      "text": "Anticipation and Building sit within 10 points of the peer median, so neither is a case here. The one lead rests on a single row about how easily a business starts. The shortfalls rest on border compliance, the distance between the approved budget and what was spent, a narrow export basket and unemployment."
+      "text": "Angola's rules for starting a firm match richer countries. Its trade rules and its budget do not."
     }
   ]
 }

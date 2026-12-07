@@ -4,18 +4,15 @@
   "kind": "country",
   "subject": "TUR",
   "question": "Is Turkey more capable than its income suggests?",
-  "title": "Turkey registers far more designs, trademarks and patents than its income suggests",
-  "dek": "On Experimentation, Turkey scores 33 points above the countries nearest to it in income, the widest gap in its profile. Most of it comes from what its residents file and register. Coordination trails the peers by 22.6 points.",
+  "title": "Turkey registers far more designs and patents than its income suggests",
+  "dek": "Turkey scores 33 points above its income peers on Experimentation. It trails them by 22.6 on Coordination, where its civil society index is low.",
   "lead": {
     "figure": "+33",
-    "caption": "points above the median of its 10 income peers on Experimentation, the widest gap Turkey has"
+    "caption": "points above its income peers on Experimentation, the widest gap Turkey has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 7,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "TUR"
@@ -24,30 +21,91 @@
       "experimentation",
       "building",
       "coordination",
-      "learning",
-      "anticipation"
+      "learning"
     ],
     "indicators": [
       "resident_industrial_designs_per_million",
       "resident_trademarks_per_million",
       "economic_complexity",
-      "manufacturing_value_added",
+      "high_tech_exports_share",
       "civil_society_strength",
       "trade_compliance_efficiency",
       "research_citation_impact",
-      "firm_training_incidence",
-      "statistical_performance",
-      "sci_articles_per_million"
+      "firm_training_incidence"
     ]
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Turkey with the 10 countries nearest to it in income per person: Panama, Kazakhstan, Greece, Latvia, Malaysia, Bulgaria, Slovakia, Romania, Hungary and Estonia. Seven of its nine capabilities have usable evidence. Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Turkey is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "TUR",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 47.8,
+            "peerMedian": 58.4,
+            "gap": -10.6,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 54.5,
+            "peerMedian": 64.4,
+            "gap": -9.9,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 52.5,
+            "peerMedian": 75.1,
+            "gap": -22.6,
+            "confidence": 0.453
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 36.2,
+            "peerMedian": 49.6,
+            "gap": -13.4,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": 63.7,
+            "peerMedian": 30.7,
+            "gap": 33,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 79.9,
+            "peerMedian": 73.3,
+            "gap": 6.6,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 54.5,
+            "peerMedian": 36.6,
+            "gap": 17.9,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -177,7 +235,7 @@
           "A1"
         ]
       },
-      "why": "Residents of Turkey file 197 industrial designs a year for every million people, and that row adds 16.9 of the 33 points. They register 4,286 trademarks per million, which adds 11.2, and file 117 patents per million, which adds 10. New code repositories, at 8,671 per million, and the insolvency score of 50 out of 100 each take a little back, 1.3 and 1.8 points."
+      "why": "Residents register 197 industrial designs and 4,286 trademarks a year per million people, far above its peers."
     },
     {
       "type": "gap",
@@ -299,11 +357,7 @@
           "A11"
         ]
       },
-      "why": "Turkey's export basket scores 2.17 on the economic fitness index, and that row adds 15 of the 17.9 points. Manufacturing is 16.8% of GDP and adds 3.9, and utility connections score 90 out of 100 and add 3.6. High technology goods are 5.1% of manufactured exports, which takes 4.6 points off."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "The economic complexity index is 2.17, above its peers, though high technology goods are only 5.1% of manufactured exports."
     },
     {
       "type": "gap",
@@ -417,7 +471,7 @@
           "A12"
         ]
       },
-      "why": "Turkey scores 0.355 on the V-Dem civil society index, and that row takes 13 of the 22.6 points off the score. Trade compliance scores 54 out of 100 and takes off 11.4. Spending lands 14.1 percentage points from the approved budget, which takes off 2.3."
+      "why": "Turkey scores 0.355 on the V-Dem civil society index, and firms rate its trade compliance 54 out of 100."
     },
     {
       "type": "gap",
@@ -529,108 +583,7 @@
           "A7"
         ]
       },
-      "why": "Research from Turkey is cited at 0.78 of the world average, and that row takes 5.3 of the 13.4 points off the score. In Turkey, 14.6% of firms offer formal training, which takes off 3.6. The human capital index, at 0.65, sits level with the peers and adds 0.1."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "TUR",
-        "country": "Turkey",
-        "dimension": "anticipation",
-        "score": 47.8,
-        "confidence": 0.455,
-        "peerMedian": 58.4,
-        "peersScored": 10,
-        "gap": -10.6,
-        "peers": [
-          "PAN",
-          "KAZ",
-          "GRC",
-          "LVA",
-          "MYS",
-          "BGR",
-          "SVK",
-          "ROU",
-          "HUN",
-          "EST"
-        ],
-        "peerScores": [
-          {
-            "iso3": "PAN",
-            "score": 36.4,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "KAZ",
-            "score": 45.2,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "GRC",
-            "score": 68,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "LVA",
-            "score": 62.1,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "MYS",
-            "score": 54.6,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "BGR",
-            "score": 55.2,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "SVK",
-            "score": 58.9,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "ROU",
-            "score": 57.9,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "HUN",
-            "score": 60.7,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "EST",
-            "score": 69.5,
-            "confidence": 0.455
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "statistical_performance",
-            "unit": "index 0-100",
-            "value": 79.348,
-            "year": 2024,
-            "position": 73.3,
-            "peerPosition": 85,
-            "contribution": -5.9
-          },
-          {
-            "indicatorId": "sci_articles_per_million",
-            "unit": "articles per million people",
-            "value": 588.103,
-            "year": 2023,
-            "position": 22.4,
-            "peerPosition": 31.2,
-            "contribution": -4.4
-          }
-        ],
-        "rowsCounted": 2,
-        "countryArtefacts": [],
-        "dimensionArtefacts": []
-      },
-      "why": "Turkey scores 79.3 out of 100 on the World Bank statistical performance index, and that row takes 5.9 of the 10.6 points off the score. Researchers in Turkey publish 588 scientific articles a year per million people, which takes off 4.4."
+      "why": "Its research is cited 0.78 times the world average, and 14.6% of firms train their staff."
     },
     {
       "type": "pair",
@@ -723,15 +676,11 @@
           }
         ]
       },
-      "why": "Malaysia has the lower income, $35,461 a person against $37,301 for Turkey, and scores 22 on Experimentation to Turkey's 63.7. Malaysian residents file 15.7 industrial designs per million people, where Turkish residents file 197. Malaysia registers 604 trademarks per million and Turkey 4,286. Malaysian residents file 23.7 patents per million and Turkish residents 117."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Malaysia earns a little less, $35,461 a person to $37,301, and scores 22 on Experimentation to 63.7. Malaysians register 16 industrial designs a year per million people; Turks, 197."
     },
     {
       "type": "text",
-      "text": "Agency and Adaptability sit within 10 points of the peer median, so neither is a case here. Turkey's two leads come from what its residents file and what the country exports. Its three gaps below the peers come from a weaker civil society, slower trade compliance and research that is cited less often."
+      "text": "Turkey registers new designs and brands at a rate few countries of its income match, while its civil society and firm training trail."
     }
   ]
 }

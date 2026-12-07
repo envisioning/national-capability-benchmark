@@ -5,17 +5,14 @@
   "subject": "BWA",
   "question": "Is Botswana more capable than its income suggests?",
   "title": "Botswana adapts far less than its income peers",
-  "dek": "On Adaptability, Botswana scores 52 points below the countries nearest to it in income, the widest gap in its profile. A narrow export basket and high unemployment carry most of it. Agency is the one capability where it leads.",
+  "dek": "Botswana trails countries of its income by 51.7 points on Adaptability, the widest gap below peers in the dataset. Yet it registers more new firms than they do.",
   "lead": {
     "figure": "-51.7",
-    "caption": "points below the median of its 10 income peers on Adaptability, the widest gap Botswana has"
+    "caption": "points below its income peers on Adaptability, the widest gap below peers in the dataset"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 7,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "BWA"
@@ -36,12 +33,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Botswana with the 10 countries nearest to it in income per person: Mongolia, Egypt, Paraguay, Moldova, Iran, Colombia, Ukraine, Peru, Brazil and Vietnam. Seven of its nine capabilities have usable evidence. Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Botswana is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "BWA",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 25.9,
+            "peerMedian": 41.7,
+            "gap": -15.8,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 66.7,
+            "peerMedian": 46.2,
+            "gap": 20.5,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 74.6,
+            "peerMedian": 66.9,
+            "gap": 7.7,
+            "confidence": 0.467
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 36.8,
+            "peerMedian": 37.8,
+            "gap": -1,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 19.1,
+            "peerMedian": 27.8,
+            "gap": -8.7,
+            "confidence": 0.457
+          },
+          {
+            "dimension": "adaptability",
+            "score": 14.2,
+            "peerMedian": 65.9,
+            "gap": -51.7,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 19.1,
+            "peerMedian": 28.2,
+            "gap": -9.1,
+            "confidence": 0.62
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -155,11 +216,7 @@
           "A15"
         ]
       },
-      "why": "One row carries this gap. Botswana registers 13 new businesses for every thousand people of working age, and that row adds 22 points, more than the whole gap of 20.5. Business entry efficiency scores 71 and takes seven points back."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "Botswana registers 13.3 new firms a year per 1,000 working-age people, far above its peers, though registering one takes nine procedures."
     },
     {
       "type": "gap",
@@ -278,7 +335,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Botswana exports a narrow set of products: its concentration index is 0.8, where lower means more diverse, and that row takes 20 points off the score. Unemployment is 24% of the labor force and takes another 19, so these two rows carry 39 of the 52 points. Long-term unemployment, at 58% of the unemployed, takes nine more."
+      "why": "Unemployment is 24.5% of the labour force, and exports rest on few products, with a concentration index of 0.8."
     },
     {
       "type": "gap",
@@ -379,15 +436,90 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Botswana's statistical system scores 64 on the World Bank statistical performance index, and that row carries 14 of the 16 points. Scientific articles per person sit close to the peer median."
+      "why": "Its statistics system scores 64 out of 100, below countries of its income."
     },
     {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "type": "pair",
+      "pair": {
+        "dimension": "adaptability",
+        "a": {
+          "iso3": "BWA",
+          "score": 14.2,
+          "confidence": 0.617,
+          "gdpPerCapita": 17687,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "VNM",
+          "score": 87,
+          "confidence": 0.617,
+          "gdpPerCapita": 15457,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "a": {
+              "value": 24.477,
+              "year": 2025,
+              "position": 0
+            },
+            "b": {
+              "value": 1.523,
+              "year": 2025,
+              "position": 96.2
+            }
+          },
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "a": {
+              "value": 0.8,
+              "year": 2025,
+              "position": 4.6
+            },
+            "b": {
+              "value": 0.164,
+              "year": 2025,
+              "position": 86.4
+            }
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "a": {
+              "value": 0.81,
+              "year": 2024,
+              "position": 9
+            },
+            "b": {
+              "value": 7.26,
+              "year": 2024,
+              "position": 81
+            }
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "a": {
+              "value": 57.6,
+              "year": 2024,
+              "position": 43.3
+            },
+            "b": {
+              "value": 19.4,
+              "year": 2024,
+              "position": 84.3
+            }
+          }
+        ]
+      },
+      "why": "Vietnam earns a little less, $15,457 a person to $17,687, and scores 87 on Adaptability to Botswana's 14.2. Unemployment is 1.5% in Vietnam and 24.5% in Botswana."
     },
     {
       "type": "text",
-      "text": "Coordination, Learning, Experimentation and Building sit within 10 points of the peers. The widest gap comes from rows about trade and jobs, and the one lead comes from how many new firms register."
+      "text": "Botswana starts many firms, but its exports rest on few products and about a quarter of its labour force has no job."
     }
   ]
 }

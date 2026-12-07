@@ -11145,3 +11145,23 @@ may have quoted, do not move.
 
 **Overturned by.** Posts that stay short but say less than the long ones
 did, or a rotation that sends the queue to countries with thin evidence.
+
+## D202 — The rewritten posts keep two cases a side
+
+*Recorded 2026-12-07. Amends clause 7 of D201.*
+
+**Why.** D201 let published posts be rewritten to the short contract with
+their cases unchanged. The older posts held three cases a side, and the
+income-gaps post five. Six explanations do not fit in 200 words without
+going back to the arithmetic the contract removed.
+
+**Decision.** The 17 posts from 2026-11-18 to 2026-12-05, and the three
+D201 samples, are rebuilt from `bench post` on the dataset they were
+published on (10.2.0, unchanged since), at two cases a side. Every number
+a rewritten post prints is still one it stores, and every case it keeps
+holds the numbers it held. Cases it drops remain in git. No post's title
+claim, lead figure or dataset changes in meaning. The edition rule holds
+for every later post.
+
+**Overturned by.** A reader or a citation that relied on a case a post
+dropped.

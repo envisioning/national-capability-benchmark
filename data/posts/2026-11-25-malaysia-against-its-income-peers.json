@@ -5,17 +5,14 @@
   "subject": "MYS",
   "question": "Is Malaysia more capable than its income suggests?",
   "title": "Malaysia scores more than double its income peers on Building",
-  "dek": "On Building, Malaysia scores 38 points above the countries nearest to it in income, the widest gap in its profile. High technology exports carry about half of it. Adaptability is also ahead, and no capability with usable evidence trails by 10 points or more.",
+  "dek": "Malaysia scores 72.2 on Building against a peer median of 33.8. High technology goods are 58.6% of its manufactured exports.",
   "lead": {
     "figure": "+38.4",
-    "caption": "points above the median of its 10 income peers on Building, the widest gap Malaysia has"
+    "caption": "points above its income peers on Building, the widest gap Malaysia has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 7,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "MYS"
@@ -33,12 +30,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Malaysia with the 10 countries nearest to it in income per person: Bulgaria, Turkey, Panama, Kazakhstan, Greece, Uruguay, Latvia, Trinidad and Tobago, Slovakia and Chile. Seven of its nine capabilities have usable evidence. Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Malaysia is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "MYS",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 54.6,
+            "peerMedian": 50.9,
+            "gap": 3.7,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 56,
+            "peerMedian": 62.7,
+            "gap": -6.7,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 76.1,
+            "peerMedian": 71.1,
+            "gap": 5,
+            "confidence": 0.48
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 51.7,
+            "peerMedian": 43.7,
+            "gap": 8,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": 22,
+            "peerMedian": 31.5,
+            "gap": -9.5,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 77.3,
+            "peerMedian": 61.5,
+            "gap": 15.8,
+            "confidence": 0.591
+          },
+          {
+            "dimension": "building",
+            "score": 72.2,
+            "peerMedian": 33.8,
+            "gap": 38.4,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -160,7 +221,7 @@
           "A11"
         ]
       },
-      "why": "High technology goods make up 58.6% of Malaysia's manufactured exports, and that row adds 20 of the 38 points. Its export basket scores 1.4 on the economic fitness index, which adds 9.9, and manufacturing is 22% of GDP, which adds 9.3. Utility connections, at 84 out of 100, sit close to the peer median."
+      "why": "High technology goods are 58.6% of manufactured exports and manufacturing is 22.1% of GDP, both well above its peers."
     },
     {
       "type": "gap",
@@ -279,7 +340,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Of the unemployed in Malaysia, 8.3% have been out of work for a year or more, and that row adds 5.8 of the 16 points. Unemployment is 3.8% of the labor force and adds 4.2. Of the products Malaysia did not export competitively at the start of the period, it now exports 5.1% competitively, which adds three more. Its exports are more concentrated than its peers', at 0.285 on an index where lower is more diversified, and that takes two points back."
+      "why": "Unemployment is 3.8%, and only 8.3% of the unemployed have been out of work for a year or more."
     },
     {
       "type": "pair",
@@ -344,15 +405,11 @@
           }
         ]
       },
-      "why": "Panama has the higher income, $37,516 a person against $35,461 for Malaysia, and scores 5.4 on Building to Malaysia's 72.2. High technology goods are 1.8% of Panama's manufactured exports and 58.6% of Malaysia's. Manufacturing is 4.8% of GDP in Panama and 22% in Malaysia. On the economic fitness index, Panama scores 0.09 and Malaysia 1.4."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Panama earns a little more, $37,516 a person to $35,461, and scores 5.4 on Building to 72.2. High technology goods are 1.8% of Panama's manufactured exports."
     },
     {
       "type": "text",
-      "text": "Anticipation, Agency, Coordination, Learning and Experimentation sit within 10 points of the peer median, so none of them is a case here. The lead on Building rests on what Malaysia makes and sells abroad. The smaller lead on Adaptability rests mostly on low unemployment and on the small share of the unemployed who have been out of work for a year or more."
+      "text": "Malaysia makes and exports high technology goods at a rate few countries of its income match."
     }
   ]
 }

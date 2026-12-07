@@ -5,17 +5,14 @@
   "subject": "GBR",
   "question": "Is the United Kingdom more capable than its income suggests?",
   "title": "The United Kingdom starts firms far beyond its income",
-  "dek": "On Agency, the United Kingdom scores 37 points above the countries nearest to it in income, the widest gap in its profile. Most of it comes from how many new firms it registers. Experimentation is also ahead, and no capability trails the peers by 10 points or more.",
+  "dek": "The United Kingdom scores 37 points above its income peers on Agency. It registers 19.2 new firms a year per 1,000 working-age people; Italy registers 3.1.",
   "lead": {
     "figure": "+37",
-    "caption": "points above the median of its 10 income peers on Agency, the widest gap the United Kingdom has"
+    "caption": "points above its income peers on Agency, the widest gap the United Kingdom has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 6,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "GBR"
@@ -33,12 +30,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares the United Kingdom with the 10 countries nearest to it in income per person: Cyprus, Italy, France, South Korea, Finland, Canada, Spain, Czechia, Slovenia and Lithuania. Six of its nine capabilities have usable evidence. Coordination, Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where the United Kingdom is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "GBR",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 71.9,
+            "peerMedian": 72.8,
+            "gap": -0.9,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 94.7,
+            "peerMedian": 57.7,
+            "gap": 37,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 81.4,
+            "peerMedian": 72.4,
+            "gap": 9,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": 70.1,
+            "peerMedian": 47.6,
+            "gap": 22.5,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 70.2,
+            "peerMedian": 71.4,
+            "gap": -1.2,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 59.1,
+            "peerMedian": 53.4,
+            "gap": 5.7,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -152,7 +213,7 @@
           "A15"
         ]
       },
-      "why": "The United Kingdom registers 19 new businesses a year for every 1,000 people of working age, and that row adds 26 of the 37 points. Business entry efficiency, at the top score of 100, adds 5.7. Starting a business takes four procedures, close to the peer median."
+      "why": "The United Kingdom registers 19.2 new firms a year per 1,000 working-age people, and business entry scores 100 out of 100."
     },
     {
       "type": "gap",
@@ -282,7 +343,7 @@
           "A1"
         ]
       },
-      "why": "Residents of the United Kingdom file 197 industrial designs a year per million people, and that row adds 16 of the 22.5 points. Resident patents, at 160 per million, add 8.5, and trademarks, at 2,891 per million, add 5.1. New code repositories, 18,139 per million, sit below the peers and take 1.3 back."
+      "why": "Residents register 197 industrial designs and 160 patents a year per million people, far above its peers."
     },
     {
       "type": "pair",
@@ -347,15 +408,11 @@
           }
         ]
       },
-      "why": "Italy earns almost the same, $53,606 a person against $53,993 for the United Kingdom, yet scores 53.7 on Agency to the United Kingdom's 94.7. Italy registers 3.1 new businesses a year for every 1,000 people of working age, where the United Kingdom registers 19. On business entry efficiency, Italy scores 81 and the United Kingdom 100. Starting a business takes seven procedures in Italy and four in the United Kingdom."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Italy earns about the same, $53,606 a person to $53,993, and scores 53.7 on Agency to 94.7. A founder goes through seven procedures in Italy and four in the United Kingdom."
     },
     {
       "type": "text",
-      "text": "Anticipation, Learning, Adaptability and Building sit within 10 points of the peer median, so none of them is a case here, and no capability trails the peers by 10 points or more. Both leads rest on rows about firms: how many start each year, and how many designs, patents and trademarks residents file."
+      "text": "The United Kingdom leads on starting firms and registering designs, and is level with its peers almost everywhere else."
     }
   ]
 }

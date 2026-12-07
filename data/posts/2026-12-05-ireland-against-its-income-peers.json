@@ -4,18 +4,15 @@
   "kind": "country",
   "subject": "IRL",
   "question": "Is Ireland more capable than its income suggests?",
-  "title": "Ireland leads its income peers on Building through manufacturing and high technology exports",
-  "dek": "On Building, Ireland scores 31.9 points above the countries nearest to it in income, the widest gap in its profile. Manufacturing and high technology exports carry most of it. Adaptability trails the peers by 12.4 points.",
+  "title": "Ireland's lead on Building is manufacturing and high technology exports",
+  "dek": "Ireland scores 31.9 points above its income peers on Building. Manufacturing is 33.9% of its GDP; in the Emirates, 9.4%.",
   "lead": {
     "figure": "+31.9",
-    "caption": "points above the median of its 10 income peers on Building, the widest gap Ireland has"
+    "caption": "points above its income peers on Building, the widest gap Ireland has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 6,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "IRL"
@@ -33,12 +30,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Ireland with the 10 countries nearest to it in income per person: Singapore, Norway, Switzerland, the United States, Denmark, the Netherlands, the United Arab Emirates, Austria, Belgium and Sweden. Six of its nine capabilities have usable evidence. Trust, Experimentation and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Ireland is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "IRL",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 76,
+            "peerMedian": 79.6,
+            "gap": -3.6,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 69.3,
+            "peerMedian": 61.6,
+            "gap": 7.7,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 91.2,
+            "peerMedian": 91.6,
+            "gap": -0.4,
+            "confidence": 0.453
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 82.8,
+            "peerMedian": 79,
+            "gap": 3.8,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 59.9,
+            "peerMedian": 72.3,
+            "gap": -12.4,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 79.7,
+            "peerMedian": 47.8,
+            "gap": 31.9,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -160,11 +221,7 @@
           "A11"
         ]
       },
-      "why": "Manufacturing is 33.9% of Ireland's GDP, and that row adds 17 of the 31.9 points. High technology goods are 53.5% of manufactured exports, which adds 13.2. Ireland scores 2.27 on the economic complexity index, which adds 3.7. Utility connections score 65 out of 100, below the peers, and take 4.2 points back."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "Manufacturing is 33.9% of GDP and high technology goods are 53.5% of manufactured exports, both far above its peers."
     },
     {
       "type": "gap",
@@ -283,7 +340,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Ireland's exports score 0.33 on a concentration index where lower is more diversified, and that row takes 7.2 of the 12.4 points off the score. Of the products Ireland did not export competitively at the start of the period, it now exports 1.27% competitively, which takes off six. Of the unemployed, 23.4% have been out of work for a year or more, which takes off 1.8. Unemployment, at 4.6% of the labour force, sits level with the peers and adds 0.1."
+      "why": "Its exports rest on fewer products than its peers', with a concentration index of 0.33, and few new products join them: 1.27%."
     },
     {
       "type": "pair",
@@ -348,15 +405,11 @@
           }
         ]
       },
-      "why": "The United Arab Emirates has the lower income, $69,702 a person against $131,338 for Ireland, and scores 22.5 on Building to Ireland's 79.7. Manufacturing is 33.9% of GDP in Ireland and 9.4% in the United Arab Emirates. High technology goods are 53.5% of Ireland's manufactured exports and 8.96% of the Emirates'. Ireland scores 2.27 on the economic complexity index and the Emirates 0.84."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "The United Arab Emirates earns about half as much, $69,702 a person to $131,338, and scores 22.5 on Building to 79.7. High technology goods are 9% of its manufactured exports."
     },
     {
       "type": "text",
-      "text": "Anticipation, Agency, Coordination and Learning sit within 10 points of the peer median, so none of them is a case here. Ireland's lead on Building comes from how much it manufactures and how much of that is high technology. Its gap on Adaptability comes from a concentrated export basket and few new export products."
+      "text": "Ireland's lead rests on a large, high technology manufacturing sector, and its exports are more concentrated than its peers'."
     }
   ]
 }

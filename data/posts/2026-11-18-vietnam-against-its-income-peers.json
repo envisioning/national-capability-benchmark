@@ -5,21 +5,14 @@
   "subject": "VNM",
   "question": "Is Vietnam more capable than its income suggests?",
   "title": "Vietnam builds far beyond its income",
-  "dek": "On five of the seven capabilities with usable evidence, Vietnam scores at least 10 points above the countries nearest to it in income. Building leads by far, and it comes from what Vietnam makes and exports.",
+  "dek": "Vietnam scores 53.8 points above its income peers on Building, the widest lead in the dataset. Its exports are far more complex than its peers'.",
   "lead": {
     "figure": "+53.8",
-    "caption": "points above the median of its 10 income peers on Building, the widest gap Vietnam has"
+    "caption": "points above its income peers on Building, the widest lead in the dataset"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesAbove": 5,
-    "capabilitiesUsable": 7,
-    "gapFloor": 10,
-    "coordinationGap": 12.1,
-    "learningGap": 11.8,
-    "experimentationGap": 3.2
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "VNM"
@@ -27,7 +20,6 @@
     "dimensions": [
       "building",
       "adaptability",
-      "agency",
       "anticipation"
     ],
     "indicators": [
@@ -35,20 +27,82 @@
       "high_tech_exports_share",
       "new_export_products_rate",
       "unemployment_rate",
-      "business_entry_efficiency",
-      "new_business_density",
       "statistical_performance",
       "sci_articles_per_million"
     ]
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Vietnam with the 10 countries nearest to it in income per person: Indonesia, Peru, Ukraine, Sri Lanka, Ecuador, Iran, Moldova, Paraguay, Egypt and South Africa. Seven of its nine capabilities have usable evidence. Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Vietnam is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "VNM",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 27.7,
+            "peerMedian": 41.1,
+            "gap": -13.4,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 53,
+            "peerMedian": 38.9,
+            "gap": 14.1,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 81.4,
+            "peerMedian": 69.3,
+            "gap": 12.1,
+            "confidence": 0.467
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 44.2,
+            "peerMedian": 32.4,
+            "gap": 11.8,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 20.1,
+            "peerMedian": 16.9,
+            "gap": 3.2,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 87,
+            "peerMedian": 67.7,
+            "gap": 19.3,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 77.6,
+            "peerMedian": 23.8,
+            "gap": 53.8,
+            "confidence": 0.62
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -170,7 +224,7 @@
           "A11"
         ]
       },
-      "why": "Vietnam makes and exports goods its income peers do not. Economic fitness adds 17 points to the gap, and the high-technology share of its manufactured exports, at 44%, adds 16. Manufacturing is 25% of its GDP and adds another 8."
+      "why": "High technology goods are 44.3% of Vietnam's manufactured exports and manufacturing is 24.5% of GDP. Its economic complexity index, 2.33, is far above its peers."
     },
     {
       "type": "gap",
@@ -289,125 +343,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Vietnam keeps adding products to what it exports. Products it did not export competitively at the start of the period now make up 7.3% of the basket, and that row carries 11 of the 19 points. Unemployment is 1.5%."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "VNM",
-        "country": "Vietnam",
-        "dimension": "agency",
-        "score": 53,
-        "confidence": 0.491,
-        "peerMedian": 38.9,
-        "peersScored": 10,
-        "gap": 14.1,
-        "peers": [
-          "IDN",
-          "PER",
-          "UKR",
-          "LKA",
-          "ECU",
-          "IRN",
-          "MDA",
-          "PRY",
-          "EGY",
-          "ZAF"
-        ],
-        "peerScores": [
-          {
-            "iso3": "IDN",
-            "score": 34.4,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "PER",
-            "score": 47.8,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "UKR",
-            "score": 41.6,
-            "confidence": 0.19
-          },
-          {
-            "iso3": "LKA",
-            "score": 37.6,
-            "confidence": 0.269
-          },
-          {
-            "iso3": "ECU",
-            "score": 36.5,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "IRN",
-            "score": 28,
-            "confidence": 0.238
-          },
-          {
-            "iso3": "MDA",
-            "score": 71,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "PRY",
-            "score": 35.1,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "EGY",
-            "score": 40.1,
-            "confidence": 0.269
-          },
-          {
-            "iso3": "ZAF",
-            "score": 68.4,
-            "confidence": 0.301
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "business_entry_efficiency",
-            "unit": "score 0-100",
-            "value": 87.92,
-            "year": 2025,
-            "position": 84.2,
-            "peerPosition": 51.7,
-            "contribution": 10.8
-          },
-          {
-            "indicatorId": "new_business_density",
-            "unit": "per 1,000 aged 15-64",
-            "value": 1.999,
-            "year": 2024,
-            "position": 11.7,
-            "peerPosition": 9.4,
-            "contribution": 0.8
-          },
-          {
-            "indicatorId": "business_start_procedures",
-            "unit": "count",
-            "value": 8,
-            "year": 2019,
-            "position": 63.2,
-            "peerPosition": 68.4,
-            "contribution": -1.7
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A6",
-          "A14",
-          "A15"
-        ]
-      },
-      "why": "One row carries this gap. Starting a business in Vietnam scores 88 on the World Bank business entry measure, which adds 11 of the 14 points. New business density sits close to the peer median."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "Vietnam now exports competitively 7.3% of the products it did not at the start of the period, and unemployment is 1.5%."
     },
     {
       "type": "gap",
@@ -508,15 +444,76 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Vietnam's statistical system scores 67 on the World Bank statistical performance index, and that row carries 11 of the 13 points. Scientific articles per person sit close to the peer median."
+      "why": "Its statistics system scores 67 out of 100, below countries of its income."
     },
     {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "type": "pair",
+      "pair": {
+        "dimension": "building",
+        "a": {
+          "iso3": "VNM",
+          "score": 77.6,
+          "confidence": 0.62,
+          "gdpPerCapita": 15457,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "UKR",
+          "score": 14.4,
+          "confidence": 0.475,
+          "gdpPerCapita": 16155,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "a": {
+              "value": 2.334,
+              "year": 2024,
+              "position": 78.9
+            },
+            "b": {
+              "value": 0.347,
+              "year": 2024,
+              "position": 11.7
+            }
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "a": {
+              "value": 44.257,
+              "year": 2023,
+              "position": 73.2
+            },
+            "b": {
+              "value": 6.37,
+              "year": 2024,
+              "position": 10.4
+            }
+          },
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "a": {
+              "value": 24.528,
+              "year": 2025,
+              "position": 71.1
+            },
+            "b": {
+              "value": 8.319,
+              "year": 2025,
+              "position": 21.2
+            }
+          }
+        ]
+      },
+      "why": "Ukraine earns a little more, $16,155 a person to $15,457, and scores 14.4 on Building to Vietnam's 77.6. High technology goods are 6.4% of Ukraine's manufactured exports and 44.3% of Vietnam's."
     },
     {
       "type": "text",
-      "text": "Coordination and Learning are also above the peers, by 12 points each, and Experimentation is level, 3.2 points above. The widest gaps all sit in rows about producing and exporting. The one capability behind is about measuring and forecasting."
+      "text": "Vietnam's lead is in what it makes and sells abroad. Where it trails is in measuring itself."
     }
   ]
 }

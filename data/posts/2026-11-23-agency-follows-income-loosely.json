@@ -5,30 +5,20 @@
   "subject": "agency",
   "question": "Does it take a rich country to make starting something easy?",
   "title": "Agency follows income only loosely",
-  "dek": "Across 128 countries, Agency correlates 0.49 with income per person. The countries that break the pattern do so on how many new businesses they register and how hard it is to register one.",
+  "dek": "Across 128 countries, Agency correlates 0.49 with income. The leaders register far more new firms. In the countries furthest behind, registering one takes 13 procedures.",
   "lead": {
     "figure": "0.49",
-    "caption": "the correlation between Agency and income per person across 128 countries"
+    "caption": "the correlation between Agency and income per person, across 128 countries"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "incomeR": 0.49,
-    "incomeN": 128,
-    "scored": 73,
-    "level": 34,
-    "gapFloor": 10,
-    "anticipationR": 0.87,
-    "doingBusinessYear": 2019
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "NZL",
       "GBR",
-      "MUS",
       "PHL",
-      "BIH",
-      "URY"
+      "BIH"
     ],
     "dimensions": [
       "agency"
@@ -41,16 +31,653 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "Agency asks how easily a person or a firm can turn an intention into action. Today its score reads three rows: new businesses registered for every 1,000 people of working age, the World Bank's business entry efficiency score, and the number of procedures it takes to start a business."
-    },
-    {
-      "type": "text",
-      "text": "Across 128 countries, Agency correlates 0.49 with income per person, so income explains much less of it than it does of Anticipation. Of the 73 countries compared with the 10 nearest to them in income, 34 sit within 10 points of their peers' median. The cases below are the widest gaps on each side."
-    },
-    {
-      "type": "heading",
-      "text": "Ahead of their income peers"
+      "type": "spread",
+      "spread": {
+        "dimension": "agency",
+        "r": 0.49,
+        "points": [
+          {
+            "iso3": "BRA",
+            "income": 20025,
+            "score": 44.6
+          },
+          {
+            "iso3": "USA",
+            "income": 76931,
+            "score": 71.3
+          },
+          {
+            "iso3": "NLD",
+            "income": 71378,
+            "score": 52.2
+          },
+          {
+            "iso3": "CHE",
+            "income": 85732,
+            "score": 46.1
+          },
+          {
+            "iso3": "SGP",
+            "income": 139593,
+            "score": 88
+          },
+          {
+            "iso3": "KOR",
+            "income": 55697,
+            "score": 69.3
+          },
+          {
+            "iso3": "EST",
+            "income": 41604,
+            "score": 93.9
+          },
+          {
+            "iso3": "IND",
+            "income": 10039,
+            "score": 26.7
+          },
+          {
+            "iso3": "CHL",
+            "income": 30863,
+            "score": 64
+          },
+          {
+            "iso3": "ZAF",
+            "income": 13592,
+            "score": 68.4
+          },
+          {
+            "iso3": "MEX",
+            "income": 21912,
+            "score": 41.8
+          },
+          {
+            "iso3": "ARG",
+            "income": 27847,
+            "score": 22.5
+          },
+          {
+            "iso3": "COL",
+            "income": 18779,
+            "score": 55.3
+          },
+          {
+            "iso3": "PER",
+            "income": 16079,
+            "score": 47.8
+          },
+          {
+            "iso3": "URY",
+            "income": 32742,
+            "score": 35.4
+          },
+          {
+            "iso3": "CRI",
+            "income": 28443,
+            "score": 45.7
+          },
+          {
+            "iso3": "DEU",
+            "income": 62824,
+            "score": 33.1
+          },
+          {
+            "iso3": "FRA",
+            "income": 55125,
+            "score": 59.8
+          },
+          {
+            "iso3": "GBR",
+            "income": 53993,
+            "score": 94.7
+          },
+          {
+            "iso3": "ESP",
+            "income": 49318,
+            "score": 53.8
+          },
+          {
+            "iso3": "PRT",
+            "income": 42577,
+            "score": 66.5
+          },
+          {
+            "iso3": "POL",
+            "income": 46925,
+            "score": 58.7
+          },
+          {
+            "iso3": "SWE",
+            "income": 63362,
+            "score": 63.2
+          },
+          {
+            "iso3": "FIN",
+            "income": 55735,
+            "score": 62.5
+          },
+          {
+            "iso3": "IRL",
+            "income": 131338,
+            "score": 69.3
+          },
+          {
+            "iso3": "CAN",
+            "income": 57990,
+            "score": 70.6
+          },
+          {
+            "iso3": "AUS",
+            "income": 60194,
+            "score": 94.7
+          },
+          {
+            "iso3": "JPN",
+            "income": 48283,
+            "score": 33.2
+          },
+          {
+            "iso3": "CHN",
+            "income": 25067,
+            "score": 87.3
+          },
+          {
+            "iso3": "IDN",
+            "income": 15091,
+            "score": 34.4
+          },
+          {
+            "iso3": "VNM",
+            "income": 15457,
+            "score": 53
+          },
+          {
+            "iso3": "PHL",
+            "income": 10748,
+            "score": 13.2
+          },
+          {
+            "iso3": "MYS",
+            "income": 35461,
+            "score": 56
+          },
+          {
+            "iso3": "THA",
+            "income": 22432,
+            "score": 44.6
+          },
+          {
+            "iso3": "TUR",
+            "income": 37301,
+            "score": 54.5
+          },
+          {
+            "iso3": "ISR",
+            "income": 48197,
+            "score": 66.2
+          },
+          {
+            "iso3": "ARE",
+            "income": 69702,
+            "score": 54.6
+          },
+          {
+            "iso3": "NGA",
+            "income": 8145,
+            "score": 37.4
+          },
+          {
+            "iso3": "KEN",
+            "income": 5995,
+            "score": 39.3
+          },
+          {
+            "iso3": "RWA",
+            "income": 3559,
+            "score": 65
+          },
+          {
+            "iso3": "ETH",
+            "income": 3095,
+            "score": 25.4
+          },
+          {
+            "iso3": "BOL",
+            "income": 11001,
+            "score": 22.3
+          },
+          {
+            "iso3": "PRY",
+            "income": 17246,
+            "score": 35.1
+          },
+          {
+            "iso3": "ECU",
+            "income": 14319,
+            "score": 36.5
+          },
+          {
+            "iso3": "PAN",
+            "income": 37516,
+            "score": 52.9
+          },
+          {
+            "iso3": "GTM",
+            "income": 12987,
+            "score": 39.7
+          },
+          {
+            "iso3": "HND",
+            "income": 6726,
+            "score": 24.6
+          },
+          {
+            "iso3": "SLV",
+            "income": 12050,
+            "score": 30.4
+          },
+          {
+            "iso3": "DOM",
+            "income": 24543,
+            "score": 38.4
+          },
+          {
+            "iso3": "PAK",
+            "income": 5617,
+            "score": 57.7
+          },
+          {
+            "iso3": "BGD",
+            "income": 8677,
+            "score": 36.7
+          },
+          {
+            "iso3": "RUS",
+            "income": 42358,
+            "score": 48.8
+          },
+          {
+            "iso3": "EGY",
+            "income": 17265,
+            "score": 40.1
+          },
+          {
+            "iso3": "COD",
+            "income": 1641,
+            "score": 46.4
+          },
+          {
+            "iso3": "IRN",
+            "income": 16834,
+            "score": 28
+          },
+          {
+            "iso3": "TZA",
+            "income": 3821,
+            "score": 31.1
+          },
+          {
+            "iso3": "ITA",
+            "income": 53606,
+            "score": 53.7
+          },
+          {
+            "iso3": "MMR",
+            "income": 5137,
+            "score": 37.9
+          },
+          {
+            "iso3": "UGA",
+            "income": 2980,
+            "score": 21.5
+          },
+          {
+            "iso3": "IRQ",
+            "income": 12192,
+            "score": 31.8
+          },
+          {
+            "iso3": "AGO",
+            "income": 8760,
+            "score": 52.5
+          },
+          {
+            "iso3": "UKR",
+            "income": 16155,
+            "score": 41.6
+          },
+          {
+            "iso3": "MAR",
+            "income": 9495,
+            "score": 55.4
+          },
+          {
+            "iso3": "UZB",
+            "income": 11623,
+            "score": 66.7
+          },
+          {
+            "iso3": "MOZ",
+            "income": 1451,
+            "score": 26.9
+          },
+          {
+            "iso3": "GHA",
+            "income": 7358,
+            "score": 39.1
+          },
+          {
+            "iso3": "MDG",
+            "income": 1668,
+            "score": 40.6
+          },
+          {
+            "iso3": "CIV",
+            "income": 7015,
+            "score": 69.9
+          },
+          {
+            "iso3": "NPL",
+            "income": 5277,
+            "score": 35.4
+          },
+          {
+            "iso3": "MLI",
+            "income": 2993,
+            "score": 36.3
+          },
+          {
+            "iso3": "BFA",
+            "income": 2625,
+            "score": 56.7
+          },
+          {
+            "iso3": "ZMB",
+            "income": 3742,
+            "score": 38.6
+          },
+          {
+            "iso3": "LKA",
+            "income": 14583,
+            "score": 37.6
+          },
+          {
+            "iso3": "KAZ",
+            "income": 37851,
+            "score": 66.6
+          },
+          {
+            "iso3": "ROU",
+            "income": 40846,
+            "score": 62.3
+          },
+          {
+            "iso3": "ZWE",
+            "income": 5529,
+            "score": 37.1
+          },
+          {
+            "iso3": "GIN",
+            "income": 4217,
+            "score": 38.7
+          },
+          {
+            "iso3": "BDI",
+            "income": 1067,
+            "score": 44.9
+          },
+          {
+            "iso3": "TUN",
+            "income": 13018,
+            "score": 63.3
+          },
+          {
+            "iso3": "BEL",
+            "income": 63488,
+            "score": 66.3
+          },
+          {
+            "iso3": "JOR",
+            "income": 10794,
+            "score": 38
+          },
+          {
+            "iso3": "CZE",
+            "income": 49292,
+            "score": 55.6
+          },
+          {
+            "iso3": "TJK",
+            "income": 5062,
+            "score": 59.4
+          },
+          {
+            "iso3": "PNG",
+            "income": 4456,
+            "score": 32.2
+          },
+          {
+            "iso3": "GRC",
+            "income": 38219,
+            "score": 66.7
+          },
+          {
+            "iso3": "AZE",
+            "income": 22314,
+            "score": 65.6
+          },
+          {
+            "iso3": "HUN",
+            "income": 41161,
+            "score": 58.1
+          },
+          {
+            "iso3": "AUT",
+            "income": 63970,
+            "score": 34.4
+          },
+          {
+            "iso3": "BLR",
+            "income": 29666,
+            "score": 45.8
+          },
+          {
+            "iso3": "LAO",
+            "income": 8873,
+            "score": 35.4
+          },
+          {
+            "iso3": "KGZ",
+            "income": 7878,
+            "score": 64.1
+          },
+          {
+            "iso3": "SRB",
+            "income": 27603,
+            "score": 59.2
+          },
+          {
+            "iso3": "COG",
+            "income": 6194,
+            "score": 24.9
+          },
+          {
+            "iso3": "BGR",
+            "income": 35326,
+            "score": 68.3
+          },
+          {
+            "iso3": "DNK",
+            "income": 72723,
+            "score": 59.9
+          },
+          {
+            "iso3": "NOR",
+            "income": 95173,
+            "score": 66.9
+          },
+          {
+            "iso3": "SVK",
+            "income": 40690,
+            "score": 61.3
+          },
+          {
+            "iso3": "NZL",
+            "income": 48233,
+            "score": 97.6
+          },
+          {
+            "iso3": "GEO",
+            "income": 25136,
+            "score": 81.7
+          },
+          {
+            "iso3": "HRV",
+            "income": 44172,
+            "score": 81.1
+          },
+          {
+            "iso3": "MNG",
+            "income": 17773,
+            "score": 56.2
+          },
+          {
+            "iso3": "BIH",
+            "income": 21178,
+            "score": 27
+          },
+          {
+            "iso3": "NAM",
+            "income": 10242,
+            "score": 42.5
+          },
+          {
+            "iso3": "ARM",
+            "income": 21153,
+            "score": 70.3
+          },
+          {
+            "iso3": "LTU",
+            "income": 48840,
+            "score": 48.4
+          },
+          {
+            "iso3": "JAM",
+            "income": 11358,
+            "score": 65.4
+          },
+          {
+            "iso3": "GMB",
+            "income": 3167,
+            "score": 35.8
+          },
+          {
+            "iso3": "BWA",
+            "income": 17687,
+            "score": 66.7
+          },
+          {
+            "iso3": "LSO",
+            "income": 2721,
+            "score": 51.7
+          },
+          {
+            "iso3": "MDA",
+            "income": 17087,
+            "score": 71
+          },
+          {
+            "iso3": "ALB",
+            "income": 22724,
+            "score": 46.2
+          },
+          {
+            "iso3": "GNB",
+            "income": 2814,
+            "score": 32.8
+          },
+          {
+            "iso3": "SVN",
+            "income": 49091,
+            "score": 57.3
+          },
+          {
+            "iso3": "LVA",
+            "income": 38801,
+            "score": 70.9
+          },
+          {
+            "iso3": "MKD",
+            "income": 25095,
+            "score": 65.2
+          },
+          {
+            "iso3": "CYP",
+            "income": 54103,
+            "score": 58
+          },
+          {
+            "iso3": "TTO",
+            "income": 31722,
+            "score": 44.2
+          },
+          {
+            "iso3": "MUS",
+            "income": 28770,
+            "score": 87
+          },
+          {
+            "iso3": "CMR",
+            "income": 4946,
+            "score": 62.4
+          },
+          {
+            "iso3": "TCD",
+            "income": 2481,
+            "score": 29.9
+          },
+          {
+            "iso3": "SEN",
+            "income": 4669,
+            "score": 48.5
+          },
+          {
+            "iso3": "SLE",
+            "income": 3176,
+            "score": 50.2
+          },
+          {
+            "iso3": "TGO",
+            "income": 3486,
+            "score": 63
+          },
+          {
+            "iso3": "LBR",
+            "income": 1693,
+            "score": 39.5
+          },
+          {
+            "iso3": "CAF",
+            "income": 1123,
+            "score": 22.4
+          },
+          {
+            "iso3": "MRT",
+            "income": 6559,
+            "score": 44.5
+          },
+          {
+            "iso3": "TLS",
+            "income": 4110,
+            "score": 52
+          },
+          {
+            "iso3": "SWZ",
+            "income": 10707,
+            "score": 52
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -164,7 +791,7 @@
           "A15"
         ]
       },
-      "why": "New Zealand registers 16 new businesses a year for every 1,000 people of working age, and that row adds 26 of the 41 points. Starting a business there takes one procedure, which adds nine more. Business entry efficiency, at 97, adds four."
+      "why": "New Zealand registers 16 new firms a year per 1,000 working-age people, and a founder goes through one procedure."
     },
     {
       "type": "gap",
@@ -278,125 +905,7 @@
           "A15"
         ]
       },
-      "why": "The United Kingdom registers 19 new businesses a year for every 1,000 people of working age, which puts it at the top of the scale and adds 26 of the 37 points. Business entry efficiency, at 100, adds six more."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "MUS",
-        "country": "Mauritius",
-        "dimension": "agency",
-        "score": 87,
-        "confidence": 0.491,
-        "peerMedian": 52.5,
-        "peersScored": 10,
-        "gap": 34.5,
-        "peers": [
-          "CRI",
-          "BLR",
-          "ARG",
-          "SRB",
-          "CHL",
-          "TTO",
-          "URY",
-          "GEO",
-          "MKD",
-          "CHN"
-        ],
-        "peerScores": [
-          {
-            "iso3": "CRI",
-            "score": 45.7,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "BLR",
-            "score": 45.8,
-            "confidence": 0.269
-          },
-          {
-            "iso3": "ARG",
-            "score": 22.5,
-            "confidence": 0.301
-          },
-          {
-            "iso3": "SRB",
-            "score": 59.2,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "CHL",
-            "score": 64,
-            "confidence": 0.285
-          },
-          {
-            "iso3": "TTO",
-            "score": 44.2,
-            "confidence": 0.427
-          },
-          {
-            "iso3": "URY",
-            "score": 35.4,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "GEO",
-            "score": 81.7,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "MKD",
-            "score": 65.2,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "CHN",
-            "score": 87.3,
-            "confidence": 0.301
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "new_business_density",
-            "unit": "per 1,000 aged 15-64",
-            "value": 13.975,
-            "year": 2024,
-            "position": 83.6,
-            "peerPosition": 28.7,
-            "contribution": 18.3
-          },
-          {
-            "indicatorId": "business_entry_efficiency",
-            "unit": "score 0-100",
-            "value": 94.888,
-            "year": 2025,
-            "position": 93.3,
-            "peerPosition": 69,
-            "contribution": 8.1
-          },
-          {
-            "indicatorId": "business_start_procedures",
-            "unit": "count",
-            "value": 4,
-            "year": 2019,
-            "position": 84.2,
-            "peerPosition": 73.7,
-            "contribution": 3.5
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A6",
-          "A14",
-          "A15"
-        ]
-      },
-      "why": "Mauritius registers 14 new businesses a year for every 1,000 people of working age, and that row adds 18 of the 34.5 points. Business entry efficiency, at 95, adds eight, and its four procedures to start a business add 3.5."
-    },
-    {
-      "type": "heading",
-      "text": "Behind their income peers"
+      "why": "The United Kingdom registers 19.2 new firms a year per 1,000 working-age people, the most of the four, and business entry scores 100 out of 100."
     },
     {
       "type": "gap",
@@ -505,7 +1014,7 @@
           "A15"
         ]
       },
-      "why": "The Philippines scores 24 on business entry efficiency, the bottom of the scale, and that row costs 22 of the 29 points. Starting a business took 13 procedures in 2019, which costs another eight, and it registers 0.5 new businesses a year for every 1,000 people of working age."
+      "why": "Business entry in the Philippines scores 24 out of 100, and a founder goes through 13 procedures."
     },
     {
       "type": "gap",
@@ -619,129 +1128,11 @@
           "A15"
         ]
       },
-      "why": "Bosnia and Herzegovina scores 50 on business entry efficiency while its income peers sit near the top of the scale, and that row costs 19 points. Starting a business took 13 procedures in 2019, which costs another 13."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "URY",
-        "country": "Uruguay",
-        "dimension": "agency",
-        "score": 35.4,
-        "confidence": 0.491,
-        "peerMedian": 55.3,
-        "peersScored": 10,
-        "gap": -19.9,
-        "peers": [
-          "TTO",
-          "CHL",
-          "BGR",
-          "MYS",
-          "BLR",
-          "MUS",
-          "TUR",
-          "PAN",
-          "CRI",
-          "KAZ"
-        ],
-        "peerScores": [
-          {
-            "iso3": "TTO",
-            "score": 44.2,
-            "confidence": 0.427
-          },
-          {
-            "iso3": "CHL",
-            "score": 64,
-            "confidence": 0.285
-          },
-          {
-            "iso3": "BGR",
-            "score": 68.3,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "MYS",
-            "score": 56,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "BLR",
-            "score": 45.8,
-            "confidence": 0.269
-          },
-          {
-            "iso3": "MUS",
-            "score": 87,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "TUR",
-            "score": 54.5,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "PAN",
-            "score": 52.9,
-            "confidence": 0.269
-          },
-          {
-            "iso3": "CRI",
-            "score": 45.7,
-            "confidence": 0.491
-          },
-          {
-            "iso3": "KAZ",
-            "score": 66.6,
-            "confidence": 0.491
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "business_entry_efficiency",
-            "unit": "score 0-100",
-            "value": 30.022,
-            "year": 2025,
-            "position": 8.3,
-            "peerPosition": 83.5,
-            "contribution": -25.1
-          },
-          {
-            "indicatorId": "new_business_density",
-            "unit": "per 1,000 aged 15-64",
-            "value": 3.232,
-            "year": 2024,
-            "position": 19.1,
-            "peerPosition": 26.7,
-            "contribution": -2.5
-          },
-          {
-            "indicatorId": "business_start_procedures",
-            "unit": "count",
-            "value": 5,
-            "year": 2019,
-            "position": 78.9,
-            "peerPosition": 71.1,
-            "contribution": 2.6
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A6",
-          "A14",
-          "A15"
-        ]
-      },
-      "why": "Uruguay scores 30 on business entry efficiency, and that row alone costs 25 points, more than the whole gap of 19.9. Its five procedures to start a business win back 2.6."
-    },
-    {
-      "type": "heading",
-      "text": "What the six have in common"
+      "why": "Business entry in Bosnia and Herzegovina scores 50 out of 100, and a founder goes through 13 procedures."
     },
     {
       "type": "text",
-      "text": "The countries ahead all register far more new businesses than their income peers, and that one row carries most of each gap. The countries behind score low on business entry efficiency, and two of them also needed 13 procedures to start a business. The procedures row stops in 2019, the last Doing Business round, so it reads an older year than the other two."
+      "text": "Above the line, many firms start each year. Below it, the paperwork is long, and income explains only part of either."
     }
   ]
 }
