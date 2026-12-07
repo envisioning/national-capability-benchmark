@@ -5,17 +5,14 @@
   "subject": "NZL",
   "question": "Is New Zealand more capable than its income suggests?",
   "title": "New Zealand starts firms far beyond its income",
-  "dek": "On Agency, New Zealand scores 41 points above the countries nearest to it in income, the widest gap in its profile. Most of it comes from how many new firms it registers. Learning is also ahead, while Building and Adaptability trail.",
+  "dek": "New Zealand scores 41.1 points above its income peers on Agency. It registers 16 new firms a year per 1,000 working-age people; Italy registers three.",
   "lead": {
     "figure": "+41.1",
-    "caption": "points above the median of its 10 income peers on Agency, the widest gap New Zealand has"
+    "caption": "points above its income peers on Agency, the widest gap New Zealand has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 6,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "NZL"
@@ -39,12 +36,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares New Zealand with the 10 countries nearest to it in income per person: Israel, Japan, Lithuania, Slovenia, Czechia, Spain, Poland, Croatia, Italy and the United Kingdom. Six of its nine capabilities have usable evidence. Coordination, Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where New Zealand is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "NZL",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 77.5,
+            "peerMedian": 70.4,
+            "gap": 7.1,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 97.6,
+            "peerMedian": 56.5,
+            "gap": 41.1,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 84.4,
+            "peerMedian": 61.4,
+            "gap": 23,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 42.6,
+            "peerMedian": 40.9,
+            "gap": 1.7,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 62.4,
+            "peerMedian": 72.7,
+            "gap": -10.3,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 30.2,
+            "peerMedian": 52.6,
+            "gap": -22.4,
+            "confidence": 0.62
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -158,7 +219,7 @@
           "A15"
         ]
       },
-      "why": "New Zealand registers 16 new businesses a year for every 1,000 people of working age, and that row adds 26 of the 41 points. Starting a business there takes one procedure, which adds nine more. Business entry efficiency, at 97, adds four."
+      "why": "New Zealand registers 16 new firms a year per 1,000 working-age people, and a founder goes through one procedure."
     },
     {
       "type": "gap",
@@ -270,11 +331,7 @@
           "A7"
         ]
       },
-      "why": "In New Zealand, 66% of firms offer formal training, and that row adds 12 of the 23 points. Its research is cited 1.8 times as often as the world average, which adds 9.6. The Human Capital Index, at 0.78, sits close to the peer median."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "Most firms in New Zealand train their staff, 66%, and its research is cited 1.82 times the world average."
     },
     {
       "type": "gap",
@@ -396,7 +453,7 @@
           "A11"
         ]
       },
-      "why": "New Zealand scores 0.49 on the economic complexity index, well below its peers, and that row takes 12 of the 22 points off the score. Manufacturing is 8.3% of GDP and takes 4.5 more. High technology goods make up 13% of manufactured exports, close to the peer median."
+      "why": "Manufacturing is 8.3% of GDP and the economic complexity index is 0.49, both well below its peers."
     },
     {
       "type": "gap",
@@ -515,7 +572,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Products New Zealand did not export competitively at the start of the period make up 0.9% of its exports now, and that row takes 9.6 of the 10 points off the score. Its exports are also more concentrated than its peers, at 0.20 on an index where lower is more diversified, which takes 2.6 more. A smaller long-term unemployment share, 23.7% of the unemployed, gives two points back."
+      "why": "Few products join its exports: it now exports competitively 0.9% of those it did not at the start."
     },
     {
       "type": "pair",
@@ -580,15 +637,11 @@
           }
         ]
       },
-      "why": "Italy has the higher income, $53,606 a person against $48,233 for New Zealand, yet scores 53.7 on Agency to New Zealand's 97.6. Italy registers 3.1 new businesses a year for every 1,000 people of working age, where New Zealand registers 16. Starting a business takes seven procedures in Italy and one in New Zealand. On business entry efficiency, Italy scores 81 and New Zealand 97."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Italy earns more, $53,606 a person to $48,233, and scores 53.7 on Agency to 97.6. A founder in Italy goes through seven procedures; in New Zealand, one."
     },
     {
       "type": "text",
-      "text": "Anticipation and Experimentation sit within 10 points of the peer median, so neither is a case here. The two leads rest on how easily firms start and how many of them train their staff. The two shortfalls rest on what New Zealand makes and how few new products it adds to its exports."
+      "text": "New Zealand is quick to start firms and slow to add new things to make and export."
     }
   ]
 }

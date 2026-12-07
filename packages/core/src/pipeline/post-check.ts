@@ -96,14 +96,17 @@ export function unknownTags(post: PostFile): string[] {
  * mean. Posts dated from SHORT_FROM fail validation on these; older posts
  * warn until they are rewritten.
  */
-export const SHORT_FROM = '2026-12-08'
+export const SHORT_FROM = '2026-11-18'
 
 export const WORD_LIMITS = { title: 12, dek: 30, why: 40, text: 45, total: 200 } as const
 
 /** Phrases that restate a chart or pad a post. Each one has a chart that says it better. */
 export const SLOP_PATTERNS: ReadonlyArray<[RegExp, string]> = [
   [/\bthis post\b/i, 'talks about the post instead of the data'],
-  [/\b(adds?|takes?( off| back)?|wins? back)\s+(another\s+)?[\d.]+(\s+(more|of the [\d.]+))?(\s+points)?\b/i, 'walks the waterfall arithmetic the chart already draws'],
+  [
+    /\b(?:adds?|takes?|wins?)(?: off| back)?\s+(?:another\s+)?[\d.]+(?:\s+more|\s+of the [\d.]+|\s+points)\b|\b(?:takes?|wins?) (?:off|back) [\d.]+|\bwhich (?:adds|takes) [\d.]+/i,
+    'walks the bars the chart already draws',
+  ],
   [/\brow by row\b/i, 'walks the waterfall arithmetic the chart already draws'],
   [/\bthe rest of the profile\b|\bsit(s)? within \S+ points\b/i, 'lists level capabilities the profile chart already shows'],
   [/\bleft out\b|\bdo not have usable evidence\b|\bhave usable evidence\b/i, 'explains coverage the profile chart already shows'],

@@ -5,27 +5,20 @@
   "subject": "anticipation",
   "question": "Can a country see change coming without being rich?",
   "title": "Anticipation follows income more closely than any other capability",
-  "dek": "Across 133 countries, Anticipation correlates 0.87 with income per person, the strongest tie of the nine. The few countries that break the pattern do so on two rows: scientific output and statistics.",
+  "dek": "Across 133 countries, Anticipation correlates 0.87 with income per person. The exceptions come down to how much science a country publishes, and how good its statistics are.",
   "lead": {
     "figure": "0.87",
-    "caption": "the correlation between Anticipation and income per person across 133 countries, the strongest of the nine capabilities"
+    "caption": "the correlation between Anticipation and income per person, across 133 countries"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "incomeR": 0.87,
-    "scored": 133,
-    "level": 95,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "DNK",
       "NOR",
-      "CHE",
       "ARE",
-      "TTO",
-      "COG"
+      "TTO"
     ],
     "dimensions": [
       "anticipation"
@@ -37,16 +30,678 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "Anticipation asks whether a country sees change coming. Today its score reads two rows: scientific articles published per million people, and the World Bank statistical performance index. The other rows the capability declares have no comparable data yet, which keeps confidence modest for every country."
-    },
-    {
-      "type": "text",
-      "text": "Most countries score close to their income peers here. 95 of the 133 sit within 10 points of the median of the 10 countries nearest to them in income. The cases below are the widest gaps on each side."
-    },
-    {
-      "type": "heading",
-      "text": "Ahead of their income peers"
+      "type": "spread",
+      "spread": {
+        "dimension": "anticipation",
+        "r": 0.87,
+        "points": [
+          {
+            "iso3": "BRA",
+            "income": 20025,
+            "score": 44.6
+          },
+          {
+            "iso3": "USA",
+            "income": 76931,
+            "score": 70.7
+          },
+          {
+            "iso3": "NLD",
+            "income": 71378,
+            "score": 76.2
+          },
+          {
+            "iso3": "CHE",
+            "income": 85732,
+            "score": 94
+          },
+          {
+            "iso3": "SGP",
+            "income": 139593,
+            "score": 83
+          },
+          {
+            "iso3": "KOR",
+            "income": 55697,
+            "score": 74.1
+          },
+          {
+            "iso3": "EST",
+            "income": 41604,
+            "score": 69.5
+          },
+          {
+            "iso3": "IND",
+            "income": 10039,
+            "score": 34.6
+          },
+          {
+            "iso3": "CHL",
+            "income": 30863,
+            "score": 54
+          },
+          {
+            "iso3": "ZAF",
+            "income": 13592,
+            "score": 42.9
+          },
+          {
+            "iso3": "MEX",
+            "income": 21912,
+            "score": 49.9
+          },
+          {
+            "iso3": "ARG",
+            "income": 27847,
+            "score": 41.2
+          },
+          {
+            "iso3": "COL",
+            "income": 18779,
+            "score": 43.7
+          },
+          {
+            "iso3": "PER",
+            "income": 16079,
+            "score": 42
+          },
+          {
+            "iso3": "URY",
+            "income": 32742,
+            "score": 43.3
+          },
+          {
+            "iso3": "CRI",
+            "income": 28443,
+            "score": 49.6
+          },
+          {
+            "iso3": "DEU",
+            "income": 62824,
+            "score": 71.2
+          },
+          {
+            "iso3": "FRA",
+            "income": 55125,
+            "score": 62.1
+          },
+          {
+            "iso3": "GBR",
+            "income": 53993,
+            "score": 71.9
+          },
+          {
+            "iso3": "ESP",
+            "income": 49318,
+            "score": 71.7
+          },
+          {
+            "iso3": "PRT",
+            "income": 42577,
+            "score": 79.7
+          },
+          {
+            "iso3": "POL",
+            "income": 46925,
+            "score": 63.5
+          },
+          {
+            "iso3": "SWE",
+            "income": 63362,
+            "score": 87.1
+          },
+          {
+            "iso3": "FIN",
+            "income": 55735,
+            "score": 84.9
+          },
+          {
+            "iso3": "IRL",
+            "income": 131338,
+            "score": 76
+          },
+          {
+            "iso3": "CAN",
+            "income": 57990,
+            "score": 78.7
+          },
+          {
+            "iso3": "AUS",
+            "income": 60194,
+            "score": 84.3
+          },
+          {
+            "iso3": "JPN",
+            "income": 48283,
+            "score": 61.9
+          },
+          {
+            "iso3": "CHN",
+            "income": 25067,
+            "score": 29.9
+          },
+          {
+            "iso3": "IDN",
+            "income": 15091,
+            "score": 42
+          },
+          {
+            "iso3": "VNM",
+            "income": 15457,
+            "score": 27.7
+          },
+          {
+            "iso3": "PHL",
+            "income": 10748,
+            "score": 41.5
+          },
+          {
+            "iso3": "MYS",
+            "income": 35461,
+            "score": 54.6
+          },
+          {
+            "iso3": "THA",
+            "income": 22432,
+            "score": 46.2
+          },
+          {
+            "iso3": "TUR",
+            "income": 37301,
+            "score": 47.8
+          },
+          {
+            "iso3": "ISR",
+            "income": 48197,
+            "score": 73.3
+          },
+          {
+            "iso3": "ARE",
+            "income": 69702,
+            "score": 49.3
+          },
+          {
+            "iso3": "NGA",
+            "income": 8145,
+            "score": 28.2
+          },
+          {
+            "iso3": "KEN",
+            "income": 5995,
+            "score": 31.9
+          },
+          {
+            "iso3": "RWA",
+            "income": 3559,
+            "score": 31.1
+          },
+          {
+            "iso3": "ETH",
+            "income": 3095,
+            "score": 21.7
+          },
+          {
+            "iso3": "BOL",
+            "income": 11001,
+            "score": 28.7
+          },
+          {
+            "iso3": "PRY",
+            "income": 17246,
+            "score": 32.7
+          },
+          {
+            "iso3": "ECU",
+            "income": 14319,
+            "score": 40.8
+          },
+          {
+            "iso3": "PAN",
+            "income": 37516,
+            "score": 36.4
+          },
+          {
+            "iso3": "GTM",
+            "income": 12987,
+            "score": 36.7
+          },
+          {
+            "iso3": "HND",
+            "income": 6726,
+            "score": 24.5
+          },
+          {
+            "iso3": "SLV",
+            "income": 12050,
+            "score": 31.8
+          },
+          {
+            "iso3": "NIC",
+            "income": 7933,
+            "score": 15.5
+          },
+          {
+            "iso3": "DOM",
+            "income": 24543,
+            "score": 33.1
+          },
+          {
+            "iso3": "HTI",
+            "income": 2678,
+            "score": 0
+          },
+          {
+            "iso3": "PAK",
+            "income": 5617,
+            "score": 28
+          },
+          {
+            "iso3": "BGD",
+            "income": 8677,
+            "score": 30.6
+          },
+          {
+            "iso3": "RUS",
+            "income": 42358,
+            "score": 49.9
+          },
+          {
+            "iso3": "EGY",
+            "income": 17265,
+            "score": 39.3
+          },
+          {
+            "iso3": "COD",
+            "income": 1641,
+            "score": 6.8
+          },
+          {
+            "iso3": "IRN",
+            "income": 16834,
+            "score": 33.9
+          },
+          {
+            "iso3": "TZA",
+            "income": 3821,
+            "score": 27
+          },
+          {
+            "iso3": "ITA",
+            "income": 53606,
+            "score": 73.8
+          },
+          {
+            "iso3": "MMR",
+            "income": 5137,
+            "score": 23.3
+          },
+          {
+            "iso3": "SDN",
+            "income": 1873,
+            "score": 3.2
+          },
+          {
+            "iso3": "UGA",
+            "income": 2980,
+            "score": 27.6
+          },
+          {
+            "iso3": "IRQ",
+            "income": 12192,
+            "score": 20.8
+          },
+          {
+            "iso3": "AGO",
+            "income": 8760,
+            "score": 17.5
+          },
+          {
+            "iso3": "UKR",
+            "income": 16155,
+            "score": 41.4
+          },
+          {
+            "iso3": "MAR",
+            "income": 9495,
+            "score": 35.9
+          },
+          {
+            "iso3": "UZB",
+            "income": 11623,
+            "score": 41
+          },
+          {
+            "iso3": "MOZ",
+            "income": 1451,
+            "score": 25.4
+          },
+          {
+            "iso3": "GHA",
+            "income": 7358,
+            "score": 26.2
+          },
+          {
+            "iso3": "MDG",
+            "income": 1668,
+            "score": 17
+          },
+          {
+            "iso3": "CIV",
+            "income": 7015,
+            "score": 28.6
+          },
+          {
+            "iso3": "NPL",
+            "income": 5277,
+            "score": 20.5
+          },
+          {
+            "iso3": "MLI",
+            "income": 2993,
+            "score": 25.1
+          },
+          {
+            "iso3": "BFA",
+            "income": 2625,
+            "score": 34.4
+          },
+          {
+            "iso3": "MWI",
+            "income": 1623,
+            "score": 23.4
+          },
+          {
+            "iso3": "ZMB",
+            "income": 3742,
+            "score": 23.3
+          },
+          {
+            "iso3": "LKA",
+            "income": 14583,
+            "score": 34.3
+          },
+          {
+            "iso3": "KAZ",
+            "income": 37851,
+            "score": 45.2
+          },
+          {
+            "iso3": "ROU",
+            "income": 40846,
+            "score": 57.9
+          },
+          {
+            "iso3": "ZWE",
+            "income": 5529,
+            "score": 25.9
+          },
+          {
+            "iso3": "GIN",
+            "income": 4217,
+            "score": 10.1
+          },
+          {
+            "iso3": "BDI",
+            "income": 1067,
+            "score": 5.9
+          },
+          {
+            "iso3": "TUN",
+            "income": 13018,
+            "score": 41.7
+          },
+          {
+            "iso3": "BEL",
+            "income": 63488,
+            "score": 71
+          },
+          {
+            "iso3": "JOR",
+            "income": 10794,
+            "score": 45.2
+          },
+          {
+            "iso3": "CZE",
+            "income": 49292,
+            "score": 67.1
+          },
+          {
+            "iso3": "TJK",
+            "income": 5062,
+            "score": 22.9
+          },
+          {
+            "iso3": "PNG",
+            "income": 4456,
+            "score": 4.5
+          },
+          {
+            "iso3": "GRC",
+            "income": 38219,
+            "score": 68
+          },
+          {
+            "iso3": "AZE",
+            "income": 22314,
+            "score": 30.6
+          },
+          {
+            "iso3": "HUN",
+            "income": 41161,
+            "score": 60.7
+          },
+          {
+            "iso3": "AUT",
+            "income": 63970,
+            "score": 74.6
+          },
+          {
+            "iso3": "BLR",
+            "income": 29666,
+            "score": 37.6
+          },
+          {
+            "iso3": "LAO",
+            "income": 8873,
+            "score": 20.1
+          },
+          {
+            "iso3": "KGZ",
+            "income": 7878,
+            "score": 37.3
+          },
+          {
+            "iso3": "SRB",
+            "income": 27603,
+            "score": 52.5
+          },
+          {
+            "iso3": "COG",
+            "income": 6194,
+            "score": 0.4
+          },
+          {
+            "iso3": "BGR",
+            "income": 35326,
+            "score": 55.2
+          },
+          {
+            "iso3": "DNK",
+            "income": 72723,
+            "score": 98.1
+          },
+          {
+            "iso3": "LBN",
+            "income": 10469,
+            "score": 24.1
+          },
+          {
+            "iso3": "NOR",
+            "income": 95173,
+            "score": 97.5
+          },
+          {
+            "iso3": "SVK",
+            "income": 40690,
+            "score": 58.9
+          },
+          {
+            "iso3": "NZL",
+            "income": 48233,
+            "score": 77.5
+          },
+          {
+            "iso3": "GEO",
+            "income": 25136,
+            "score": 47.5
+          },
+          {
+            "iso3": "HRV",
+            "income": 44172,
+            "score": 69
+          },
+          {
+            "iso3": "MNG",
+            "income": 17773,
+            "score": 42.1
+          },
+          {
+            "iso3": "BIH",
+            "income": 21178,
+            "score": 33.4
+          },
+          {
+            "iso3": "NAM",
+            "income": 10242,
+            "score": 16.7
+          },
+          {
+            "iso3": "ARM",
+            "income": 21153,
+            "score": 44.3
+          },
+          {
+            "iso3": "LTU",
+            "income": 48840,
+            "score": 63.4
+          },
+          {
+            "iso3": "JAM",
+            "income": 11358,
+            "score": 32.4
+          },
+          {
+            "iso3": "GMB",
+            "income": 3167,
+            "score": 26.1
+          },
+          {
+            "iso3": "BWA",
+            "income": 17687,
+            "score": 25.9
+          },
+          {
+            "iso3": "LSO",
+            "income": 2721,
+            "score": 18.1
+          },
+          {
+            "iso3": "MDA",
+            "income": 17087,
+            "score": 44.9
+          },
+          {
+            "iso3": "ALB",
+            "income": 22724,
+            "score": 43
+          },
+          {
+            "iso3": "GNB",
+            "income": 2814,
+            "score": 8
+          },
+          {
+            "iso3": "SVN",
+            "income": 49091,
+            "score": 79.3
+          },
+          {
+            "iso3": "LVA",
+            "income": 38801,
+            "score": 62.1
+          },
+          {
+            "iso3": "MKD",
+            "income": 25095,
+            "score": 48.9
+          },
+          {
+            "iso3": "CYP",
+            "income": 54103,
+            "score": 66.8
+          },
+          {
+            "iso3": "TTO",
+            "income": 31722,
+            "score": 22
+          },
+          {
+            "iso3": "MUS",
+            "income": 28770,
+            "score": 40.7
+          },
+          {
+            "iso3": "CMR",
+            "income": 4946,
+            "score": 25.7
+          },
+          {
+            "iso3": "TCD",
+            "income": 2481,
+            "score": 13.4
+          },
+          {
+            "iso3": "SEN",
+            "income": 4669,
+            "score": 39
+          },
+          {
+            "iso3": "SLE",
+            "income": 3176,
+            "score": 19.3
+          },
+          {
+            "iso3": "TGO",
+            "income": 3486,
+            "score": 25.4
+          },
+          {
+            "iso3": "LBR",
+            "income": 1693,
+            "score": 18.5
+          },
+          {
+            "iso3": "CAF",
+            "income": 1123,
+            "score": 7.4
+          },
+          {
+            "iso3": "MRT",
+            "income": 6559,
+            "score": 17.9
+          },
+          {
+            "iso3": "TLS",
+            "income": 4110,
+            "score": 19.9
+          },
+          {
+            "iso3": "SWZ",
+            "income": 10707,
+            "score": 20.5
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -147,7 +802,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Denmark publishes 2,624 scientific articles per million people, and that row carries 20 of the 23 points. Its statistics add 2.6."
+      "why": "Denmark publishes 2,624 scientific articles a year per million people, at the top of the scale, and its statistics system scores 92 out of 100."
     },
     {
       "type": "gap",
@@ -248,112 +903,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Norway publishes 2,492 articles per million people, which adds 15 points. Its statistical system scores 94 and adds another five."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "CHE",
-        "country": "Switzerland",
-        "dimension": "anticipation",
-        "score": 94,
-        "confidence": 0.455,
-        "peerMedian": 75.4,
-        "peersScored": 10,
-        "gap": 18.6,
-        "peers": [
-          "NOR",
-          "USA",
-          "DNK",
-          "NLD",
-          "ARE",
-          "AUT",
-          "BEL",
-          "SWE",
-          "DEU",
-          "AUS"
-        ],
-        "peerScores": [
-          {
-            "iso3": "NOR",
-            "score": 97.5,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "USA",
-            "score": 70.7,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "DNK",
-            "score": 98.1,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "NLD",
-            "score": 76.2,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "ARE",
-            "score": 49.3,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "AUT",
-            "score": 74.6,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "BEL",
-            "score": 71,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "SWE",
-            "score": 87.1,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "DEU",
-            "score": 71.2,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "AUS",
-            "score": 84.3,
-            "confidence": 0.455
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "sci_articles_per_million",
-            "unit": "articles per million people",
-            "value": 2565.454,
-            "year": 2023,
-            "position": 97.8,
-            "peerPosition": 63.2,
-            "contribution": 17.3
-          },
-          {
-            "indicatorId": "statistical_performance",
-            "unit": "index 0-100",
-            "value": 88.713,
-            "year": 2024,
-            "position": 90.2,
-            "peerPosition": 91.9,
-            "contribution": -0.9
-          }
-        ],
-        "rowsCounted": 2,
-        "countryArtefacts": [],
-        "dimensionArtefacts": []
-      },
-      "why": "Switzerland publishes 2,565 articles per million people, which adds 17 points. Its statistics, at 89, sit just below its peers."
-    },
-    {
-      "type": "heading",
-      "text": "Behind their income peers"
+      "why": "Norway publishes 2,492 articles a year per million people and scores 94 out of 100 on statistics. Both sit above its peers."
     },
     {
       "type": "gap",
@@ -454,7 +1004,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "The United Arab Emirates publishes 675 articles per million people, far fewer than its income peers, and that costs 19 points. Its statistics score 79 and cost another 9.5."
+      "why": "The United Arab Emirates publishes 675 articles a year per million people, far fewer than countries of its income, and its statistics score 79 out of 100."
     },
     {
       "type": "gap",
@@ -555,116 +1105,11 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Trinidad and Tobago's statistical system scores 59, and that row carries 19 of the 27 points. Its scientific output costs another 3.8."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "COG",
-        "country": "Republic of the Congo",
-        "dimension": "anticipation",
-        "score": 0.4,
-        "confidence": 0.455,
-        "peerMedian": 25.2,
-        "peersScored": 10,
-        "gap": -24.8,
-        "peers": [
-          "KEN",
-          "MRT",
-          "HND",
-          "PAK",
-          "ZWE",
-          "CIV",
-          "NPL",
-          "GHA",
-          "MMR",
-          "TJK"
-        ],
-        "peerScores": [
-          {
-            "iso3": "KEN",
-            "score": 31.9,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "MRT",
-            "score": 17.9,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "HND",
-            "score": 24.5,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "PAK",
-            "score": 28,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "ZWE",
-            "score": 25.9,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "CIV",
-            "score": 28.6,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "NPL",
-            "score": 20.5,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "GHA",
-            "score": 26.2,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "MMR",
-            "score": 23.3,
-            "confidence": 0.455
-          },
-          {
-            "iso3": "TJK",
-            "score": 22.9,
-            "confidence": 0.455
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "statistical_performance",
-            "unit": "index 0-100",
-            "value": 38.871,
-            "year": 2024,
-            "position": 0.2,
-            "peerPosition": 48.7,
-            "contribution": -24.2
-          },
-          {
-            "indicatorId": "sci_articles_per_million",
-            "unit": "articles per million people",
-            "value": 15.472,
-            "year": 2023,
-            "position": 0.5,
-            "peerPosition": 0.9,
-            "contribution": -0.2
-          }
-        ],
-        "rowsCounted": 2,
-        "countryArtefacts": [],
-        "dimensionArtefacts": []
-      },
-      "why": "The Republic of the Congo scores 39 on statistical performance, and that row carries 24 of the 25 points. Its Anticipation score of 0.4 sits at the bottom of the scale."
-    },
-    {
-      "type": "heading",
-      "text": "What the six have in common"
+      "why": "Trinidad and Tobago's statistics system scores 59 out of 100, well below its peers, and it publishes 180 articles a year per million people."
     },
     {
       "type": "text",
-      "text": "Every gap here comes down to the same two rows. The countries ahead publish far more science than their peers. The countries behind either publish little for their income or run a weaker statistical system. With only two rows counted, one row can move a score by 20 points or more."
+      "text": "Anticipation reads two rows, science and statistics. Rich countries that publish little science, like the Emirates, fall below the line; Trinidad and Tobago falls on statistics."
     }
   ]
 }

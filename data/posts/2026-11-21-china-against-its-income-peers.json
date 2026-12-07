@@ -5,17 +5,14 @@
   "subject": "CHN",
   "question": "Is China more capable than its income suggests?",
   "title": "China builds far beyond its income",
-  "dek": "On Building, China scores 41 points above the countries nearest to it in income, the widest gap in its profile. One row, economic complexity, carries most of it. Learning is also well ahead, and Anticipation is the one capability where it trails.",
+  "dek": "China scores 41.2 points above its income peers on Building and 34.4 on Learning. It trails them on Anticipation, where its statistics score low.",
   "lead": {
     "figure": "+41.2",
-    "caption": "points above the median of its 10 income peers on Building, the widest gap China has"
+    "caption": "points above its income peers on Building, the widest gap China has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 4,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "CHN"
@@ -36,12 +33,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares China with the 10 countries nearest to it in income per person: North Macedonia, Georgia, the Dominican Republic, Serbia, Albania, Argentina, Thailand, Azerbaijan, Costa Rica and Mexico. Four of its nine capabilities have usable evidence. Agency, Coordination, Trust, Experimentation and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where China is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "CHN",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 29.9,
+            "peerMedian": 46.9,
+            "gap": -17,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 76.3,
+            "peerMedian": 41.9,
+            "gap": 34.4,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 80.2,
+            "peerMedian": 60.8,
+            "gap": 19.4,
+            "confidence": 0.459
+          },
+          {
+            "dimension": "building",
+            "score": 71.7,
+            "peerMedian": 30.5,
+            "gap": 41.2,
+            "confidence": 0.475
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -154,7 +215,7 @@
           "A11"
         ]
       },
-      "why": "China sits at 100 on the economic complexity row, the top of the scale, and that row alone adds 32 of the 41 points. Manufacturing is 25% of GDP and adds 12 more, and high technology goods make up 26% of manufactured exports, which adds another 11."
+      "why": "Manufacturing is 24.7% of China's GDP and high technology goods are 26.3% of its manufactured exports, both far above its peers."
     },
     {
       "type": "gap",
@@ -266,11 +327,7 @@
           "A7"
         ]
       },
-      "why": "In China, 79% of firms offer formal training, and that row adds 19 of the 34 points. Its research is cited more than the world average, at a ratio of 1.4, which adds 13. The Human Capital Index, at 0.65, sits close to the peer median."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "Most firms in China train their staff, 79.1%, and its research is cited 1.43 times the world average."
     },
     {
       "type": "gap",
@@ -371,15 +428,76 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "China's statistical system scores 58 on the World Bank statistical performance index, and that row takes 24 points off the score, more than the whole gap of 17. Scientific output pulls the other way: China publishes 661 articles per million people, which gives back 9.5."
+      "why": "Its statistics system scores 58 out of 100, far below its peers, while it publishes more science than they do."
     },
     {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "type": "pair",
+      "pair": {
+        "dimension": "building",
+        "a": {
+          "iso3": "CHN",
+          "score": 71.7,
+          "confidence": 0.475,
+          "gdpPerCapita": 25067,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "ALB",
+          "score": 5.9,
+          "confidence": 0.475,
+          "gdpPerCapita": 22724,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "a": {
+              "value": 37.727,
+              "year": 2024,
+              "position": 100
+            },
+            "b": {
+              "value": 0.03,
+              "year": 2024,
+              "position": 1
+            }
+          },
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "a": {
+              "value": 24.734,
+              "year": 2025,
+              "position": 71.7
+            },
+            "b": {
+              "value": 6.034,
+              "year": 2025,
+              "position": 14.2
+            }
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "a": {
+              "value": 26.278,
+              "year": 2024,
+              "position": 43.4
+            },
+            "b": {
+              "value": 1.529,
+              "year": 2024,
+              "position": 2.4
+            }
+          }
+        ]
+      },
+      "why": "Albania earns a little less, $22,724 a person to $25,067, and scores 5.9 on Building to China's 71.7. Manufacturing is 6% of Albania's GDP and 24.7% of China's."
     },
     {
       "type": "text",
-      "text": "Adaptability has usable evidence but is left out, because China has no long-term unemployment share to check its unemployment rate, a known limit of the data. Both leads rest on rows about what China makes and sells abroad and how many of its firms train their staff."
+      "text": "China's lead is in factories and in firms that train their staff. Its gap is in public statistics, not in science."
     }
   ]
 }

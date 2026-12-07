@@ -5,17 +5,14 @@
   "subject": "PNG",
   "question": "Is Papua New Guinea more capable than its income suggests?",
   "title": "Papua New Guinea learns far beyond its income",
-  "dek": "On Learning, Papua New Guinea scores 41 points above the countries nearest to it in income, the widest gap in its profile. Most of it comes from how many firms train their staff. Anticipation is the one capability where it trails.",
+  "dek": "Papua New Guinea scores 41.3 points above its income peers on Learning. Most of its firms train their staff, and its research is cited above the world average.",
   "lead": {
     "figure": "+41.3",
-    "caption": "points above the median of its 10 income peers on Learning, the widest gap Papua New Guinea has"
+    "caption": "points above its income peers on Learning"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 4,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "PNG"
@@ -33,12 +30,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Papua New Guinea with the 10 countries nearest to it in income per person: Senegal, Guinea, Timor-Leste, Cameroon, Tajikistan, Myanmar, Tanzania, Nepal, Zambia and Zimbabwe. Only four of its nine capabilities have usable evidence. Agency, Coordination, Trust, Experimentation and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Papua New Guinea is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "PNG",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 4.5,
+            "peerMedian": 23.3,
+            "gap": -18.8,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 66.2,
+            "peerMedian": 24.9,
+            "gap": 41.3,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 52.2,
+            "peerMedian": 53.9,
+            "gap": -1.7,
+            "confidence": 0.459
+          },
+          {
+            "dimension": "building",
+            "score": 11.7,
+            "peerMedian": 17.5,
+            "gap": -5.8,
+            "confidence": 0.62
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -150,11 +211,7 @@
           "A7"
         ]
       },
-      "why": "In Papua New Guinea, 75% of firms offer formal training, and that row adds 24 of the 41 points. Its research is also cited more than the world average, at a ratio of 1.7, which adds another 16. The Human Capital Index, at 0.43, sits close to the peer median."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "In Papua New Guinea, 75.1% of firms train their staff, far more than among its peers. Its research is cited 1.68 times the world average."
     },
     {
       "type": "gap",
@@ -255,15 +312,76 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "One row carries this gap. Papua New Guinea's statistical system scores 44 on the World Bank statistical performance index, and that row takes 19 points off the score. Scientific articles per person, at 6.7 per million, sit close to the peer median."
+      "why": "Its statistics system scores 44 out of 100, well below its peers."
     },
     {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "type": "pair",
+      "pair": {
+        "dimension": "learning",
+        "a": {
+          "iso3": "PNG",
+          "score": 66.2,
+          "confidence": 0.554,
+          "gdpPerCapita": 4456,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "GIN",
+          "score": 18.9,
+          "confidence": 0.554,
+          "gdpPerCapita": 4217,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "firm_training_incidence",
+            "unit": "% of firms",
+            "a": {
+              "value": 75.094,
+              "year": 2024,
+              "position": 94.7
+            },
+            "b": {
+              "value": 23.128,
+              "year": 2025,
+              "position": 26.6
+            }
+          },
+          {
+            "indicatorId": "research_citation_impact",
+            "unit": "ratio to world average",
+            "a": {
+              "value": 1.678,
+              "year": 2021,
+              "position": 80.5
+            },
+            "b": {
+              "value": 0.482,
+              "year": 2021,
+              "position": 16.8
+            }
+          },
+          {
+            "indicatorId": "human_capital_index",
+            "unit": "index 0-1",
+            "a": {
+              "value": 0.429,
+              "year": 2020,
+              "position": 23.4
+            },
+            "b": {
+              "value": 0.371,
+              "year": 2020,
+              "position": 13.5
+            }
+          }
+        ]
+      },
+      "why": "Guinea earns a little less, $4,217 a person to $4,456, and scores 18.9 on Learning to 66.2. In Guinea 23.1% of firms train their staff; in Papua New Guinea, 75.1%."
     },
     {
       "type": "text",
-      "text": "Adaptability and Building sit within 10 points of the peers. The lead on Learning rests on two rows: how many firms train their staff and how often the country's research is cited."
+      "text": "Only four of nine capabilities have data for Papua New Guinea. On the one where it leads, its firms do the learning."
     }
   ]
 }

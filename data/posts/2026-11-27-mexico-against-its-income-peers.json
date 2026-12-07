@@ -5,17 +5,14 @@
   "subject": "MEX",
   "question": "Is Mexico more capable than its income suggests?",
   "title": "Mexico's exports are far more complex than its income suggests",
-  "dek": "On Building, Mexico scores 36 points above the countries nearest to it in income, the widest gap in its profile. More than half of it comes from the economic fitness of its export basket. Agency trails the peers by 14 points, mostly on how easily a business starts.",
+  "dek": "Mexico scores 36.3 points above its income peers on Building. Its economic complexity index is 2.4; Albania, at similar income, is near zero.",
   "lead": {
     "figure": "+36.3",
-    "caption": "points above the median of its 10 income peers on Building, the widest gap Mexico has"
+    "caption": "points above its income peers on Building, the widest gap Mexico has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 6,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "MEX"
@@ -33,12 +30,76 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Mexico with the 10 countries nearest to it in income per person: Azerbaijan, Thailand, Bosnia and Herzegovina, Armenia, Albania, Brazil, the Dominican Republic, China, North Macedonia and Georgia. Six of its nine capabilities have usable evidence. Coordination, Trust and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Mexico is ahead of its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "MEX",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 49.9,
+            "peerMedian": 43.7,
+            "gap": 6.2,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 41.8,
+            "peerMedian": 55.7,
+            "gap": -13.9,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 43,
+            "peerMedian": 37.3,
+            "gap": 5.7,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 24.6,
+            "peerMedian": 18.8,
+            "gap": 5.8,
+            "confidence": 0.635
+          },
+          {
+            "dimension": "adaptability",
+            "score": 65.7,
+            "peerMedian": 58.5,
+            "gap": 7.2,
+            "confidence": 0.459
+          },
+          {
+            "dimension": "building",
+            "score": 64.6,
+            "peerMedian": 28.3,
+            "gap": 36.3,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -160,11 +221,7 @@
           "A11"
         ]
       },
-      "why": "Mexico's export basket scores 2.4 on the economic fitness index, and that row adds 19.8 of the 36.3 points. Manufacturing is 20% of GDP and adds 6.2. Utility connections score 90 out of 100 and add 6.2 more, and high technology goods, at 19.3% of manufactured exports, add 5.1."
-    },
-    {
-      "type": "heading",
-      "text": "Where it is behind"
+      "why": "The economic complexity index is 2.4, far above its peers, and manufacturing is 20% of GDP."
     },
     {
       "type": "gap",
@@ -278,7 +335,7 @@
           "A15"
         ]
       },
-      "why": "Starting a business in Mexico scores 66 on the World Bank business entry measure, and that row takes 13.2 points off the score. A founder goes through about eight procedures, which takes 4.9 more, and Mexico registers 0.95 new businesses a year for every 1,000 people of working age, which takes another 4.5."
+      "why": "Business entry scores 66 out of 100, below its peers, and Mexico registers 0.95 new firms a year per 1,000 working-age people."
     },
     {
       "type": "pair",
@@ -343,15 +400,11 @@
           }
         ]
       },
-      "why": "Albania has the higher income, $22,724 a person against $21,912 for Mexico, and scores 5.9 on Building to Mexico's 64.6. On the economic fitness index, Albania scores 0.03 and Mexico 2.4. Manufacturing is 6% of GDP in Albania and 20% in Mexico. High technology goods are 1.5% of Albania's manufactured exports and 19.3% of Mexico's."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Albania earns a little more, $22,724 a person to $21,912, and scores 5.9 on Building to 64.6. Manufacturing is 6% of Albania's GDP and 20% of Mexico's."
     },
     {
       "type": "text",
-      "text": "Anticipation, Learning, Experimentation and Adaptability sit within 10 points of the peer median, so none of them is a case here. The lead on Building comes from a complex export basket and a large manufacturing sector, while the gap on Agency comes from rows about how easily firms start and how many start each year."
+      "text": "Mexico makes complex goods for its income but registers few new firms."
     }
   ]
 }
