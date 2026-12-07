@@ -20,7 +20,6 @@ import { CountryHistoryChart } from '@/components/views/CountryHistoryChart'
 import { GapGlyph } from '@/components/posts/GapGlyph'
 import { PairRows } from '@/components/posts/PairRows'
 import { PostBlockSpecimens } from '@/components/posts/PostBlockSpecimens'
-import { Markdown } from '@/lib/markdown'
 import { HISTORY_WORDS_EN } from '@/lib/words'
 import { readWealthTracking } from '@/lib/wealth'
 import { toHistogramProfile, toProfile } from '@/lib/profile'
@@ -191,7 +190,7 @@ function StateTable({
 /* ------------------------------------------------------------------ page -- */
 
 export default async function ChartsPage() {
-  const [index, country, diag, factorHistory, history, historyIndex, posts, rules] = await Promise.all([
+  const [index, country, diag, factorHistory, history, historyIndex, posts, rulesDoc] = await Promise.all([
     loadIndex(),
     loadCountry(SPECIMEN),
     loadDiagnostics(),
@@ -201,6 +200,8 @@ export default async function ChartsPage() {
     loadPosts(),
     loadDoc('INFO-DESIGN.md'),
   ])
+  /* The rules as one line each: the bold lead of every numbered rule in the doc, so the doc stays the one source. */
+  const rules = [...(rulesDoc ?? '').matchAll(/^\d+\. \*\*(.+?)\*\*/gm)].map((m) => (m[1] ?? '').replace(/\.$/, ''))
   const profiles = [...(index?.countries ?? [])].sort((a, b) => a.country.localeCompare(b.country)).map(toHistogramProfile)
   const lanes = diag ? buildIndicatorLanes(diag) : null
   const wealth = diag ? readWealthTracking(diag) : null
@@ -209,7 +210,6 @@ export default async function ChartsPage() {
   const historyCohorts = (historyIndex?.cohorts ?? []).filter((c) => c.id === 'all' || c.members.includes(SPECIMEN))
   const cardPost = posts.find((p) => p.blocks.some((b) => b.type === 'gap'))
   const pairBlock = posts.flatMap((p) => p.blocks).find((b) => b.type === 'pair')
-  const rulesBody = rules?.replace(/^# .*\n+/, '') ?? null
   const dimension = country?.dimensions[SPECIMEN_DIMENSION] ?? null
 
   const points: FlagFieldPoint[] =
@@ -251,18 +251,18 @@ export default async function ChartsPage() {
         navigation and no sitemap. Review a new chart here before it ships.
       </Note>
 
-      {rulesBody ? (
-        <Section title="The rules every chart follows">
-          <p className="mb-6 text-xs text-[var(--muted)]">
-            Rendered from{' '}
+      {rules.length > 0 ? (
+        <Section title="The rules">
+          <ol className="grid max-w-4xl list-decimal gap-x-10 gap-y-2 pl-5 text-xs sm:grid-cols-2">
+            {rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ol>
+          <p className="mt-4 text-xs text-[var(--muted)]">
             <a href={docHref('docs/INFO-DESIGN.md')} className="underline underline-offset-2">
-              the information design rules
+              Each rule with its reason, and the checklist
             </a>
-            . Change them there.
           </p>
-          <div className="max-w-3xl">
-            <Markdown source={rulesBody} />
-          </div>
         </Section>
       ) : null}
 
