@@ -11120,7 +11120,14 @@ always built on data and charts.
 4. **The queue rotates the story.** A country post skips a country whose
    widest gap is on the capability any of the last `LEAD_MEMORY` (3) posts
    led on, and yields when every fresh country would.
-5. **The rule binds from `SHORT_FROM` (2026-12-08).** `bench validate` fails
+5. **Charts a reader can read cold.** The profile sorts the nine from
+   widest lead to widest gap, with the peers' median as one line through
+   every row. A case header prints the gap large, then the country's score,
+   the peers' median and the confidence, each named. The waterfall becomes
+   row bars from one zero line, each row's value in its own unit ("89 of
+   100", "2"), and the part no row accounts for is a sentence under the
+   chart, not a bar. This supersedes the walk D197 drew.
+6. **The rule binds from `SHORT_FROM` (2026-12-08).** `bench validate` fails
    a newer post that breaks it and warns on an older one. Older posts may be
    rewritten to the contract: their numbers, cases and dataset version stay
    as published, and only prose and the new chart blocks change.

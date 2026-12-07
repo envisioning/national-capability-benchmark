@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { COUNTRY_NAMES, EN, indicatorName, unitName } from '@ncb/core'
 import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
-import { Card, CountryLabel, Eyebrow, Headline, PageTitle, Score, Confidence, Scroller, Table, Td, Th } from '@/components/ui'
+import { Card, CountryLabel, Eyebrow, Headline, PageTitle, Score, Confidence, ConfidenceText, Scroller, Table, Td, Th } from '@/components/ui'
 import { conditionValue } from '@/components/views/ConditionList'
 import { GapGlyph } from '@/components/posts/GapGlyph'
 import { ProfileChart } from '@/components/posts/ProfileChart'
@@ -171,18 +171,36 @@ export function GapBlock({ gap, why, legend = false }: { gap: GapExplanation; wh
   const limits = [...gap.countryArtefacts, ...gap.dimensionArtefacts]
   return (
     <section className="mb-14 border-t border-[var(--rule)] pt-6">
-      <h3 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-medium tracking-tight">
-        <CountryLabel iso3={gap.iso3} name={countryName(gap.iso3)} />
-        <span className="font-light text-[var(--muted)]">{dimensionLabel(gap.dimension)}</span>
-      </h3>
-      <p className="mt-3 flex flex-wrap items-center gap-2 text-lg">
-        <Score value={gap.score} />
-        <Confidence value={gap.confidence} />
-        <span className="text-[var(--muted)]">
-          against a median of {gap.peerMedian.toFixed(1)} for its {gap.peersScored} income peers,{' '}
-          {signed(gap.gap)} points
-        </span>
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-medium tracking-tight">
+          <CountryLabel iso3={gap.iso3} name={countryName(gap.iso3)} />
+          <span className="font-light text-[var(--muted)]">{dimensionLabel(gap.dimension)}</span>
+        </h3>
+        <p className="text-3xl font-light leading-none tabular-nums">
+          {signed(gap.gap)}
+          <span className="ml-2 text-xs font-medium text-[var(--muted)]">points {gap.gap >= 0 ? 'ahead' : 'behind'}</span>
+        </p>
+      </div>
+      <dl className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs">
+        <div className="flex items-center gap-2">
+          <dt className="text-[var(--muted)]">{countryName(gap.iso3)}</dt>
+          <dd>
+            <Score value={gap.score} />
+          </dd>
+        </div>
+        <div className="flex items-center gap-2">
+          <dt className="text-[var(--muted)]">Median of {gap.peersScored} countries with similar income</dt>
+          <dd>
+            <Score value={gap.peerMedian} />
+          </dd>
+        </div>
+        <div className="flex items-center gap-2">
+          <dt className="text-[var(--muted)]">Confidence</dt>
+          <dd>
+            <ConfidenceText value={gap.confidence} />
+          </dd>
+        </div>
+      </dl>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed">{why}</p>
       {gap.peerScores ? (
         <div className="mt-6">
@@ -190,7 +208,7 @@ export function GapBlock({ gap, why, legend = false }: { gap: GapExplanation; wh
         </div>
       ) : null}
       <div className="mt-8">
-        <GapWaterfall gap={gap} countryName={countryName(gap.iso3)} />
+        <GapWaterfall gap={gap} />
       </div>
       <details className="mt-6">
         <summary className="cursor-pointer text-xs font-medium underline underline-offset-2">Show the rows as a table</summary>

@@ -66,10 +66,10 @@ const SPECS = {
     rule: "Under every case. The line is the peers' median, the gap is the distance from the ringed flag to it. The first case in a post carries the legend.",
   },
   waterfall: {
-    name: "Waterfall",
+    name: "Row bars",
     answers: "Why is the gap there?",
-    reads: "The peers' median score, each row's share of the gap, and the country's score.",
-    rule: "Under every case, after the field strip. One bar per row, in the order of the gap. What the rows do not account for is its own bar.",
+    reads: "Each row's value in its own unit and the points it adds to the gap or takes from it.",
+    rule: "Under every case, after the field strip. One bar per row from a shared zero line, largest first. What the rows do not account for is named under the chart.",
   },
   pair: {
     name: "Twin",
@@ -212,7 +212,7 @@ export default async function PostBlocksPage() {
             <PeerField gap={block.gap} legend />
           </Specimen>
           <Specimen spec={SPECS.waterfall}>
-            <GapWaterfall gap={block.gap} countryName={COUNTRY_NAMES[block.gap.iso3] ?? block.gap.iso3} />
+            <GapWaterfall gap={block.gap} />
           </Specimen>
           <Specimen spec={SPECS.gap}>
             <GapBlock gap={block.gap} why={block.why} />
