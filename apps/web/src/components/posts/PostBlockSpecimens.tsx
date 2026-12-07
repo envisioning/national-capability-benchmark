@@ -53,13 +53,13 @@ const SPECS = {
     name: "Field strip",
     answers: "Where does this country sit among countries as rich as it?",
     reads: "The case's score and confidence, and each income peer's score and confidence, stored in the post.",
-    rule: "Under every case. The line is the peers' median, the gap is the distance from the ringed flag to it. The first case in a post carries the legend.",
+    rule: "Under every case. The line is the peers' median, the gap is the distance from the ringed flag to it. One sentence under it says how to read it; there is no legend.",
   },
   waterfall: {
     name: "Row bars",
     answers: "Why is the gap there?",
     reads: "Each row's value in its own unit and the points it adds to the gap or takes from it.",
-    rule: "Under every case, after the field strip. One bar per row from a shared zero line, largest first. What the rows do not account for is named under the chart.",
+    rule: "Under every case, after the field strip. One bar per row from a shared zero line, largest first, built from the chart kit. What the rows do not account for is named under the chart.",
   },
   pair: {
     name: "Twin",
@@ -83,7 +83,7 @@ const SPECS = {
     name: "Case",
     answers: "What is the gap, and what does it come from?",
     reads: "One gap as the facts command printed it: country, capability, score, confidence, peers and drivers.",
-    rule: "The unit every kind of post is built from. It holds the why sentence, the field strip, the waterfall and the table behind a toggle.",
+    rule: "The unit every kind of post is built from. It holds the gap, the why sentence, the field strip and the row bars.",
   },
 } satisfies Record<string, Spec>
 
@@ -161,7 +161,7 @@ export function PostBlockSpecimens({ posts }: { posts: PostFile[] }) {
             </Specimen>
           ) : null}
           <Specimen spec={SPECS.field}>
-            <PeerField gap={block.gap} legend />
+            <PeerField gap={block.gap} legend={false} />
           </Specimen>
           <Specimen spec={SPECS.waterfall}>
             <GapWaterfall gap={block.gap} />

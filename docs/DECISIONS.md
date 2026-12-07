@@ -11165,3 +11165,38 @@ for every later post.
 
 **Overturned by.** A reader or a citation that relied on a case a post
 dropped.
+
+## D203 — Every bar chart is built from one kit
+
+*Recorded 2026-12-07. Builds on D103, D201.*
+
+**Why.** The viewer drew a bar five ways: the card glyph, the row bars, the
+profile, the twin rows and the income chart on the thesis each had their own
+height, corners, label place and shades, and the post charts wrote their
+weights as classes instead of reading `chartTokens.ts`. Titles, legends and
+captions changed from chart to chart. The owner found the visual language
+scattered and asked to unify and simplify it.
+
+**Decision.**
+
+1. **One kit.** `apps/web/src/components/chart/Kit.tsx` holds `ChartFrame`
+   (a title that is the chart's question, the drawing, one sentence of
+   caption), `BarRow` (one label column shared by every bar chart), `Track`
+   (zero line, shaded band, ticks), `Bar` (filled, open or faded, its value
+   at the end it reaches) and `Dot`. Weights and shades come from the tokens.
+2. **Five charts move onto it**: `ProfileChart`, `GapWaterfall` (row bars),
+   `GapGlyph`, `PairRows` and `WealthTracking`. The spread chart and the
+   post's field strip take `ChartFrame`.
+3. **Simpler cases.** The field strip in a post loses its legend for one
+   sentence, and the row table behind a toggle goes: the row bars print every
+   value it held.
+4. **Numbers.** A 0 to 100 score stays a `Score` chip (D18). Every other
+   number, a gap, a share or a correlation, is plain and sits at the end of
+   its bar.
+5. **The studio shows the kit** before the charts built from it.
+
+**Cost.** The row table is gone from posts; a reader who wants positions on
+the 0 to 100 scale reads them on the capability map the case links to.
+
+**Overturned by.** A chart the kit cannot draw without a mark it does not
+have; that is a new mark in the kit, not a chart drawn by hand.

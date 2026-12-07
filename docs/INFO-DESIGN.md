@@ -30,7 +30,10 @@ end before you ship. See D201.
    - A position on 0 to 100: a score.
    - Lime: the one thing on the page to look at, once a page.
 
-   A new chart reuses these marks before it invents one.
+   A bar chart is built from the kit in
+   `apps/web/src/components/chart/Kit.tsx` (`ChartFrame`, `BarRow`, `Track`,
+   `Bar`, `Dot`), so these marks look the same everywhere. A new chart reuses
+   the kit before it invents a mark.
 7. **Units a person says.** "Two procedures", "89 of 100", "4.8% of GDP".
    Never "count", "score 0-100" or a position on the scale where the published
    value exists.
@@ -73,7 +76,8 @@ the chart, not the caption.
 - Sorted by the story; missing data last and labelled.
 - Filled, open, ring and lime mean what rule 6 says.
 - Units are the published ones, as a person says them.
-- Line weights and shades come from `chartTokens.ts`.
+- Bars come from the chart kit; line weights and shades from `chartTokens.ts`.
+- A 0 to 100 score is a `Score` chip (D18); every other number is plain.
 - The caption is one sentence.
 - It reads at 375 pixels with no hover.
 - It has a specimen in the studio at `/charts`.

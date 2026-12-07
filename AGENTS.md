@@ -219,7 +219,9 @@ port 3888. That entry starts Next directly and does not use the proxy.
   `/charts` is the studio that renders those rules beside every chart the
   viewer ships, with live data, plus the post blocks through
   `PostBlockSpecimens`. A new chart gets a specimen there in the same change.
-  See D201.
+  Every bar chart is built from the kit in `apps/web/src/components/chart/Kit.tsx`
+  (`ChartFrame`, `BarRow`, `Track`, `Bar`, `Dot`): never draw a bar by hand.
+  See D201 and D203.
 - `pnpm design:check` reads the rules above that a machine can check: a stroke
   width written by hand, a `text-sm`, a dash in reader copy, a bare `docs/*.md`
   path. It warns and never fails, and it runs before every build and typecheck.

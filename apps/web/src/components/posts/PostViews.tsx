@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { COUNTRY_NAMES, EN, indicatorName, unitName } from '@ncb/core'
+import { COUNTRY_NAMES, EN, indicatorName } from '@ncb/core'
 import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
-import { Card, CountryLabel, Headline, PageTitle, Score, Confidence, ConfidenceText, Scroller, Table, Td, Th } from '@/components/ui'
-import { conditionValue } from '@/components/views/ConditionList'
+import { Card, CountryLabel, Headline, PageTitle, Score, Confidence, ConfidenceText } from '@/components/ui'
 import { GapGlyph } from '@/components/posts/GapGlyph'
+import { ChartFrame } from '@/components/chart/Kit'
 import { ProfileChart } from '@/components/posts/ProfileChart'
 import { SpreadChart } from '@/components/posts/SpreadChart'
 import { GapWaterfall } from '@/components/posts/GapWaterfall'
@@ -172,7 +172,7 @@ export function PairBlock({ pair, why }: { pair: Pair; why: string }) {
   )
 }
 
-export function GapBlock({ gap, why, legend = false }: { gap: GapExplanation; why: string; legend?: boolean }) {
+export function GapBlock({ gap, why }: { gap: GapExplanation; why: string }) {
   const limits = [...gap.countryArtefacts, ...gap.dimensionArtefacts]
   return (
     <section className="mb-14 border-t border-[var(--rule)] pt-6">
@@ -209,44 +209,17 @@ export function GapBlock({ gap, why, legend = false }: { gap: GapExplanation; wh
       <p className="mt-4 max-w-3xl text-lg leading-relaxed">{why}</p>
       {gap.peerScores ? (
         <div className="mt-6">
-          <PeerField gap={gap} legend={legend} />
+          <ChartFrame
+            title={`Where ${countryName(gap.iso3)} sits among countries with similar income`}
+            caption="Each flag is a country, on the 0 to 100 scale. The line is the peers' median; a broken ring means thin evidence."
+          >
+            <PeerField gap={gap} legend={false} />
+          </ChartFrame>
         </div>
       ) : null}
       <div className="mt-8">
         <GapWaterfall gap={gap} />
       </div>
-      <details className="mt-6">
-        <summary className="cursor-pointer text-xs font-medium underline underline-offset-2">Show the rows as a table</summary>
-        <div className="mt-4">
-        <Scroller>
-          <Table>
-            <thead>
-              <tr>
-                <Th>Row of the score</Th>
-                <Th align="right">Value</Th>
-                <Th align="right">Position, 0 to 100</Th>
-                <Th align="right">Peer median</Th>
-                <Th align="right">Points of the gap</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {gap.drivers.map((d) => (
-                <tr key={d.indicatorId}>
-                  <Td>{indicatorName(EN, d.indicatorId)}</Td>
-                  <Td align="right">
-                    {d.value === null ? 'no value' : `${conditionValue(d.value)} ${unitName(EN, d.unit)}`}
-                    {d.year ? <span className="text-[var(--muted)]"> ({d.year})</span> : null}
-                  </Td>
-                  <Td align="right">{d.position.toFixed(1)}</Td>
-                  <Td align="right">{d.peerPosition.toFixed(1)}</Td>
-                  <Td align="right">{signed(d.contribution)}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Scroller>
-        </div>
-      </details>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs">
         <Link href={countryMapDimensionHref(gap.iso3, gap.dimension)} className="underline underline-offset-2">
           {countryName(gap.iso3)} on {dimensionLabel(gap.dimension).toLowerCase()}, against its peers
@@ -315,7 +288,6 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
       {post.blocks.map((block, i) => {
         const caseDimensions = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap.dimension] : []))
         const caseCountries = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap.iso3] : []))
-        const firstGap = post.blocks.findIndex((b) => b.type === 'gap') === i
         switch (block.type) {
           case 'text':
             return (
@@ -330,7 +302,7 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
               </h2>
             )
           case 'gap':
-            return <GapBlock key={i} gap={block.gap} why={block.why} legend={firstGap} />
+            return <GapBlock key={i} gap={block.gap} why={block.why} />
           case 'pair':
             return <PairBlock key={i} pair={block.pair} why={block.why} />
           case 'profile':

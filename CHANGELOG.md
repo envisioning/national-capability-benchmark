@@ -9,6 +9,14 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.53.0 — 2026-12-07
+
+- **One look for every bar chart.** The capability profile, the bars under
+  each gap, the post cards, the twin comparison and the income chart on the
+  thesis now share one set of bars: filled above, open below, the value at
+  the end of each bar. Each chart says what it answers in its title and how
+  to read it in one sentence. Decision D203.
+
 ## App 1.52.0 — 2026-12-07
 
 - **Shorter posts that open on a chart.** A country post opens on its whole
