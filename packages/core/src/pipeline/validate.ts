@@ -27,7 +27,7 @@ import {
 } from '../model/research.js'
 import { DELPHI_DIR, FILES, POSTS_DIR, RESEARCH_RUNS_DIR, subnationalFile } from './paths.js'
 import { PostFile } from '../model/posts.js'
-import { unbackedNumbers, unknownTags } from './post-check.js'
+import { SHORT_FROM, shapeProblems, unbackedNumbers, unknownTags } from './post-check.js'
 import { recomposeSubnational } from './br-subnational.js'
 
 export type Problem = { file: string; severity: 'error' | 'warning'; problem: string }
@@ -1105,6 +1105,9 @@ export async function validatePosts(dir = POSTS_DIR): Promise<Problem[]> {
     }
     for (const tag of unknownTags(post)) problems.push({ file: name, severity: 'error', problem: `unknown ${tag}` })
     for (const p of unbackedNumbers(post)) problems.push({ file: name, severity: 'error', problem: p })
+    /* The short-post contract binds from SHORT_FROM; older posts warn (D201). */
+    const shape = post.date >= SHORT_FROM ? ('error' as const) : ('warning' as const)
+    for (const p of shapeProblems(post)) problems.push({ file: name, severity: shape, problem: p })
   }
   return problems
 }

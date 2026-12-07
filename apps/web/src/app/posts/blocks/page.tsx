@@ -7,6 +7,8 @@ import { GapWaterfall } from '@/components/posts/GapWaterfall'
 import { PeerField } from '@/components/posts/PeerField'
 import { GapBlock, LeadFigure, PairBlock, PostCard } from '@/components/posts/PostViews'
 import { RowEchoes } from '@/components/posts/RowEchoes'
+import { ProfileChart } from '@/components/posts/ProfileChart'
+import { SpreadChart } from '@/components/posts/SpreadChart'
 import { loadPosts } from '@/lib/data'
 import { decisionHref, postHref } from '@/lib/links'
 
@@ -40,10 +42,22 @@ const SPECS = {
     rule: "A statement that could be true or false, about six words. A post opens each side of its cases with one.",
   },
   text: {
-    name: "Text",
-    answers: "What is the question, and what holds it together?",
+    name: "Closing line",
+    answers: "So what?",
     reads: "Prose. Every number in it must be one the post stores, or the post fails validation.",
-    rule: "Before the cases and after them. Never between a case and its pictures.",
+    rule: "Once, at the end, at most 45 words. It says what the charts add up to and never walks their numbers again.",
+  },
+  profile: {
+    name: "Profile",
+    answers: "Where is this country ahead, level or behind, across all nine?",
+    reads: "Every capability's gap against the income peers' median, stored in the post, or nothing where there is no usable evidence.",
+    rule: "First in every country post. The shaded middle is the gap floor. The capabilities the post explains are set in the stronger weight.",
+  },
+  spread: {
+    name: "Spread",
+    answers: "How closely does this capability follow income?",
+    reads: "Every scored country's income per person and score on the capability, and the correlation, stored in the post.",
+    rule: "First in every capability post. The countries the post explains are filled and named.",
   },
   field: {
     name: "Field strip",
@@ -119,6 +133,11 @@ export default async function PostBlocksPage() {
   )
   const heading = source?.blocks.find((b) => b.type === 'heading')
   const text = source?.blocks.find((b) => b.type === 'text')
+  const profilePost = posts.find((p) => p.blocks.some((b) => b.type === 'profile'))
+  const profileBlock = profilePost?.blocks.find((b) => b.type === 'profile')
+  const spreadPost = posts.find((p) => p.blocks.some((b) => b.type === 'spread'))
+  const spreadBlock = spreadPost?.blocks.find((b) => b.type === 'spread')
+  const casesOf = (p: typeof source) => (p?.blocks ?? []).flatMap((b) => (b.type === 'gap' ? [b.gap] : []))
   return (
     <div>
       <Eyebrow>Posts</Eyebrow>
@@ -139,8 +158,8 @@ export default async function PostBlocksPage() {
         . The rules are{' '}
         <Link href={decisionHref('D197')} className="underline underline-offset-4">
           D197
-        </Link>{' '}
-        and{' '}
+        </Link>
+        ,{' '}
         <Link href={decisionHref('D198')} className="underline underline-offset-4">
           D198
         </Link>
@@ -151,6 +170,10 @@ export default async function PostBlocksPage() {
         ,{' '}
         <Link href={decisionHref('D200')} className="underline underline-offset-4">
           D200
+        </Link>{' '}
+        and{' '}
+        <Link href={decisionHref('D201')} className="underline underline-offset-4">
+          D201
         </Link>
         .
       </Headline>
@@ -173,6 +196,16 @@ export default async function PostBlocksPage() {
           {text && text.type === 'text' ? (
             <Specimen spec={SPECS.text}>
               <p className="max-w-3xl text-lg leading-relaxed">{text.text}</p>
+            </Specimen>
+          ) : null}
+          {profileBlock && profileBlock.type === 'profile' ? (
+            <Specimen spec={SPECS.profile}>
+              <ProfileChart profile={profileBlock.profile} cases={casesOf(profilePost).map((g) => g.dimension)} />
+            </Specimen>
+          ) : null}
+          {spreadBlock && spreadBlock.type === 'spread' ? (
+            <Specimen spec={SPECS.spread}>
+              <SpreadChart spread={spreadBlock.spread} cases={casesOf(spreadPost).map((g) => g.iso3)} />
             </Specimen>
           ) : null}
           <Specimen spec={SPECS.field}>

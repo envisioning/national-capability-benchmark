@@ -305,15 +305,18 @@ port 3888. That entry starts Next directly and does not use the proxy.
   `bench post <kind>` prints the facts, `explainGap` in
   `pipeline/income-gaps.ts` splits a gap into the rows that carry it, and
   `bench validate` fails a post whose prose prints a number it does not store
-  (`unbackedNumbers` in `pipeline/post-check.ts`). A post is a closed edition:
-  never edit one after it ships, publish a correction. The daily subject is
+  (`unbackedNumbers` in `pipeline/post-check.ts`) or breaks the short-post
+  contract (`shapeProblems`: a chart first, 200 words, no prose that walks a
+  chart, D201). A post is a closed edition: its numbers never change after it
+  ships, publish a correction; D201 lets old prose be rewritten to the short
+  contract and nothing else. The daily subject is
   `nextPost` in `pipeline/post-plan.ts` (`bench post next`), never the
   agent's pick. A post is drawn from the blocks on `/posts/blocks` and nowhere else: a new
   block needs a specimen there and a decision. Every post sets `lead`, the
   one figure it turns on, drawn in the page's one dark band. A country post
   holds a `pair` (the twin, picked by `pickTwin`, never the writer), and every
   post page draws `rowEchoes` from published posts. The playbook is
-  `docs/POSTS.md`. See D195 to D200.
+  `docs/POSTS.md`. See D195 to D201.
 - The wealth residual is never summed across dimensions. `ResidualFile` has no
   country-level field, `buildResidual` in
   `packages/core/src/pipeline/residual.ts` computes one fit per dimension, and

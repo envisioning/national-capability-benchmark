@@ -4,6 +4,8 @@ import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
 import { Card, CountryLabel, Eyebrow, Headline, PageTitle, Score, Confidence, Scroller, Table, Td, Th } from '@/components/ui'
 import { conditionValue } from '@/components/views/ConditionList'
 import { GapGlyph } from '@/components/posts/GapGlyph'
+import { ProfileChart } from '@/components/posts/ProfileChart'
+import { SpreadChart } from '@/components/posts/SpreadChart'
 import { GapWaterfall } from '@/components/posts/GapWaterfall'
 import { PairRows } from '@/components/posts/PairRows'
 import { RowEchoes } from '@/components/posts/RowEchoes'
@@ -289,6 +291,8 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
     <article>
       <PostTop post={post} />
       {post.blocks.map((block, i) => {
+        const caseDimensions = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap.dimension] : []))
+        const caseCountries = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap.iso3] : []))
         const firstGap = post.blocks.findIndex((b) => b.type === 'gap') === i
         switch (block.type) {
           case 'text':
@@ -307,6 +311,18 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
             return <GapBlock key={i} gap={block.gap} why={block.why} legend={firstGap} />
           case 'pair':
             return <PairBlock key={i} pair={block.pair} why={block.why} />
+          case 'profile':
+            return (
+              <section key={i} className="mb-14">
+                <ProfileChart profile={block.profile} cases={caseDimensions} />
+              </section>
+            )
+          case 'spread':
+            return (
+              <section key={i} className="mb-14">
+                <SpreadChart spread={block.spread} cases={caseCountries} />
+              </section>
+            )
         }
       })}
       <RowEchoes post={post} posts={posts} />

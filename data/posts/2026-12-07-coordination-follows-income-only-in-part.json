@@ -5,32 +5,20 @@
   "subject": "coordination",
   "question": "Do people and institutions need a rich country to work together?",
   "title": "Coordination follows income only in part",
-  "dek": "Across 130 countries, Coordination correlates 0.44 with income per person. Each country that breaks the pattern does so on its own row: trade compliance for some, civil society or how closely spending follows the budget for others.",
+  "dek": "Across 130 countries, Coordination correlates 0.44 with income. The countries that break the pattern each do it on a different row.",
   "lead": {
     "figure": "0.44",
-    "caption": "the correlation between Coordination and income per person across 130 countries"
+    "caption": "the correlation between Coordination and income per person, across 130 countries"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "incomeR": 0.44,
-    "incomeN": 130,
-    "scored": 58,
-    "level": 30,
-    "gapFloor": 10,
-    "hrvRowSum": 5.8,
-    "hrvPeerRowMean": 78.1,
-    "lvaRowSum": 6.6,
-    "lvaPeerRowMean": 76.4
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "HRV",
       "MDA",
-      "LVA",
       "AGO",
-      "TUR",
-      "CMR"
+      "TUR"
     ],
     "dimensions": [
       "coordination"
@@ -43,16 +31,663 @@
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "Coordination asks how well independent actors organize around a shared goal. Today its score reads three rows: the World Bank's B-READY score for the time and cost firms report to meet export and import rules, how far government spending lands from the approved budget, and the V-Dem index of civil society participation."
-    },
-    {
-      "type": "text",
-      "text": "Across 130 countries, Coordination correlates 0.44 with income per person, so income explains only part of it. Of the 58 countries compared with the 10 nearest to them in income, 30 sit within 10 points of their peers' median. The cases below are the widest gaps on each side."
-    },
-    {
-      "type": "heading",
-      "text": "Ahead of their income peers"
+      "type": "spread",
+      "spread": {
+        "dimension": "coordination",
+        "r": 0.44,
+        "points": [
+          {
+            "iso3": "BRA",
+            "income": 20025,
+            "score": 92.8
+          },
+          {
+            "iso3": "USA",
+            "income": 76931,
+            "score": 79
+          },
+          {
+            "iso3": "NLD",
+            "income": 71378,
+            "score": 89.8
+          },
+          {
+            "iso3": "CHE",
+            "income": 85732,
+            "score": 98.3
+          },
+          {
+            "iso3": "SGP",
+            "income": 139593,
+            "score": 71
+          },
+          {
+            "iso3": "KOR",
+            "income": 55697,
+            "score": 79.3
+          },
+          {
+            "iso3": "EST",
+            "income": 41604,
+            "score": 93.4
+          },
+          {
+            "iso3": "IND",
+            "income": 10039,
+            "score": 82.8
+          },
+          {
+            "iso3": "CHL",
+            "income": 30863,
+            "score": 88.1
+          },
+          {
+            "iso3": "ZAF",
+            "income": 13592,
+            "score": 85.7
+          },
+          {
+            "iso3": "MEX",
+            "income": 21912,
+            "score": 57.1
+          },
+          {
+            "iso3": "ARG",
+            "income": 27847,
+            "score": 55.6
+          },
+          {
+            "iso3": "COL",
+            "income": 18779,
+            "score": 62.5
+          },
+          {
+            "iso3": "PER",
+            "income": 16079,
+            "score": 59.4
+          },
+          {
+            "iso3": "URY",
+            "income": 32742,
+            "score": 79.3
+          },
+          {
+            "iso3": "CRI",
+            "income": 28443,
+            "score": 75
+          },
+          {
+            "iso3": "DEU",
+            "income": 62824,
+            "score": 96
+          },
+          {
+            "iso3": "FRA",
+            "income": 55125,
+            "score": 90.3
+          },
+          {
+            "iso3": "GBR",
+            "income": 53993,
+            "score": 84
+          },
+          {
+            "iso3": "ESP",
+            "income": 49318,
+            "score": 86.3
+          },
+          {
+            "iso3": "PRT",
+            "income": 42577,
+            "score": 75.6
+          },
+          {
+            "iso3": "POL",
+            "income": 46925,
+            "score": 79.8
+          },
+          {
+            "iso3": "SWE",
+            "income": 63362,
+            "score": 96.9
+          },
+          {
+            "iso3": "FIN",
+            "income": 55735,
+            "score": 87.1
+          },
+          {
+            "iso3": "IRL",
+            "income": 131338,
+            "score": 91.2
+          },
+          {
+            "iso3": "CAN",
+            "income": 57990,
+            "score": 90.1
+          },
+          {
+            "iso3": "AUS",
+            "income": 60194,
+            "score": 96.5
+          },
+          {
+            "iso3": "JPN",
+            "income": 48283,
+            "score": 59.7
+          },
+          {
+            "iso3": "CHN",
+            "income": 25067,
+            "score": 55.8
+          },
+          {
+            "iso3": "IDN",
+            "income": 15091,
+            "score": 69.3
+          },
+          {
+            "iso3": "VNM",
+            "income": 15457,
+            "score": 81.4
+          },
+          {
+            "iso3": "PHL",
+            "income": 10748,
+            "score": 75.2
+          },
+          {
+            "iso3": "MYS",
+            "income": 35461,
+            "score": 76.1
+          },
+          {
+            "iso3": "THA",
+            "income": 22432,
+            "score": 78.7
+          },
+          {
+            "iso3": "TUR",
+            "income": 37301,
+            "score": 52.5
+          },
+          {
+            "iso3": "ISR",
+            "income": 48197,
+            "score": 69.1
+          },
+          {
+            "iso3": "NGA",
+            "income": 8145,
+            "score": 39.3
+          },
+          {
+            "iso3": "KEN",
+            "income": 5995,
+            "score": 71.2
+          },
+          {
+            "iso3": "RWA",
+            "income": 3559,
+            "score": 63.8
+          },
+          {
+            "iso3": "ETH",
+            "income": 3095,
+            "score": 80
+          },
+          {
+            "iso3": "BOL",
+            "income": 11001,
+            "score": 74.5
+          },
+          {
+            "iso3": "PRY",
+            "income": 17246,
+            "score": 49.5
+          },
+          {
+            "iso3": "ECU",
+            "income": 14319,
+            "score": 72.4
+          },
+          {
+            "iso3": "PAN",
+            "income": 37516,
+            "score": 68.1
+          },
+          {
+            "iso3": "GTM",
+            "income": 12987,
+            "score": 53.2
+          },
+          {
+            "iso3": "HND",
+            "income": 6726,
+            "score": 87.4
+          },
+          {
+            "iso3": "SLV",
+            "income": 12050,
+            "score": 58.1
+          },
+          {
+            "iso3": "NIC",
+            "income": 7933,
+            "score": 16
+          },
+          {
+            "iso3": "DOM",
+            "income": 24543,
+            "score": 64.6
+          },
+          {
+            "iso3": "HTI",
+            "income": 2678,
+            "score": 50.3
+          },
+          {
+            "iso3": "PAK",
+            "income": 5617,
+            "score": 56.7
+          },
+          {
+            "iso3": "BGD",
+            "income": 8677,
+            "score": 68.5
+          },
+          {
+            "iso3": "RUS",
+            "income": 42358,
+            "score": 50.3
+          },
+          {
+            "iso3": "EGY",
+            "income": 17265,
+            "score": 53.9
+          },
+          {
+            "iso3": "COD",
+            "income": 1641,
+            "score": 67.8
+          },
+          {
+            "iso3": "TZA",
+            "income": 3821,
+            "score": 76.6
+          },
+          {
+            "iso3": "ITA",
+            "income": 53606,
+            "score": 83.1
+          },
+          {
+            "iso3": "MMR",
+            "income": 5137,
+            "score": 50.7
+          },
+          {
+            "iso3": "SDN",
+            "income": 1873,
+            "score": 35.3
+          },
+          {
+            "iso3": "UGA",
+            "income": 2980,
+            "score": 83.6
+          },
+          {
+            "iso3": "IRQ",
+            "income": 12192,
+            "score": 61.7
+          },
+          {
+            "iso3": "AGO",
+            "income": 8760,
+            "score": 28.1
+          },
+          {
+            "iso3": "UKR",
+            "income": 16155,
+            "score": 66.9
+          },
+          {
+            "iso3": "MAR",
+            "income": 9495,
+            "score": 82.1
+          },
+          {
+            "iso3": "UZB",
+            "income": 11623,
+            "score": 59.5
+          },
+          {
+            "iso3": "MOZ",
+            "income": 1451,
+            "score": 84.7
+          },
+          {
+            "iso3": "GHA",
+            "income": 7358,
+            "score": 72.9
+          },
+          {
+            "iso3": "MDG",
+            "income": 1668,
+            "score": 47.3
+          },
+          {
+            "iso3": "CIV",
+            "income": 7015,
+            "score": 62.5
+          },
+          {
+            "iso3": "NPL",
+            "income": 5277,
+            "score": 70.1
+          },
+          {
+            "iso3": "MLI",
+            "income": 2993,
+            "score": 62
+          },
+          {
+            "iso3": "BFA",
+            "income": 2625,
+            "score": 70.6
+          },
+          {
+            "iso3": "MWI",
+            "income": 1623,
+            "score": 89.9
+          },
+          {
+            "iso3": "ZMB",
+            "income": 3742,
+            "score": 85
+          },
+          {
+            "iso3": "LKA",
+            "income": 14583,
+            "score": 82.1
+          },
+          {
+            "iso3": "KAZ",
+            "income": 37851,
+            "score": 65.1
+          },
+          {
+            "iso3": "ROU",
+            "income": 40846,
+            "score": 81.1
+          },
+          {
+            "iso3": "ZWE",
+            "income": 5529,
+            "score": 58.7
+          },
+          {
+            "iso3": "GIN",
+            "income": 4217,
+            "score": 60.5
+          },
+          {
+            "iso3": "BDI",
+            "income": 1067,
+            "score": 50.2
+          },
+          {
+            "iso3": "TUN",
+            "income": 13018,
+            "score": 66.9
+          },
+          {
+            "iso3": "BEL",
+            "income": 63488,
+            "score": 93.3
+          },
+          {
+            "iso3": "JOR",
+            "income": 10794,
+            "score": 77.1
+          },
+          {
+            "iso3": "CZE",
+            "income": 49292,
+            "score": 80.5
+          },
+          {
+            "iso3": "TJK",
+            "income": 5062,
+            "score": 51
+          },
+          {
+            "iso3": "PNG",
+            "income": 4456,
+            "score": 56.4
+          },
+          {
+            "iso3": "GRC",
+            "income": 38219,
+            "score": 74.1
+          },
+          {
+            "iso3": "AZE",
+            "income": 22314,
+            "score": 46.8
+          },
+          {
+            "iso3": "HUN",
+            "income": 41161,
+            "score": 61.4
+          },
+          {
+            "iso3": "AUT",
+            "income": 63970,
+            "score": 87.5
+          },
+          {
+            "iso3": "BLR",
+            "income": 29666,
+            "score": 45.2
+          },
+          {
+            "iso3": "LAO",
+            "income": 8873,
+            "score": 57.3
+          },
+          {
+            "iso3": "KGZ",
+            "income": 7878,
+            "score": 67.3
+          },
+          {
+            "iso3": "SRB",
+            "income": 27603,
+            "score": 73.6
+          },
+          {
+            "iso3": "COG",
+            "income": 6194,
+            "score": 66.1
+          },
+          {
+            "iso3": "BGR",
+            "income": 35326,
+            "score": 83.3
+          },
+          {
+            "iso3": "LBN",
+            "income": 10469,
+            "score": 85.7
+          },
+          {
+            "iso3": "NOR",
+            "income": 95173,
+            "score": 94.1
+          },
+          {
+            "iso3": "SVK",
+            "income": 40690,
+            "score": 63.7
+          },
+          {
+            "iso3": "NZL",
+            "income": 48233,
+            "score": 61.8
+          },
+          {
+            "iso3": "GEO",
+            "income": 25136,
+            "score": 77.4
+          },
+          {
+            "iso3": "HRV",
+            "income": 44172,
+            "score": 83.9
+          },
+          {
+            "iso3": "MNG",
+            "income": 17773,
+            "score": 77.9
+          },
+          {
+            "iso3": "BIH",
+            "income": 21178,
+            "score": 77.9
+          },
+          {
+            "iso3": "NAM",
+            "income": 10242,
+            "score": 64.9
+          },
+          {
+            "iso3": "ARM",
+            "income": 21153,
+            "score": 63.1
+          },
+          {
+            "iso3": "LTU",
+            "income": 48840,
+            "score": 75.6
+          },
+          {
+            "iso3": "JAM",
+            "income": 11358,
+            "score": 67.5
+          },
+          {
+            "iso3": "GMB",
+            "income": 3167,
+            "score": 46.6
+          },
+          {
+            "iso3": "BWA",
+            "income": 17687,
+            "score": 74.6
+          },
+          {
+            "iso3": "LSO",
+            "income": 2721,
+            "score": 59.6
+          },
+          {
+            "iso3": "MDA",
+            "income": 17087,
+            "score": 83.4
+          },
+          {
+            "iso3": "ALB",
+            "income": 22724,
+            "score": 78.1
+          },
+          {
+            "iso3": "GNB",
+            "income": 2814,
+            "score": 57.2
+          },
+          {
+            "iso3": "SVN",
+            "income": 49091,
+            "score": 89
+          },
+          {
+            "iso3": "LVA",
+            "income": 38801,
+            "score": 82.9
+          },
+          {
+            "iso3": "MKD",
+            "income": 25095,
+            "score": 75.1
+          },
+          {
+            "iso3": "CYP",
+            "income": 54103,
+            "score": 73.9
+          },
+          {
+            "iso3": "TTO",
+            "income": 31722,
+            "score": 57.6
+          },
+          {
+            "iso3": "MUS",
+            "income": 28770,
+            "score": 87.4
+          },
+          {
+            "iso3": "CMR",
+            "income": 4946,
+            "score": 38.6
+          },
+          {
+            "iso3": "TCD",
+            "income": 2481,
+            "score": 56
+          },
+          {
+            "iso3": "SEN",
+            "income": 4669,
+            "score": 81
+          },
+          {
+            "iso3": "SLE",
+            "income": 3176,
+            "score": 59.2
+          },
+          {
+            "iso3": "TGO",
+            "income": 3486,
+            "score": 65.6
+          },
+          {
+            "iso3": "LBR",
+            "income": 1693,
+            "score": 94.1
+          },
+          {
+            "iso3": "CAF",
+            "income": 1123,
+            "score": 24.2
+          },
+          {
+            "iso3": "MRT",
+            "income": 6559,
+            "score": 71.3
+          },
+          {
+            "iso3": "TLS",
+            "income": 4110,
+            "score": 50.1
+          },
+          {
+            "iso3": "SWZ",
+            "income": 10707,
+            "score": 69.9
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -166,7 +801,7 @@
           "A12"
         ]
       },
-      "why": "Croatia sits above its peers on all three rows, by a little on each. Firms rate its trade compliance 88 out of 100, which adds 3.8 points. Spending landed 5.2 percentage points from the approved budget, which adds 1.2, and civil society, at 0.69 on the V-Dem index, adds 0.8. Row by row, that makes 5.8 points. The rest comes from the peers' scores: their median is 66.4, lower than the 78.1 a peer at the middle of every row would score."
+      "why": "Croatia sits a little above its peers on all three rows, with trade compliance at 88 out of 100. Most of its lead comes from peers with a low median, 66.4."
     },
     {
       "type": "gap",
@@ -275,125 +910,7 @@
           "A12"
         ]
       },
-      "why": "Firms rate Moldova's trade compliance 69 out of 100, well above where its income peers sit, and that row adds 12.3 of the 16.5 points. Spending landed 0.5 percentage points from the approved budget, close to an exact match, which adds 5.5. Civil society, at 0.79 on the V-Dem index, adds 3.5."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "LVA",
-        "country": "Latvia",
-        "dimension": "coordination",
-        "score": 82.9,
-        "confidence": 0.453,
-        "peerMedian": 66.6,
-        "peersScored": 10,
-        "gap": 16.3,
-        "peers": [
-          "GRC",
-          "KAZ",
-          "PAN",
-          "TUR",
-          "SVK",
-          "ROU",
-          "HUN",
-          "EST",
-          "RUS",
-          "MYS"
-        ],
-        "peerScores": [
-          {
-            "iso3": "GRC",
-            "score": 74.1,
-            "confidence": 0.453
-          },
-          {
-            "iso3": "KAZ",
-            "score": 65.1,
-            "confidence": 0.48
-          },
-          {
-            "iso3": "PAN",
-            "score": 68.1,
-            "confidence": 0.254
-          },
-          {
-            "iso3": "TUR",
-            "score": 52.5,
-            "confidence": 0.453
-          },
-          {
-            "iso3": "SVK",
-            "score": 63.7,
-            "confidence": 0.453
-          },
-          {
-            "iso3": "ROU",
-            "score": 81.1,
-            "confidence": 0.48
-          },
-          {
-            "iso3": "HUN",
-            "score": 61.4,
-            "confidence": 0.453
-          },
-          {
-            "iso3": "EST",
-            "score": 93.4,
-            "confidence": 0.44
-          },
-          {
-            "iso3": "RUS",
-            "score": 50.3,
-            "confidence": 0.266
-          },
-          {
-            "iso3": "MYS",
-            "score": 76.1,
-            "confidence": 0.48
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "civil_society_strength",
-            "unit": "index 0-1",
-            "value": 0.892,
-            "year": 2025,
-            "position": 90.3,
-            "peerPosition": 62.8,
-            "contribution": 9.2
-          },
-          {
-            "indicatorId": "budget_execution_fidelity",
-            "unit": "percentage points from approved budget",
-            "value": 9.4,
-            "year": 2022,
-            "position": 80.4,
-            "peerPosition": 79.4,
-            "contribution": 0.3
-          },
-          {
-            "indicatorId": "trade_compliance_efficiency",
-            "unit": "score 0-100",
-            "value": 73.612,
-            "year": 2025,
-            "position": 78.1,
-            "peerPosition": 86.9,
-            "contribution": -2.9
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A3",
-          "A6",
-          "A12"
-        ]
-      },
-      "why": "Latvia scores 0.89 on the V-Dem civil society index, and that row adds 9.2 points. Spending landed 9.4 percentage points from the approved budget, which adds 0.3, and trade compliance, at 74 out of 100, takes 2.9 back. Row by row, that makes 6.6 points. The rest comes from the peers' scores: their median is 66.6, lower than the 76.4 a peer at the middle of every row would score."
-    },
-    {
-      "type": "heading",
-      "text": "Behind their income peers"
+      "why": "Firms rate Moldova's trade compliance 69 out of 100, far above its peers, and government spending landed 0.5 percentage points from the approved budget."
     },
     {
       "type": "gap",
@@ -507,7 +1024,7 @@
           "A12"
         ]
       },
-      "why": "Firms rate Angola's trade compliance 2.8 out of 100, the bottom of the scale, and that row takes 21 of the 39.8 points off the score. Spending landed 26.5 percentage points from the approved budget, which takes off 14.8. Civil society, at 0.43 on the V-Dem index, takes off another 9.2."
+      "why": "Firms rate Angola's trade compliance 2.8 out of 100, the bottom of the scale. Spending landed 26.5 percentage points from the approved budget."
     },
     {
       "type": "gap",
@@ -621,129 +1138,11 @@
           "A12"
         ]
       },
-      "why": "Turkey scores 0.355 on the V-Dem civil society index, and that row takes 13 of the 22.6 points off the score. Trade compliance, at 54 out of 100, takes off 11.4. Spending landed 14.1 percentage points from the approved budget, which takes off 2.3."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "CMR",
-        "country": "Cameroon",
-        "dimension": "coordination",
-        "score": 38.6,
-        "confidence": 0.48,
-        "peerMedian": 57.7,
-        "peersScored": 10,
-        "gap": -19.1,
-        "peers": [
-          "TJK",
-          "MMR",
-          "SEN",
-          "NPL",
-          "PNG",
-          "ZWE",
-          "PAK",
-          "GIN",
-          "TLS",
-          "KEN"
-        ],
-        "peerScores": [
-          {
-            "iso3": "TJK",
-            "score": 51,
-            "confidence": 0.453
-          },
-          {
-            "iso3": "MMR",
-            "score": 50.7,
-            "confidence": 0.218
-          },
-          {
-            "iso3": "SEN",
-            "score": 81,
-            "confidence": 0.387
-          },
-          {
-            "iso3": "NPL",
-            "score": 70.1,
-            "confidence": 0.48
-          },
-          {
-            "iso3": "PNG",
-            "score": 56.4,
-            "confidence": 0.427
-          },
-          {
-            "iso3": "ZWE",
-            "score": 58.7,
-            "confidence": 0.254
-          },
-          {
-            "iso3": "PAK",
-            "score": 56.7,
-            "confidence": 0.48
-          },
-          {
-            "iso3": "GIN",
-            "score": 60.5,
-            "confidence": 0.193
-          },
-          {
-            "iso3": "TLS",
-            "score": 50.1,
-            "confidence": 0.48
-          },
-          {
-            "iso3": "KEN",
-            "score": 71.2,
-            "confidence": 0.29
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "budget_execution_fidelity",
-            "unit": "percentage points from approved budget",
-            "value": 57.4,
-            "year": 2024,
-            "position": 0,
-            "peerPosition": 76.5,
-            "contribution": -25.5
-          },
-          {
-            "indicatorId": "civil_society_strength",
-            "unit": "index 0-1",
-            "value": 0.467,
-            "year": 2025,
-            "position": 43.1,
-            "peerPosition": 67.3,
-            "contribution": -8.1
-          },
-          {
-            "indicatorId": "trade_compliance_efficiency",
-            "unit": "score 0-100",
-            "value": 68.707,
-            "year": 2025,
-            "position": 72.6,
-            "peerPosition": 40.1,
-            "contribution": 10.8
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A3",
-          "A6",
-          "A12"
-        ]
-      },
-      "why": "Government spending in Cameroon landed 57.4 percentage points from the approved budget in 2024, the bottom of the scale. That row takes 25.5 points off the score, more than the whole gap of 19.1. Civil society, at 0.47 on the V-Dem index, takes off 8.1. Trade compliance, at 69 out of 100, wins back 10.8."
-    },
-    {
-      "type": "heading",
-      "text": "What the six have in common"
+      "why": "Turkey scores 0.355 on the V-Dem civil society index, and firms rate its trade compliance 54 out of 100. Both sit well below its peers."
     },
     {
       "type": "text",
-      "text": "No single row sets the pattern. Trade compliance carries Moldova's lead and the largest part of Angola's gap. Civil society carries Latvia's lead and Turkey's gap, and budget execution carries Cameroon's. For Croatia and Latvia the rows add up to less than half of the lead, and the peers' low median makes up the rest. The budget row reads each country's latest year, which runs from 2022 to 2024 across these six."
+      "text": "No one row drives Coordination. Trade rules set Moldova and Angola apart, civil society sets Turkey apart, and Croatia leads mostly because its peers score low."
     }
   ]
 }

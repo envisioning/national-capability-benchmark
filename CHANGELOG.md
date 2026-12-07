@@ -9,6 +9,13 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.52.0 — 2026-12-07
+
+- **Shorter posts that open on a chart.** A country post opens on its whole
+  profile against countries of the same income, and a capability post on
+  every country's score against income. The sentences under each chart say
+  what it means and no longer repeat its numbers. Decision D201.
+
 ## App 1.51.0 — 2026-11-21
 
 - **A twin in every country post.** From the next country post on, each one
