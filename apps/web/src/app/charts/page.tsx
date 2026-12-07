@@ -20,6 +20,7 @@ import { CountryHistoryChart } from '@/components/views/CountryHistoryChart'
 import { GapGlyph } from '@/components/posts/GapGlyph'
 import { PairRows } from '@/components/posts/PairRows'
 import { PostBlockSpecimens } from '@/components/posts/PostBlockSpecimens'
+import { Bar, BarRow, BarRows, Dot, Track, signed } from '@/components/chart/Kit'
 import { HISTORY_WORDS_EN } from '@/lib/words'
 import { readWealthTracking } from '@/lib/wealth'
 import { toHistogramProfile, toProfile } from '@/lib/profile'
@@ -62,6 +63,8 @@ export const metadata: Metadata = {
 /** The country the specimens are drawn from. Any country in the frame would do. */
 const SPECIMEN = 'BRA'
 const SPECIMEN_DIMENSION: Dimension = 'anticipation'
+/** The kit specimens' domain, in points of gap. */
+const KIT_DOMAIN = [-30, 30] as const
 
 function DecisionLink({ id }: { id: string }) {
   return (
@@ -283,6 +286,53 @@ export default async function ChartsPage() {
           {CHART_MOTION.fade} for one arriving or leaving, {CHART_MOTION.state} for the chart
           answering the pointer.
         </p>
+      </Section>
+
+      <Section
+        title="The bar kit"
+        hint="Every bar chart is built from these pieces: the profile, the row bars, the card glyph, the twin rows and the income chart on the thesis."
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Specimen name="Bar marks" encodes="Filled is above or adds, open is below or takes away, faded is drawn but not the point. The value sits at the end of the bar." decision="D203">
+            <BarRows label="The three marks">
+              <BarRow label="Filled" detail="above, or adds">
+                <Track domain={KIT_DOMAIN} zero={0}>
+                  <Bar domain={KIT_DOMAIN} from={0} to={24} mark="fill" value={signed(24)} />
+                </Track>
+              </BarRow>
+              <BarRow label="Open" detail="below, or takes away">
+                <Track domain={KIT_DOMAIN} zero={0}>
+                  <Bar domain={KIT_DOMAIN} from={0} to={-18} mark="open" value={signed(-18)} />
+                </Track>
+              </BarRow>
+              <BarRow label="Faded" detail="not what the chart is about">
+                <Track domain={KIT_DOMAIN} zero={0}>
+                  <Bar domain={KIT_DOMAIN} from={0} to={7} mark="quiet" value={signed(7)} />
+                </Track>
+              </BarRow>
+            </BarRows>
+          </Specimen>
+          <Specimen name="Track" encodes="The zero line every bar starts from, a shaded band such as the gap floor, a tick such as a median or a threshold, and dots for two countries on one scale." decision="D203">
+            <BarRows label="Track furniture">
+              <BarRow label="Zero and band">
+                <Track domain={KIT_DOMAIN} zero={0} band={[-10, 10]}>
+                  <Bar domain={KIT_DOMAIN} from={0} to={6} mark="quiet" value={signed(6)} />
+                </Track>
+              </BarRow>
+              <BarRow label="Tick" detail="a median or threshold">
+                <Track domain={[0, 100]} ticks={[40]}>
+                  <Bar domain={[0, 100]} from={40} to={71} mark="fill" value={signed(31)} />
+                </Track>
+              </BarRow>
+              <BarRow label="Two dots" detail="filled and open">
+                <Track domain={[0, 100]}>
+                  <Dot domain={[0, 100]} value={22} mark="open" />
+                  <Dot domain={[0, 100]} value={81} mark="fill" />
+                </Track>
+              </BarRow>
+            </BarRows>
+          </Specimen>
+        </div>
       </Section>
 
       <Section

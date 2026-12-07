@@ -1,6 +1,7 @@
 import type { GapExplanation, PostFile } from '@ncb/core'
 import { Flag } from '@/components/ui'
 import { dimensionLabel } from '@/lib/labels'
+import { Bar, BarRow, BarRows, Track, signed } from '@/components/chart/Kit'
 
 /**
  * A post's widest gaps, drawn small for its card in the list. Each row is the
@@ -13,8 +14,6 @@ import { dimensionLabel } from '@/lib/labels'
 /** How many gaps a card draws. */
 export const GLYPH_ROWS = 3
 
-const pct = (v: number): string => `${Math.min(100, Math.max(0, v))}%`
-
 /** The post's widest gaps, widest first. */
 export function widestGaps(post: PostFile, count = GLYPH_ROWS): GapExplanation[] {
   return post.blocks
@@ -26,41 +25,24 @@ export function widestGaps(post: PostFile, count = GLYPH_ROWS): GapExplanation[]
 export function GapGlyph({ post }: { post: PostFile }) {
   const gaps = widestGaps(post)
   if (gaps.length === 0) return null
+  const domain = [0, 100] as const
   return (
-    <ul className="space-y-2" aria-label="The post's widest gaps against income peers">
-      {gaps.map((g) => {
-        const lo = Math.min(g.score, g.peerMedian)
-        const hi = Math.max(g.score, g.peerMedian)
-        const above = g.gap > 0
-        return (
-          <li
-            key={`${g.iso3}-${g.dimension}`}
-            className="grid grid-cols-[minmax(0,9rem)_1fr_3rem] items-center gap-3 text-xs"
-          >
+    <BarRows label="The post's widest gaps against income peers">
+      {gaps.map((g) => (
+        <BarRow
+          key={`${g.iso3}-${g.dimension}`}
+          label={
             <span className="flex min-w-0 items-baseline gap-1">
               <Flag iso3={g.iso3} />
               <span className="truncate">{dimensionLabel(g.dimension)}</span>
             </span>
-            <span className="relative h-3" aria-hidden>
-              <span className="absolute inset-x-0 top-1/2 h-px bg-[var(--rule)]" />
-              <span
-                className={`absolute top-1/2 h-2 -translate-y-1/2 rounded-sm ${
-                  above ? 'bg-[var(--foreground)]' : 'border border-[var(--foreground)] bg-[var(--background)]'
-                }`}
-                style={{ left: pct(lo), width: pct(hi - lo) }}
-              />
-              <span
-                className="absolute top-0 h-3 w-px bg-[var(--muted)]"
-                style={{ left: pct(g.peerMedian) }}
-              />
-            </span>
-            <span className="text-right tabular-nums text-[var(--muted)]">
-              {g.gap > 0 ? '+' : ''}
-              {g.gap.toFixed(1)}
-            </span>
-          </li>
-        )
-      })}
-    </ul>
+          }
+        >
+          <Track domain={domain} ticks={[g.peerMedian]} size="sm">
+            <Bar domain={domain} from={g.peerMedian} to={g.score} mark={g.gap > 0 ? 'fill' : 'open'} value={signed(g.gap)} />
+          </Track>
+        </BarRow>
+      ))}
+    </BarRows>
   )
 }

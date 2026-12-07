@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { DIMENSION_ICON, Icon } from '@/components/Icon'
 import { capabilityHref } from '@/lib/links'
+import { Bar, BarRow, BarRows, ChartFrame, Track } from '@/components/chart/Kit'
 import type { WealthReading } from '@/lib/wealth'
 import { strengthText } from '@/lib/wealth'
 
@@ -18,58 +19,30 @@ import { strengthText } from '@/lib/wealth'
  * figure carries nothing that the text does not also say.
  */
 export function WealthTracking({ reading }: { reading: WealthReading }) {
-  const marker = `${reading.threshold * 100}%`
-
+  const domain = [0, 1] as const
   return (
-    <div>
-      <ol className="space-y-2" aria-label="Capability correlation with GDP per capita">
+    <ChartFrame
+      title="How closely each capability follows income"
+      caption={`Correlation with log GDP per head, 0 to 1. From the line at ${reading.threshold.toFixed(1)}, a capability counts as tracking wealth, and its bar is faded.`}
+    >
+      <BarRows label="Capability correlation with GDP per capita">
         {reading.ranked.map((row) => (
-          <li key={row.dimension} className="flex items-center gap-3">
-            <Link
-              href={capabilityHref(row.dimension)}
-              className="flex w-44 shrink-0 items-center gap-2 text-xs font-medium hover:underline"
-            >
-              <Icon
-                name={DIMENSION_ICON[row.dimension]}
-                size={14}
-                className="text-[var(--muted)]"
-              />
-              {row.label}
-            </Link>
-            <span className="relative h-5 flex-1 rounded-sm bg-[var(--surface-sunken)]">
-              <span
-                className={`absolute inset-y-0 left-0 rounded-sm ${
-                  row.tracksWealth ? 'bg-[var(--muted)]' : 'bg-[var(--foreground)]'
-                }`}
-                style={{ width: `${(row.strength ?? 0) * 100}%` }}
-              />
-              <span
-                aria-hidden
-                className="absolute inset-y-[-3px] w-px bg-[var(--foreground)]"
-                style={{ left: marker }}
-              />
-            </span>
-            <span
-              className="w-10 shrink-0 text-right text-xs font-medium"
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              {strengthText(row)}
-            </span>
-            <span
-              className="w-14 shrink-0 text-right text-xs text-[var(--muted)]"
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              {row.n} countries
-            </span>
-          </li>
+          <BarRow
+            key={row.dimension}
+            label={
+              <Link href={capabilityHref(row.dimension)} className="inline-flex items-center gap-2 hover:underline">
+                <Icon name={DIMENSION_ICON[row.dimension]} size={14} className="text-[var(--muted)]" />
+                {row.label}
+              </Link>
+            }
+            detail={`${row.n} countries`}
+          >
+            <Track domain={domain} ticks={[reading.threshold]}>
+              <Bar domain={domain} from={0} to={row.strength ?? 0} mark={row.tracksWealth ? 'quiet' : 'fill'} value={strengthText(row)} />
+            </Track>
+          </BarRow>
         ))}
-      </ol>
-      <p className="mt-4 max-w-3xl text-xs leading-relaxed text-[var(--muted)]">
-        Absolute correlation with log GDP per capita, on a 0 to 1 axis. The line marks{' '}
-        {reading.threshold.toFixed(1)}, the point at or above which the diagnostics call a
-        dimension wealth tracking. Country counts differ because a dimension below the coverage
-        floor publishes no score.
-      </p>
-    </div>
+      </BarRows>
+    </ChartFrame>
   )
 }

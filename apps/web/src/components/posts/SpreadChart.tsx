@@ -2,6 +2,7 @@ import { COUNTRY_NAMES } from '@ncb/core'
 import type { Spread } from '@ncb/core'
 import { CHART_INK, CHART_STROKE } from '@/components/chartTokens'
 import { dimensionLabel } from '@/lib/labels'
+import { ChartFrame } from '@/components/chart/Kit'
 
 /**
  * One capability against income for every scored country: income per person
@@ -29,10 +30,10 @@ export function SpreadChart({ spread, cases = [] }: { spread: Spread; cases?: st
   for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) ticks.push(10 ** e)
   const marked = spread.points.filter((p) => cases.includes(p.iso3))
   return (
-    <figure className="max-w-4xl">
-      <p className="mb-4 text-xs font-medium">
-        How closely {dimensionLabel(spread.dimension)} follows income per person
-      </p>
+    <ChartFrame
+      title={`How closely ${dimensionLabel(spread.dimension)} follows income per person`}
+      caption={`Each dot is a country: income per person across, on a log scale, its score up. Correlation ${spread.r.toFixed(2)} across ${spread.points.length} countries; the filled dots are the countries below.`}
+    >
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full text-[var(--foreground)]"
@@ -66,10 +67,6 @@ export function SpreadChart({ spread, cases = [] }: { spread: Spread; cases?: st
           </g>
         ))}
       </svg>
-      <figcaption className="mt-3 text-xs text-[var(--muted)]">
-        Each dot is a country: income per person across, on a log scale, and its {dimensionLabel(spread.dimension).toLowerCase()} score up. The
-        correlation is {spread.r.toFixed(2)} across {spread.points.length} countries. The filled dots are the countries below.
-      </figcaption>
-    </figure>
+    </ChartFrame>
   )
 }
