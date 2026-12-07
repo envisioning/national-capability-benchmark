@@ -191,7 +191,7 @@ export default async function Page() {
           <ExampleQuestions label="Questions to start from" questions={questions} />
           {latestPost ? (
             <p className="mt-6 max-w-3xl text-lg leading-relaxed">
-              <span className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">Latest post</span>{' '}
+              <span className="text-xs font-medium text-[var(--muted)]">Latest post</span>{' '}
               <Link href={postHref(latestPost.slug)} className="underline underline-offset-4">
                 {latestPost.title}
               </Link>

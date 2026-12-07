@@ -32,7 +32,7 @@ export default async function Image({ params }: { params: Promise<{ dimension: s
   const focal = values.find((value) => value.country === COUNTRIES.find((c) => c.iso3 === 'BRA')?.name) ?? null
 
   return new ImageResponse(
-    <OgFrame eyebrow="Capability distribution" title={dimensionLabel(dimension)}>
+    <OgFrame title={dimensionLabel(dimension)}>
       <div style={{ color: '#b8bdd9', display: 'flex', fontSize: 20, marginTop: 16 }}>
         {values.length} countries with a score, with Brazil pinned for reference
       </div>

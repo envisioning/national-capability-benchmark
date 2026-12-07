@@ -1,7 +1,7 @@
 import { dimensionLabel } from '@/lib/labels'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DIMENSIONS, DIMENSION_LABELS, confidenceBand, primaryMomentum } from '@ncb/core'
+import { DIMENSIONS, DIMENSION_LABELS, buildIndicatorLanes, docHref, confidenceBand, primaryMomentum } from '@ncb/core'
 import type { Dimension } from '@ncb/core'
 import { CHART_INK, CHART_MOTION, CHART_STROKE } from '@/components/chartTokens'
 import { CoverageMark } from '@/components/CoverageMark'
@@ -10,12 +10,24 @@ import { FlagBubble } from '@/components/FlagBubble'
 import { FlagField } from '@/components/FlagField'
 import type { FlagFieldPoint } from '@/components/FlagField'
 import { Radar } from '@/components/Radar'
+import { FlagHistogram } from '@/components/FlagHistogram'
+import { LaneField } from '@/components/LaneField'
+import { WealthTracking } from '@/components/WealthTracking'
+import { FactorHistory } from '@/components/FactorHistory'
+import { NeighbourSparkline } from '@/components/NeighbourSparkline'
+import { DIMENSION_ICON } from '@/components/Icon'
+import { CountryHistoryChart } from '@/components/views/CountryHistoryChart'
+import { GapGlyph } from '@/components/posts/GapGlyph'
+import { PairRows } from '@/components/posts/PairRows'
+import { PostBlockSpecimens } from '@/components/posts/PostBlockSpecimens'
+import { HISTORY_WORDS_EN } from '@/lib/words'
+import { readWealthTracking } from '@/lib/wealth'
+import { toHistogramProfile, toProfile } from '@/lib/profile'
 import {
   Confidence,
   ConfidenceLegend,
   Delta,
   DimensionScore,
-  Eyebrow,
   Headline,
   Note,
   PageTitle,
@@ -24,8 +36,8 @@ import {
   Section,
   Sparkline,
 } from '@/components/ui'
-import { loadCountry, loadIndex } from '@/lib/data'
-import { decisionHref } from '@/lib/links'
+import { loadCountry, loadDiagnostics, loadDoc, loadFactorHistory, loadHistory, loadHistoryIndex, loadIndex, loadPosts } from '@/lib/data'
+import { agendaHref, decisionHref, postBlocksHref } from '@/lib/links'
 
 /**
  * Every mark the viewer draws, on one page, at the size it is drawn.
@@ -42,8 +54,8 @@ import { decisionHref } from '@/lib/links'
  */
 
 export const metadata: Metadata = {
-  title: 'Marks, NCB',
-  description: 'Every chart and mark the viewer draws, with the weights and shades behind them.',
+  title: 'Studio, NCB',
+  description: 'Every chart the viewer draws, with live data, beside the information design rules they follow.',
   robots: { index: false, follow: false },
 }
 
@@ -64,11 +76,14 @@ function Specimen({
   name,
   encodes,
   decision,
+  where,
   children,
 }: {
   name: string
   encodes: string
   decision?: string
+  /** Where it ships, as a reader would find it. */
+  where?: string
   children: React.ReactNode
 }) {
   return (
@@ -83,6 +98,7 @@ function Specimen({
           </>
         ) : null}
       </p>
+      {where ? <p className="mt-1 text-xs text-[var(--muted)]">Ships on {where}.</p> : null}
       <div className="mt-4">{children}</div>
     </div>
   )
@@ -174,8 +190,26 @@ function StateTable({
 /* ------------------------------------------------------------------ page -- */
 
 export default async function ChartsPage() {
-  const index = await loadIndex()
-  const country = await loadCountry(SPECIMEN)
+  const [index, country, diag, factorHistory, history, historyIndex, posts, rulesDoc] = await Promise.all([
+    loadIndex(),
+    loadCountry(SPECIMEN),
+    loadDiagnostics(),
+    loadFactorHistory(),
+    loadHistory(SPECIMEN),
+    loadHistoryIndex(),
+    loadPosts(),
+    loadDoc('INFO-DESIGN.md'),
+  ])
+  /* The rules as one line each: the bold lead of every numbered rule in the doc, so the doc stays the one source. */
+  const rules = [...(rulesDoc ?? '').matchAll(/^\d+\. \*\*(.+?)\*\*/gm)].map((m) => (m[1] ?? '').replace(/\.$/, ''))
+  const profiles = [...(index?.countries ?? [])].sort((a, b) => a.country.localeCompare(b.country)).map(toHistogramProfile)
+  const lanes = diag ? buildIndicatorLanes(diag) : null
+  const wealth = diag ? readWealthTracking(diag) : null
+  const neighbour = index?.countries.find((c) => c.iso3 === 'ARG')
+  const historyDimension = history?.dimensions[SPECIMEN_DIMENSION]
+  const historyCohorts = (historyIndex?.cohorts ?? []).filter((c) => c.id === 'all' || c.members.includes(SPECIMEN))
+  const cardPost = posts.find((p) => p.blocks.some((b) => b.type === 'gap'))
+  const pairBlock = posts.flatMap((p) => p.blocks).find((b) => b.type === 'pair')
   const dimension = country?.dimensions[SPECIMEN_DIMENSION] ?? null
 
   const points: FlagFieldPoint[] =
@@ -211,14 +245,26 @@ export default async function ChartsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <Eyebrow>Workbench</Eyebrow>
-      <PageTitle>Every mark the viewer draws</PageTitle>
+      <PageTitle>Studio: every chart the viewer draws</PageTitle>
       <Note>
-        This page is not published. It is in no navigation and no sitemap, because it shows every
-        mark beside every state it can take, which is a page about how the viewer draws rather than
-        about what the benchmark found. Every specimen is drawn from the current index, so nothing
-        here can go stale on its own.
+        Every chart on the site, drawn with live data, beside the rules they follow. It is in no
+        navigation and no sitemap. Review a new chart here before it ships.
       </Note>
+
+      {rules.length > 0 ? (
+        <Section title="The rules">
+          <ol className="grid max-w-4xl list-decimal gap-x-10 gap-y-2 pl-5 text-xs sm:grid-cols-2">
+            {rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ol>
+          <p className="mt-4 text-xs text-[var(--muted)]">
+            <a href={docHref('docs/INFO-DESIGN.md')} className="underline underline-offset-2">
+              Each rule with its reason, and the checklist
+            </a>
+          </p>
+        </Section>
+      ) : null}
 
       <Section
         title="Five weights and five shades, and every chart reads them"
@@ -240,7 +286,7 @@ export default async function ChartsPage() {
       </Section>
 
       <Section
-        title="What the viewer draws today"
+        title="The marks every chart is built from"
         hint="Each specimen at the size it ships, with the decision that fixed its encoding."
       >
         <div className="grid gap-4 md:grid-cols-2">
@@ -356,6 +402,125 @@ export default async function ChartsPage() {
             )}
           </Specimen>
         </div>
+      </Section>
+
+      <Section
+        title="Charts on the reading pages"
+        hint="Each at the size it ships, drawn from the current data."
+      >
+        <div className="grid gap-4">
+          <Specimen
+            name="FlagHistogram"
+            encodes="Every country on one capability, with a switch between the nine. Never a mean of the nine."
+            decision="D95"
+            where="the front page"
+          >
+            {profiles.length > 0 ? <FlagHistogram profiles={profiles} /> : null}
+          </Specimen>
+          {lanes ? (
+            <Specimen
+              name="LaneField"
+              encodes="Every indicator as a dot in its capability's lane, placed by how closely it tracks income."
+              decision="D108"
+              where="the front page and /explore"
+            >
+              <LaneField field={lanes} arrangement="measure" interactive={false} laneIcon={DIMENSION_ICON} />
+            </Specimen>
+          ) : null}
+          <div className="grid gap-4 md:grid-cols-2">
+            {wealth ? (
+              <Specimen
+                name="WealthTracking"
+                encodes="How closely each capability follows income, ranked, against the threshold."
+                decision="D75"
+                where="the thesis"
+              >
+                <WealthTracking reading={wealth} />
+              </Specimen>
+            ) : null}
+            {factorHistory && factorHistory.releases.length > 0 ? (
+              <Specimen
+                name="FactorHistory"
+                encodes="The first factor's share and its correlation with income, release by release."
+                decision="D137"
+                where="the thesis"
+              >
+                <FactorHistory releases={factorHistory.releases} />
+              </Specimen>
+            ) : null}
+          </div>
+          {historyDimension ? (
+            <Specimen
+              name="CountryHistoryChart"
+              encodes={`The reconstructed history of one capability, replay and estimate with its band. Drawn for ${dimensionLabel(SPECIMEN_DIMENSION)}.`}
+              decision="D174"
+              where="every country page"
+            >
+              <CountryHistoryChart
+                history={historyDimension}
+                dimension={SPECIMEN_DIMENSION}
+                label={dimensionLabel(SPECIMEN_DIMENSION)}
+                country={country?.country ?? SPECIMEN}
+                cohorts={historyCohorts}
+                words={HISTORY_WORDS_EN}
+              />
+            </Specimen>
+          ) : null}
+          <div className="grid gap-4 md:grid-cols-2">
+            {neighbour ? (
+              <Specimen
+                name="NeighbourSparkline"
+                encodes="A neighbour's shape at icon size, beside its name."
+                decision="D53"
+                where="a country's local page"
+              >
+                <NeighbourSparkline profile={toProfile(neighbour)} />
+              </Specimen>
+            ) : null}
+            {cardPost ? (
+              <Specimen
+                name="GapGlyph"
+                encodes="A post's widest gaps, small: the peers' median as a tick, the gap as a bar."
+                decision="D199"
+                where="the post cards at /posts"
+              >
+                <GapGlyph post={cardPost} />
+              </Specimen>
+            ) : null}
+          </div>
+          {pairBlock && pairBlock.type === 'pair' ? (
+            <Specimen
+              name="PairRows"
+              encodes="Two countries of about the same income, row by row on the 0 to 100 scale."
+              decision="D200"
+              where="every country post"
+            >
+              <PairRows pair={pairBlock.pair} />
+            </Specimen>
+          ) : null}
+          <Specimen
+            name="AgendaHistoryChart"
+            encodes="A country's capability history with the institutional events beside it."
+            decision="D174"
+            where="every agenda page"
+          >
+            <Link href={agendaHref(SPECIMEN)} className="text-xs underline underline-offset-2">
+              Drawn from the agenda it belongs to: open it on {country?.country ?? SPECIMEN}&apos;s agenda
+            </Link>
+          </Specimen>
+        </div>
+      </Section>
+
+      <Section
+        title="Post blocks"
+        hint="The same specimens readers see on the page about how a post is drawn."
+      >
+        <p className="mb-8 text-xs">
+          <Link href={postBlocksHref} className="underline underline-offset-2">
+            How a post is drawn
+          </Link>
+        </p>
+        <PostBlockSpecimens posts={posts} />
       </Section>
 
       <Section

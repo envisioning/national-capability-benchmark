@@ -11,7 +11,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const post = await loadPost((await params).slug)
   if (!post) return new Response('Not found', { status: 404 })
   return new ImageResponse(
-    <OgFrame eyebrow={post.question} title={post.title} titleSize={52}>
+    <OgFrame title={post.title} titleSize={52}>
       <div style={{ color: COLORS.muted, display: 'flex', fontSize: 26, lineHeight: 1.35, marginTop: 24, maxWidth: 1000 }}>
         {post.dek}
       </div>

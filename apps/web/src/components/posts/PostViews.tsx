@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import { COUNTRY_NAMES, EN, indicatorName, unitName } from '@ncb/core'
 import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
-import { Card, CountryLabel, Eyebrow, Headline, PageTitle, Score, Confidence, Scroller, Table, Td, Th } from '@/components/ui'
+import { Card, CountryLabel, Headline, PageTitle, Score, Confidence, ConfidenceText, Scroller, Table, Td, Th } from '@/components/ui'
 import { conditionValue } from '@/components/views/ConditionList'
 import { GapGlyph } from '@/components/posts/GapGlyph'
+import { ProfileChart } from '@/components/posts/ProfileChart'
+import { SpreadChart } from '@/components/posts/SpreadChart'
 import { GapWaterfall } from '@/components/posts/GapWaterfall'
 import { PairRows } from '@/components/posts/PairRows'
 import { RowEchoes } from '@/components/posts/RowEchoes'
@@ -49,13 +51,19 @@ function Tags({ post }: { post: PostFile }) {
   )
 }
 
-function Dateline({ post }: { post: PostFile }) {
+/** The date, and on the post page the way to how posts are made. The dataset version sits at the foot (D201). */
+function Dateline({ post, link = true }: { post: PostFile; link?: boolean }) {
   return (
     <p className="mt-3 text-xs text-[var(--muted)]">
-      {dateLabel(post.date)} · Dataset {post.datasetVersion} ·{' '}
-      <Link href={decisionHref('D195')} className="underline underline-offset-2">
-        How posts are made
-      </Link>
+      {dateLabel(post.date)}
+      {link ? (
+        <>
+          {' · '}
+          <Link href={decisionHref('D195')} className="underline underline-offset-2">
+            How posts are made
+          </Link>
+        </>
+      ) : null}
     </p>
   )
 }
@@ -90,8 +98,7 @@ const filterLabel = (filter: PostFilter): string | null =>
 export function PostCard({ post }: { post: PostFile }) {
   return (
     <Card tone="plain" padding="lg" className="flex h-full flex-col">
-      <Eyebrow>{post.question}</Eyebrow>
-      <h2 className="mt-2 text-2xl font-light leading-tight">
+      <h2 className="text-2xl font-light leading-tight">
         <Link href={postHref(post.slug)} className="hover:underline">
           {post.title}
         </Link>
@@ -109,7 +116,7 @@ export function PostCard({ post }: { post: PostFile }) {
       </div>
       <div className="mt-auto pt-5">
         <Tags post={post} />
-        <Dateline post={post} />
+        <Dateline post={post} link={false} />
       </div>
     </Card>
   )
@@ -169,18 +176,36 @@ export function GapBlock({ gap, why, legend = false }: { gap: GapExplanation; wh
   const limits = [...gap.countryArtefacts, ...gap.dimensionArtefacts]
   return (
     <section className="mb-14 border-t border-[var(--rule)] pt-6">
-      <h3 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-medium tracking-tight">
-        <CountryLabel iso3={gap.iso3} name={countryName(gap.iso3)} />
-        <span className="font-light text-[var(--muted)]">{dimensionLabel(gap.dimension)}</span>
-      </h3>
-      <p className="mt-3 flex flex-wrap items-center gap-2 text-lg">
-        <Score value={gap.score} />
-        <Confidence value={gap.confidence} />
-        <span className="text-[var(--muted)]">
-          against a median of {gap.peerMedian.toFixed(1)} for its {gap.peersScored} income peers,{' '}
-          {signed(gap.gap)} points
-        </span>
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-medium tracking-tight">
+          <CountryLabel iso3={gap.iso3} name={countryName(gap.iso3)} />
+          <span className="font-light text-[var(--muted)]">{dimensionLabel(gap.dimension)}</span>
+        </h3>
+        <p className="text-3xl font-light leading-none tabular-nums">
+          {signed(gap.gap)}
+          <span className="ml-2 text-xs font-medium text-[var(--muted)]">points {gap.gap >= 0 ? 'ahead' : 'behind'}</span>
+        </p>
+      </div>
+      <dl className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs">
+        <div className="flex items-center gap-2">
+          <dt className="text-[var(--muted)]">{countryName(gap.iso3)}</dt>
+          <dd>
+            <Score value={gap.score} />
+          </dd>
+        </div>
+        <div className="flex items-center gap-2">
+          <dt className="text-[var(--muted)]">Median of {gap.peersScored} countries with similar income</dt>
+          <dd>
+            <Score value={gap.peerMedian} />
+          </dd>
+        </div>
+        <div className="flex items-center gap-2">
+          <dt className="text-[var(--muted)]">Confidence</dt>
+          <dd>
+            <ConfidenceText value={gap.confidence} />
+          </dd>
+        </div>
+      </dl>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed">{why}</p>
       {gap.peerScores ? (
         <div className="mt-6">
@@ -188,7 +213,7 @@ export function GapBlock({ gap, why, legend = false }: { gap: GapExplanation; wh
         </div>
       ) : null}
       <div className="mt-8">
-        <GapWaterfall gap={gap} countryName={countryName(gap.iso3)} />
+        <GapWaterfall gap={gap} />
       </div>
       <details className="mt-6">
         <summary className="cursor-pointer text-xs font-medium underline underline-offset-2">Show the rows as a table</summary>
@@ -266,8 +291,7 @@ export function PostTop({ post }: { post: PostFile }) {
   return (
     <header className="hero-band full-bleed -mt-12 mb-12 sm:-mt-16">
       <div className="m-auto max-w-6xl px-6 py-12 sm:px-12 sm:py-16">
-        <Eyebrow>{post.question}</Eyebrow>
-        <div className="mt-3 max-w-4xl">
+        <div className="max-w-4xl">
           <PageTitle>{post.title}</PageTitle>
         </div>
         <Dateline post={post} />
@@ -289,6 +313,8 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
     <article>
       <PostTop post={post} />
       {post.blocks.map((block, i) => {
+        const caseDimensions = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap.dimension] : []))
+        const caseCountries = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap.iso3] : []))
         const firstGap = post.blocks.findIndex((b) => b.type === 'gap') === i
         switch (block.type) {
           case 'text':
@@ -307,6 +333,18 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
             return <GapBlock key={i} gap={block.gap} why={block.why} legend={firstGap} />
           case 'pair':
             return <PairBlock key={i} pair={block.pair} why={block.why} />
+          case 'profile':
+            return (
+              <section key={i} className="mb-14">
+                <ProfileChart profile={block.profile} cases={caseDimensions} />
+              </section>
+            )
+          case 'spread':
+            return (
+              <section key={i} className="mb-14">
+                <SpreadChart spread={block.spread} cases={caseCountries} />
+              </section>
+            )
         }
       })}
       <RowEchoes post={post} posts={posts} />
@@ -322,6 +360,7 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
             How a post is drawn
           </Link>
         </p>
+        <p className="mt-3 text-xs text-[var(--muted)]">Read from dataset {post.datasetVersion}, which this post keeps as published.</p>
         <div className="mt-6">
           <Tags post={post} />
         </div>

@@ -171,13 +171,13 @@ function DeliveryCard({ record }: { record: EvidenceRecord }) {
 
         <dl className="grid content-start gap-4 border-t border-[var(--rule-soft)] pt-4 text-xs sm:grid-cols-2 lg:block lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
           <div>
-            <dt className="uppercase tracking-[0.05em] text-[var(--muted)]">Published number</dt>
+            <dt className="font-medium text-[var(--muted)]">Published number</dt>
             <dd className="mt-1">
               <MetricCell record={record} />
             </dd>
           </div>
           <div>
-            <dt className="uppercase tracking-[0.05em] text-[var(--muted)]">Source</dt>
+            <dt className="font-medium text-[var(--muted)]">Source</dt>
             <dd className="mt-1">
               <a
                 href={record.source.url}
@@ -194,7 +194,7 @@ function DeliveryCard({ record }: { record: EvidenceRecord }) {
             </dd>
           </div>
           <div>
-            <dt className="uppercase tracking-[0.05em] text-[var(--muted)]">Mechanism</dt>
+            <dt className="font-medium text-[var(--muted)]">Mechanism</dt>
             <dd className="mt-1">
               {record.pattern ? (
                 <span className="inline-flex items-center gap-2">

@@ -26,6 +26,14 @@ function numericLeaves(value: unknown, out: number[]): void {
 export function storedNumbers(post: PostFile): number[] {
   const out: number[] = [0, 100, ...Object.values(post.figures)]
   for (const block of post.blocks) {
+    if (block.type === 'profile') {
+      numericLeaves(block.profile, out)
+      continue
+    }
+    if (block.type === 'spread') {
+      numericLeaves(block.spread, out)
+      continue
+    }
     if (block.type === 'pair') {
       const { a, b, rows } = block.pair
       numericLeaves(block.pair, out)
@@ -54,7 +62,11 @@ export function unbackedNumbers(post: PostFile): string[] {
     ['title', post.title],
     ...(post.lead ? ([['lead.figure', post.lead.figure], ['lead.caption', post.lead.caption]] as Array<[string, string]>) : []),
     ...post.blocks.flatMap((b, i): Array<[string, string]> =>
-      b.type === 'gap' || b.type === 'pair' ? [[`blocks.${i}.why`, b.why]] : [[`blocks.${i}`, b.text]],
+      b.type === 'gap' || b.type === 'pair'
+        ? [[`blocks.${i}.why`, b.why]]
+        : b.type === 'text' || b.type === 'heading'
+          ? [[`blocks.${i}`, b.text]]
+          : [],
     ),
   ]
   const problems: string[] = []
@@ -75,4 +87,59 @@ export function unknownTags(post: PostFile): string[] {
     ...post.tags.countries.filter((c) => !COUNTRY_ISO3.includes(c)).map((c) => `country ${c}`),
     ...post.tags.indicators.filter((i) => !INDICATORS_BY_ID[i]).map((i) => `indicator ${i}`),
   ]
+}
+
+/**
+ * The short-post contract (D201). A post is a chart with a few sentences, not
+ * an essay with charts. The charts already draw every row's share of a gap,
+ * so the prose never walks the arithmetic again: it says what the numbers
+ * mean. Posts dated from SHORT_FROM fail validation on these; older posts
+ * warn until they are rewritten.
+ */
+export const SHORT_FROM = '2026-12-08'
+
+export const WORD_LIMITS = { title: 12, dek: 30, why: 40, text: 45, total: 200 } as const
+
+/** Phrases that restate a chart or pad a post. Each one has a chart that says it better. */
+export const SLOP_PATTERNS: ReadonlyArray<[RegExp, string]> = [
+  [/\bthis post\b/i, 'talks about the post instead of the data'],
+  [/\b(adds?|takes?( off| back)?|wins? back)\s+(another\s+)?[\d.]+(\s+(more|of the [\d.]+))?(\s+points)?\b/i, 'walks the waterfall arithmetic the chart already draws'],
+  [/\brow by row\b/i, 'walks the waterfall arithmetic the chart already draws'],
+  [/\bthe rest of the profile\b|\bsit(s)? within \S+ points\b/i, 'lists level capabilities the profile chart already shows'],
+  [/\bleft out\b|\bdo not have usable evidence\b|\bhave usable evidence\b/i, 'explains coverage the profile chart already shows'],
+  [/\b(notably|importantly|interestingly|it is worth|in short|overall|in summary)\b/i, 'filler'],
+]
+
+const words = (s: string): number => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'.,%$-]*/gu) ?? []).length
+
+/** Every way a post breaks the short-post contract. */
+export function shapeProblems(post: PostFile): string[] {
+  const out: string[] = []
+  const prose: Array<[string, string, number]> = [
+    ['title', post.title, WORD_LIMITS.title],
+    ['dek', post.dek, WORD_LIMITS.dek],
+  ]
+  post.blocks.forEach((b, i) => {
+    if (b.type === 'gap' || b.type === 'pair') prose.push([`blocks.${i}.why`, b.why, WORD_LIMITS.why])
+    if (b.type === 'text') prose.push([`blocks.${i}`, b.text, WORD_LIMITS.text])
+  })
+  let total = 0
+  for (const [where, text, limit] of prose) {
+    const n = words(text)
+    total += n
+    if (n > limit) out.push(`${where}: ${n} words, the limit is ${limit}`)
+    for (const [re, why] of SLOP_PATTERNS) {
+      const m = text.match(re)
+      if (m) out.push(`${where}: "${m[0]}" ${why}`)
+    }
+  }
+  if (total > WORD_LIMITS.total) out.push(`${total} words of prose, the limit is ${WORD_LIMITS.total}`)
+  const charts = new Set(['gap', 'pair', 'profile', 'spread'])
+  const first = post.blocks[0]
+  if (first && !charts.has(first.type)) out.push('the first block must be a chart, not prose')
+  const texts = post.blocks.filter((b) => b.type === 'text').length
+  if (texts > 1) out.push(`${texts} text blocks, at most one (the closing line)`)
+  if (post.kind === 'country' && !post.blocks.some((b) => b.type === 'profile')) out.push('a country post opens on its profile chart')
+  if (post.kind === 'capability' && !post.blocks.some((b) => b.type === 'spread')) out.push('a capability post opens on its spread chart')
+  return out
 }

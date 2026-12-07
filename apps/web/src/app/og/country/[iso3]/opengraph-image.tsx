@@ -30,7 +30,7 @@ export default async function Image({ params }: { params: Promise<{ iso3: string
     .slice(0, 3)
 
   return new ImageResponse(
-    <OgFrame eyebrow="Country profile" title={name}>
+    <OgFrame title={name}>
       <div style={{ display: 'flex', gap: 40, marginTop: 18 }}>
         <OgCountryMark iso3={iso3} />
         <OgRadar values={values} confidences={confidences} />

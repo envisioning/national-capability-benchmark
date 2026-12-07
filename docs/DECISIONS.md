@@ -11086,3 +11086,62 @@ two, so its statistics row echoes in almost every post.
 copy, or echoes that turn out to be the same artefact of the data repeating
 rather than a pattern.
 
+
+## D201 — A post is a few charts and a few sentences
+
+*Recorded 2026-12-07. Reach roadmap. Supersedes the shape D195 and D197 gave
+a post, and clause 8 of D195 (a closed edition) for prose only. Builds on
+D196 and D200.*
+
+**Why.** Twenty posts in, the posts read as generated text. Every country
+post opened on a paragraph that listed ten peer countries, walked each
+row's share of each gap in prose ("adds 16 of the 33.6 points", "takes off
+0.1") that the waterfall under it already drew, and closed on a paragraph
+that listed the capabilities level with the peers. Posts ran 250 to 640
+words. The daily queue also told one story again and again: of 13 country
+posts, six led on Building and four on Agency, three of those on the same
+new business row. The owner asked for posts that are short, insightful and
+always built on data and charts.
+
+**Decision.**
+
+1. **A chart opens every post.** A country post opens on `profile`, all
+   nine capabilities against the income peers in one chart
+   (`ProfileChart`); a capability post opens on `spread`, every scored
+   country's score against income (`SpreadChart`). The facts command prints
+   both (`countryProfile` in `post-plan.ts`, `spread` in `bench post
+   capability`), and the writer copies them unchanged.
+2. **Prose says what the charts mean and never walks them again.**
+   `shapeProblems` in `post-check.ts` holds the limits: title 12 words, dek
+   30, each why 40, the one closing text 45, 200 words in all; no prose
+   block before the first chart; at most one text block. `SLOP_PATTERNS`
+   rejects the phrases that restated a chart or padded a post.
+3. **Two cases a side.** `CASES_PER_SIDE` falls from three to two.
+4. **The queue rotates the story.** A country post skips a country whose
+   widest gap is on the capability any of the last `LEAD_MEMORY` (3) posts
+   led on, and yields when every fresh country would.
+5. **Charts a reader can read cold.** The profile sorts the nine from
+   widest lead to widest gap, with the peers' median as one line through
+   every row. A case header prints the gap large, then the country's score,
+   the peers' median and the confidence, each named. The waterfall becomes
+   row bars from one zero line, each row's value in its own unit ("89 of
+   100", "2"), and the part no row accounts for is a sentence under the
+   chart, not a bar. This supersedes the walk D197 drew.
+6. **No eyebrows, and one studio.** No page, card or social image carries an
+   uppercase kicker above its title: `Eyebrow` is gone and
+   `pnpm design:check` warns on `uppercase`. A post card shows the date, not
+   the dataset version, which moves to the foot of the post. The rules for
+   every chart are `docs/INFO-DESIGN.md`, and `/charts` becomes the studio
+   that draws them beside every chart the viewer ships, with live data.
+7. **The rule binds from `SHORT_FROM` (2026-12-08).** `bench validate` fails
+   a newer post that breaks it and warns on an older one. Older posts may be
+   rewritten to the contract: their numbers, cases and dataset version stay
+   as published, and only prose and the new chart blocks change.
+
+**Cost.** A short why cannot name every row, so a reader who wants the
+arithmetic opens the waterfall and the table. Rewriting published prose
+breaks the letter of a closed edition; the numbers, which are what a reader
+may have quoted, do not move.
+
+**Overturned by.** Posts that stay short but say less than the long ones
+did, or a rotation that sends the queue to countries with thin evidence.

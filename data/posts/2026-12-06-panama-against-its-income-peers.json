@@ -4,44 +4,102 @@
   "kind": "country",
   "subject": "PAN",
   "question": "Is Panama more capable than its income suggests?",
-  "title": "Panama trails its income peers on Building, with little manufacturing and few high technology exports",
-  "dek": "On Building, Panama scores 31.9 points below the countries nearest to it in income, the widest gap in its profile. A small manufacturing sector and few high technology exports carry most of it. Anticipation and Learning also trail, and no capability leads.",
+  "title": "Panama matches Malaysia's income with little manufacturing",
+  "dek": "Panama trails its income peers by 31.9 points on Building. Manufacturing is 4.8% of its economy. In Malaysia, at about the same income, it is 22.1%.",
   "lead": {
     "figure": "-31.9",
-    "caption": "points below the median of its 10 income peers on Building, the widest gap Panama has"
+    "caption": "points below its income peers on Building, the widest gap Panama has"
   },
   "datasetVersion": "10.2.0",
   "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
-  "figures": {
-    "capabilitiesUsable": 4,
-    "gapFloor": 10
-  },
+  "figures": {},
   "tags": {
     "countries": [
       "PAN"
     ],
     "dimensions": [
       "building",
-      "anticipation",
-      "learning"
+      "anticipation"
     ],
     "indicators": [
       "manufacturing_value_added",
       "high_tech_exports_share",
       "sci_articles_per_million",
-      "statistical_performance",
-      "human_capital_index",
-      "firm_training_incidence"
+      "statistical_performance"
     ]
   },
   "blocks": [
     {
-      "type": "text",
-      "text": "This post compares Panama with the 10 countries nearest to it in income per person: Turkey, Kazakhstan, Greece, Latvia, Malaysia, Bulgaria, Slovakia, Romania, Hungary and Estonia. Only four of its nine capabilities have usable evidence. Agency, Coordination, Trust, Experimentation and Shared purpose do not, so they are left out."
-    },
-    {
-      "type": "heading",
-      "text": "Where Panama is behind its peers"
+      "type": "profile",
+      "profile": {
+        "iso3": "PAN",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 36.4,
+            "peerMedian": 58.4,
+            "gap": -22,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 32.9,
+            "peerMedian": 49.6,
+            "gap": -16.7,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 70.9,
+            "peerMedian": 76.4,
+            "gap": -5.5,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 5.4,
+            "peerMedian": 37.3,
+            "gap": -31.9,
+            "confidence": 0.475
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
     },
     {
       "type": "gap",
@@ -154,7 +212,7 @@
           "A11"
         ]
       },
-      "why": "Manufacturing is 4.8% of Panama's GDP, and that row takes 8.1 of the 31.9 points off the score. High technology goods are 1.8% of manufactured exports, which takes off eight. Panama scores 0.09 on the economic complexity index, which takes off 3.9."
+      "why": "Manufacturing is 4.8% of GDP, and high technology goods are 1.8% of manufactured exports. Both sit far below the peers' median."
     },
     {
       "type": "gap",
@@ -255,119 +313,7 @@
         "countryArtefacts": [],
         "dimensionArtefacts": []
       },
-      "why": "Researchers in Panama publish 63 scientific articles a year per million people, and that row takes 14.4 of the 22 points off the score. Panama scores 77.7 out of 100 on the World Bank statistical performance index, below the peers, which takes off 7.3."
-    },
-    {
-      "type": "gap",
-      "gap": {
-        "iso3": "PAN",
-        "country": "Panama",
-        "dimension": "learning",
-        "score": 32.9,
-        "confidence": 0.554,
-        "peerMedian": 49.6,
-        "peersScored": 10,
-        "gap": -16.7,
-        "peers": [
-          "TUR",
-          "KAZ",
-          "GRC",
-          "LVA",
-          "MYS",
-          "BGR",
-          "SVK",
-          "ROU",
-          "HUN",
-          "EST"
-        ],
-        "peerScores": [
-          {
-            "iso3": "TUR",
-            "score": 36.2,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "KAZ",
-            "score": 29.8,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "GRC",
-            "score": 49.4,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "LVA",
-            "score": 58,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "MYS",
-            "score": 51.7,
-            "confidence": 0.554
-          },
-          {
-            "iso3": "BGR",
-            "score": 32.7,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "SVK",
-            "score": 57.8,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "ROU",
-            "score": 35.8,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "HUN",
-            "score": 49.7,
-            "confidence": 0.535
-          },
-          {
-            "iso3": "EST",
-            "score": 76,
-            "confidence": 0.535
-          }
-        ],
-        "drivers": [
-          {
-            "indicatorId": "human_capital_index",
-            "unit": "index 0-1",
-            "value": 0.502,
-            "year": 2020,
-            "position": 35.7,
-            "peerPosition": 62.3,
-            "contribution": -8.9
-          },
-          {
-            "indicatorId": "firm_training_incidence",
-            "unit": "% of firms",
-            "value": 14.955,
-            "year": 2025,
-            "position": 15.8,
-            "peerPosition": 26.2,
-            "contribution": -3.5
-          },
-          {
-            "indicatorId": "research_citation_impact",
-            "unit": "ratio to world average",
-            "value": 1.054,
-            "year": 2021,
-            "position": 47.2,
-            "peerPosition": 46.8,
-            "contribution": 0.1
-          }
-        ],
-        "rowsCounted": 3,
-        "countryArtefacts": [],
-        "dimensionArtefacts": [
-          "A7"
-        ]
-      },
-      "why": "Panama's Human Capital Index is 0.5, and that row takes 8.9 of the 16.7 points off the score. In Panama, 15% of firms offer formal training, which takes off 3.5. Research from Panama is cited at 1.05 times the world average, level with the peers, and adds 0.1."
+      "why": "Panama publishes 63 scientific articles a year per million people, and its statistics system scores 78 out of 100. Both sit below the peers."
     },
     {
       "type": "pair",
@@ -432,15 +378,11 @@
           }
         ]
       },
-      "why": "Malaysia has the lower income, $35,461 a person against $37,516 for Panama, and scores 72.2 on Building to Panama's 5.4. High technology goods are 58.6% of Malaysia's manufactured exports and 1.8% of Panama's. Manufacturing is 22.1% of GDP in Malaysia and 4.8% in Panama. Malaysia scores 1.4 on the economic complexity index and Panama 0.09."
-    },
-    {
-      "type": "heading",
-      "text": "The rest of the profile"
+      "why": "Malaysia earns a little less, $35,461 a person to Panama's $37,516, and scores 72.2 on Building to Panama's 5.4. High technology goods are 58.6% of its manufactured exports. Panama's are 1.8%."
     },
     {
       "type": "text",
-      "text": "Adaptability sits within 10 points of the peer median, so it is not a case here, and no capability is ahead of the peers. The widest shortfall, on Building, comes from a small manufacturing sector and few high technology exports. The other two come from how much Panama's researchers publish, its statistical system, the Human Capital Index and how many firms train their staff."
+      "text": "Panama sits below its peers on all four capabilities with usable evidence, and furthest below on making things."
     }
   ]
 }

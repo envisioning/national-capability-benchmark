@@ -19,7 +19,7 @@ export function EvidenceList({ records }: { records: EvidenceRecord[] }) {
 
   return (
     <div className="evidence-list mt-6">
-      <p className="mb-1 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-1 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
         <Icon name="file-clock" size={14} />
         Evidence for missing indicators
       </p>

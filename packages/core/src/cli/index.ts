@@ -14,7 +14,7 @@ import {
 import type { CountryResult, DelphiRunFile, Dimension, IndicatorAcrossCountries, ResidualStructure } from '../model/index.js'
 import { buildCapabilityMap, mapIndicatorIds } from '../pipeline/capability-map.js'
 import { explainGap, incomeGaps, widestGaps } from '../pipeline/income-gaps.js'
-import { GAP_FLOOR, capabilityCases, countryCases, nextPost } from '../pipeline/post-plan.js'
+import { GAP_FLOOR, capabilityCases, countryCases, countryProfile, nextPost } from '../pipeline/post-plan.js'
 import { buildPair, pickTwin } from '../pipeline/post-pair.js'
 import { readWealthTracking } from '../pipeline/wealth-reading.js'
 import { round } from '../pipeline/stats.js'
@@ -340,6 +340,7 @@ async function postFacts(args: Args): Promise<void> {
           gapFloor: GAP_FLOOR,
           scored: cases.scored,
           level: cases.level,
+          profile: countryProfile(cells, iso3),
           above: await Promise.all(cases.above.map(explain)),
           below: await Promise.all(cases.below.map(explain)),
           pair: await twinPair([...cases.above, ...cases.below]),
@@ -366,6 +367,21 @@ async function postFacts(args: Args): Promise<void> {
           level: cases.level,
           incomeR: wealth?.strength === null || !wealth ? null : round(wealth.strength, 2),
           incomeN: wealth?.n ?? null,
+          /* Every scored country on this capability against its income, the chart the post opens on (D201). */
+          spread:
+            wealth?.strength == null
+              ? null
+              : {
+                  dimension,
+                  r: round(wealth.strength, 2),
+                  points: index.countries.flatMap((c) => {
+                    const inc = (diag.income ?? []).find((r) => r.iso3 === c.iso3)
+                    const d = c.dimensions[dimension]
+                    return inc && d && d.score !== null
+                      ? [{ iso3: c.iso3, income: Math.round(inc.gdpPerCapita), score: round(d.score, 1) }]
+                      : []
+                  }),
+                },
           above: await Promise.all(cases.above.map(explain)),
           below: await Promise.all(cases.below.map(explain)),
         },

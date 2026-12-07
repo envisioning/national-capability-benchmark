@@ -214,6 +214,12 @@ port 3888. That entry starts Next directly and does not use the proxy.
   coverage figure and the mark beside it can never count different rows. Never
   draw a coverage ratio as a meter: seven rows do not make a percentage. See
   D114.
+- **Information design has one rulebook and one studio.** `docs/INFO-DESIGN.md`
+  holds the rules every chart follows and the checklist to review against;
+  `/charts` is the studio that renders those rules beside every chart the
+  viewer ships, with live data, plus the post blocks through
+  `PostBlockSpecimens`. A new chart gets a specimen there in the same change.
+  See D201.
 - `pnpm design:check` reads the rules above that a machine can check: a stroke
   width written by hand, a `text-sm`, a dash in reader copy, a bare `docs/*.md`
   path. It warns and never fails, and it runs before every build and typecheck.
@@ -305,15 +311,18 @@ port 3888. That entry starts Next directly and does not use the proxy.
   `bench post <kind>` prints the facts, `explainGap` in
   `pipeline/income-gaps.ts` splits a gap into the rows that carry it, and
   `bench validate` fails a post whose prose prints a number it does not store
-  (`unbackedNumbers` in `pipeline/post-check.ts`). A post is a closed edition:
-  never edit one after it ships, publish a correction. The daily subject is
+  (`unbackedNumbers` in `pipeline/post-check.ts`) or breaks the short-post
+  contract (`shapeProblems`: a chart first, 200 words, no prose that walks a
+  chart, D201). A post is a closed edition: its numbers never change after it
+  ships, publish a correction; D201 lets old prose be rewritten to the short
+  contract and nothing else. The daily subject is
   `nextPost` in `pipeline/post-plan.ts` (`bench post next`), never the
   agent's pick. A post is drawn from the blocks on `/posts/blocks` and nowhere else: a new
   block needs a specimen there and a decision. Every post sets `lead`, the
   one figure it turns on, drawn in the page's one dark band. A country post
   holds a `pair` (the twin, picked by `pickTwin`, never the writer), and every
   post page draws `rowEchoes` from published posts. The playbook is
-  `docs/POSTS.md`. See D195 to D200.
+  `docs/POSTS.md`. See D195 to D201.
 - The wealth residual is never summed across dimensions. `ResidualFile` has no
   country-level field, `buildResidual` in
   `packages/core/src/pipeline/residual.ts` computes one fit per dimension, and
@@ -988,7 +997,9 @@ as the reference, and see NOTICE.md before reusing the brand.
 - Type scale: page title `text-3xl sm:text-4xl font-light`, section header
   `text-2xl sm:text-3xl font-light`, prose heading `text-xl font-medium
   tracking-tight`, body `text-lg leading-relaxed` (18px), labels and table text
-  `text-xs font-medium`, eyebrow `text-xs uppercase tracking-[0.05em]`. There is
+  `text-xs font-medium`. There is no eyebrow: no uppercase kicker above a title
+  and no `Eyebrow` component, and `pnpm design:check` warns on `uppercase`
+  (D201). There is
   no `text-sm` in the scale.
 - Titles are `font-light` (300). The quietness is deliberate: the lime carries
   the visual weight.

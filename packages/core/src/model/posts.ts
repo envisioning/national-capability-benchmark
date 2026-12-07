@@ -69,6 +69,32 @@ export const PairSchema = z.object({
   rows: z.array(PairRowSchema),
 })
 
+/**
+ * One country's whole profile against its income peers: every capability,
+ * its score, the peers' median and the gap, or nulls where the capability has
+ * no usable evidence. Drawn as one chart so the prose never lists what sits
+ * level with the peers (D201).
+ */
+export const ProfileRowSchema = z.object({
+  dimension: DimensionEnum,
+  score: z.number().nullable(),
+  peerMedian: z.number().nullable(),
+  gap: z.number().nullable(),
+  confidence: z.number().nullable(),
+})
+export const ProfileSchema = z.object({ iso3: z.string(), gapFloor: z.number(), rows: z.array(ProfileRowSchema) })
+
+/**
+ * One capability against income for every scored country: the scatter a
+ * capability post opens on, with the correlation it turns on (D201).
+ */
+export const SpreadPointSchema = z.object({ iso3: z.string(), income: z.number(), score: z.number() })
+export const SpreadSchema = z.object({
+  dimension: DimensionEnum,
+  r: z.number(),
+  points: z.array(SpreadPointSchema),
+})
+
 /** The kinds of post. A new kind needs a `bench post` generator and a decision entry. */
 export const POST_KINDS = ['income-gaps', 'country', 'capability'] as const
 export const PostKindEnum = z.enum(POST_KINDS)
@@ -81,6 +107,10 @@ export const PostBlock = z.discriminatedUnion('type', [
   z.object({ type: z.literal('gap'), gap: GapExplanationSchema, why: z.string() }),
   /** The subject beside its twin on one capability, and the sentence that says what separates them (D200). */
   z.object({ type: z.literal('pair'), pair: PairSchema, why: z.string() }),
+  /** A country's nine capabilities against its income peers, as one chart (D201). */
+  z.object({ type: z.literal('profile'), profile: ProfileSchema }),
+  /** A capability against income across every scored country, as one chart (D201). */
+  z.object({ type: z.literal('spread'), spread: SpreadSchema }),
 ])
 
 export const PostFile = z.object({
@@ -118,6 +148,9 @@ export type PairSide = z.infer<typeof PairSideSchema>
 export type PairRow = z.infer<typeof PairRowSchema>
 export type Pair = z.infer<typeof PairSchema>
 export type GapExplanation = z.infer<typeof GapExplanationSchema>
+export type Profile = z.infer<typeof ProfileSchema>
+export type ProfileRow = z.infer<typeof ProfileRowSchema>
+export type Spread = z.infer<typeof SpreadSchema>
 export type PostKind = z.infer<typeof PostKindEnum>
 export type PostBlock = z.infer<typeof PostBlock>
 export type PostFile = z.infer<typeof PostFile>

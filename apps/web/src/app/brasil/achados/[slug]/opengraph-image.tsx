@@ -43,7 +43,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!set || !story || !text || !drawn || !PT_BR.stories) return new Response('Not found', { status: 404 })
 
   return new ImageResponse(
-    <OgFrame eyebrow={text.title} title={text.headline} titleSize={40} footer={PT_BR.stories.cardFooter}>
+    <OgFrame title={text.headline} titleSize={40} footer={PT_BR.stories.cardFooter}>
       <div style={{ alignItems: 'center', display: 'flex', gap: 40, marginTop: 8 }}>
         <OgRadar values={drawn.values} confidences={drawn.confidences} compare={drawn.compare} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 14 }}>

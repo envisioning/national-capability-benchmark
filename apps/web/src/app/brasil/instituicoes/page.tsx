@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { PT_BR, localizeInstitutionNetwork } from '@ncb/core'
 import { institutionGraphDatasetHref } from '@/lib/links'
 import { InstitutionsView } from '@/components/views/InstitutionsView'
-import { Empty, Eyebrow, Headline, Note, PageTitle } from '@/components/ui'
+import { Empty, Headline, Meta, Note, PageTitle } from '@/components/ui'
 import { loadInstitutionNetwork } from '@/lib/data'
 
 export const dynamic = 'force-dynamic'
@@ -37,8 +37,10 @@ export default async function BrazilInstitutionsPage() {
 
   return (
     <>
-      <Eyebrow>Mapa institucional do Brasil · versão experimental {network.version}</Eyebrow>
       <PageTitle>Como o Brasil se organiza para agir</PageTitle>
+      <p className="mt-3">
+        <Meta>Versão experimental {network.version}</Meta>
+      </p>
       <Headline>
         Escolha uma instituição para ver o que ela faz, quem limita seu poder e de quais relações
         sua atuação depende.

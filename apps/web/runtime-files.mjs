@@ -34,6 +34,7 @@ export const RUNTIME_FILES = [
   'data/out/brief/*.md',
   'CHANGELOG.md',
   'docs/KNOWN-ARTEFACTS.md',
+  'docs/INFO-DESIGN.md',
   'docs/DECISIONS.md',
   // The static TTFs the OG cards read.
   'apps/web/src/app/fonts/*.ttf',

@@ -12,7 +12,7 @@ import {
   PatternMeta,
   PatternMetrics,
 } from '@/components/PatternCard'
-import { Eyebrow, Headline, PageTitle, Section } from '@/components/ui'
+import { Headline, PageTitle, Section } from '@/components/ui'
 import { loadEvidence } from '@/lib/data'
 import { NO_PATTERN_FILTERS, evidenceHref, indicatorHref, patternsHref } from '@/lib/links'
 
@@ -63,7 +63,8 @@ export default async function PatternPage({ params }: { params: Promise<{ id: st
         </Link>
       </p>
 
-      <Eyebrow>
+      <PageTitle>{record.title}</PageTitle>
+      <p className="-mt-2 mb-6 text-lg text-[var(--muted)]">
         {country}
         {dimension ? (
           <>
@@ -73,8 +74,7 @@ export default async function PatternPage({ params }: { params: Promise<{ id: st
             </CapabilityLink>
           </>
         ) : null}
-      </Eyebrow>
-      <PageTitle>{record.title}</PageTitle>
+      </p>
       <Headline>{record.claim}</Headline>
 
       <div className="mb-6 max-w-3xl">

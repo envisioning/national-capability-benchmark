@@ -4,7 +4,7 @@ import { countryName, fillLex, peerShapeLine, shapeMatchLine, storyText } from '
 import type { Lexicon, ShapeMatch, Story, StorySet } from '@ncb/core'
 import { Radar } from '@/components/Radar'
 import { ShareLink } from '@/components/layer/ShareLink'
-import { Confidence, Empty, Eyebrow, Headline, Note, PageTitle, Score, Scroller, Section, Table, Td, Th } from '@/components/ui'
+import { Confidence, Empty, Headline, Note, PageTitle, Score, Scroller, Section, Table, Td, Th } from '@/components/ui'
 import { MISSING_DATA_HINT } from '@/lib/data'
 import { absoluteHref, decisionHref, methodHref, storyHref } from '@/lib/links'
 
@@ -51,8 +51,8 @@ export function StoriesIndex({ lex, set }: { lex: Lexicon; set: StorySet | null 
           if (!text || !href) return null
           return (
             <li key={story.id} className="rounded-lg border border-[var(--rule)] p-5">
-              <Eyebrow>{text.title}</Eyebrow>
-              <p className="mt-3 text-xl font-light leading-snug">
+              <p className="text-xs font-medium text-[var(--muted)]">{text.title}</p>
+              <p className="mt-2 text-xl font-light leading-snug">
                 <Link href={href} className="hover:underline">
                   {text.headline}
                 </Link>
@@ -223,10 +223,7 @@ export function StoryPage({ lex, set, story, path }: { lex: Lexicon; set: StoryS
   if (!s || !text) return <Empty hint={MISSING_DATA_HINT} />
   return (
     <article>
-      <Eyebrow>{text.title}</Eyebrow>
-      <div className="mt-3">
-        <PageTitle>{text.headline}</PageTitle>
-      </div>
+      <PageTitle>{text.headline}</PageTitle>
       <Edition lex={lex} set={set} />
       <div className="my-8 max-w-3xl space-y-4 text-lg leading-relaxed">
         {text.dek.map((paragraph) => (

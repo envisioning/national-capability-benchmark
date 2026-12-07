@@ -457,7 +457,7 @@ function SectionMenu({
             {entries.map((entry, i) => (
               <Fragment key={entry.href}>
                 {entry.group && entry.group !== entries[i - 1]?.group ? (
-                  <p className="px-3 pb-1 pt-2 text-right text-[10px] uppercase tracking-[0.05em] text-[var(--muted)]">
+                  <p className="px-3 pb-1 pt-2 text-right text-[10px] font-medium text-[var(--muted)]">
                     {navLabel({ ...entry, label: entry.group }, lang)}
                   </p>
                 ) : null}
@@ -544,7 +544,7 @@ function MobileSections({ sections }: { sections: NavRow }) {
                 {entries.map((entry, i) => (
                   <Fragment key={entry.href}>
                     {entry.group && entry.group !== entries[i - 1]?.group ? (
-                      <p className="px-3 pb-1 pt-2 text-[10px] uppercase tracking-[0.05em] text-[var(--muted)]">
+                      <p className="px-3 pb-1 pt-2 text-[10px] font-medium text-[var(--muted)]">
                         {navLabel({ ...entry, label: entry.group }, lang)}
                       </p>
                     ) : null}
@@ -708,7 +708,7 @@ export function FooterNav() {
           const long = isLongGroup(group)
           return (
             <div key={group.label} className={long ? 'sm:col-span-2' : undefined}>
-              <h2 className="text-xs font-medium uppercase tracking-[0.05em] text-[var(--muted)]">
+              <h2 className="text-xs font-medium text-[var(--muted)]">
                 {words.nav[group.label] ?? group.label}
               </h2>
               <ul className={long ? 'mt-4 grid grid-cols-2 gap-x-6 gap-y-2' : 'mt-4 space-y-2'}>

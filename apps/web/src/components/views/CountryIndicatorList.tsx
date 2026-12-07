@@ -10,7 +10,7 @@ import { indicatorHref } from '@/lib/links'
 
 type IndicatorRow = DimensionResult['indicators'][number]
 
-const HEAD = 'border-b border-[var(--rule)] py-2 pr-4 text-left text-[10px] font-medium uppercase tracking-[0.05em] text-[var(--muted)]'
+const HEAD = 'border-b border-[var(--rule)] py-2 pr-4 text-left text-[10px] font-medium text-[var(--muted)]'
 const CELL = 'border-b border-[var(--rule-soft)] py-3 pr-4 align-top'
 
 /**

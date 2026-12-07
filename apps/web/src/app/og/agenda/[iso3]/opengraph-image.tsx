@@ -23,7 +23,7 @@ export default async function Image({ params }: { params: Promise<{ iso3: string
   const items = [...raise, ...measure, ...hold].slice(0, 3)
 
   return new ImageResponse(
-    <OgFrame eyebrow="Capability agenda" title={name}>
+    <OgFrame title={name}>
       <OgCountryMark iso3={iso3} />
       <div style={{ display: 'flex', flexDirection: 'column', marginTop: 12 }}>
         {items.map((item) => (

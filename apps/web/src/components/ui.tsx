@@ -52,12 +52,6 @@ export function Headline({ children }: { children: React.ReactNode }) {
   return <p className="my-6 text-xl font-light leading-snug sm:my-8 sm:text-2xl">{children}</p>
 }
 
-export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">{children}</p>
-  )
-}
-
 /**
  * The flag emoji beside a country name.
  *
@@ -317,7 +311,7 @@ export function ScoreLegend({
 }: { lex?: Lexicon; className?: string } = {}) {
   return (
     <div className={className}>
-      <p className="mb-2 text-xs font-medium uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-2 text-xs font-medium text-[var(--muted)]">
         {lex.agenda.colScore}
       </p>
       <ul className="grid gap-2 text-xs sm:grid-cols-4">
@@ -416,7 +410,7 @@ export function ConfidenceLegend({
 }: { lex?: Lexicon; className?: string } = {}) {
   return (
     <div className={className}>
-      <p className="mb-2 text-xs font-medium uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-2 text-xs font-medium text-[var(--muted)]">
         {lex.agenda.colConfidence}
       </p>
       <ul className="grid gap-2 text-xs sm:grid-cols-4">
@@ -636,7 +630,7 @@ export function FactStrip({ facts }: { facts: Fact[] }) {
         )
         return (
           <div key={fact.label} className="bg-[var(--background)] p-5">
-            <dt className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+            <dt className="text-xs font-medium text-[var(--muted)]">
               {fact.label}
             </dt>
             <dd className="mt-2">

@@ -12,8 +12,11 @@ import type { GapCell } from './income-gaps.js'
 /** A gap narrower than this, in points, is too close to the peers to explain. */
 export const GAP_FLOOR = 10
 
-/** Cases per side in a country or capability post. */
-export const CASES_PER_SIDE = 3
+/** Cases per side in a country or capability post. Two keeps a post short (D201). */
+export const CASES_PER_SIDE = 2
+
+/** A country post does not lead on a capability any of this many posts before it led on (D201). */
+export const LEAD_MEMORY = 3
 
 const byWidth = (direction: 'above' | 'below') => (a: GapCell, b: GapCell) =>
   (direction === 'above' ? b.gap - a.gap : a.gap - b.gap) || a.iso3.localeCompare(b.iso3)
@@ -39,6 +42,20 @@ export function countryCases(cells: readonly GapCell[], iso3: string, count = CA
   }
 }
 
+/** Every capability for one country, against its income peers, nulls where there is no usable gap (D201). */
+export function countryProfile(cells: readonly GapCell[], iso3: string) {
+  return {
+    iso3,
+    gapFloor: GAP_FLOOR,
+    rows: DIMENSIONS.map((dimension) => {
+      const c = cells.find((x) => x.iso3 === iso3 && x.dimension === dimension)
+      return c
+        ? { dimension, score: c.score, peerMedian: c.peerMedian, gap: c.gap, confidence: c.confidence }
+        : { dimension, score: null, peerMedian: null, gap: null, confidence: null }
+    }),
+  }
+}
+
 /** One capability's widest gaps on each side, one country each by construction. */
 export function capabilityCases(cells: readonly GapCell[], dimension: Dimension, count = CASES_PER_SIDE) {
   const own = cells.filter((c) => c.dimension === dimension)
@@ -60,6 +77,18 @@ export function countryQueue(cells: readonly GapCell[]): string[] {
   return [...widest.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([iso3]) => iso3)
 }
 
+/** The capability a country's widest usable gap is on. */
+function leadingDimension(cells: readonly GapCell[], iso3: string): Dimension | null {
+  const own = cells.filter((c) => c.iso3 === iso3 && usable(c)).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
+  return own[0]?.dimension ?? null
+}
+
+/** The capability a published post led on: its widest gap block. */
+function postLead(post: PostFile): Dimension | null {
+  const gaps = post.blocks.flatMap((b) => (b.type === 'gap' ? [b.gap] : []))
+  return gaps.sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))[0]?.dimension ?? null
+}
+
 export type NextPost = { kind: Extract<PostKind, 'country' | 'capability'>; subject: string }
 
 /**
@@ -73,7 +102,19 @@ export function nextPost(date: string, posts: readonly PostFile[], cells: readon
   const queue: string[] = monday ? [...DIMENSIONS] : countryQueue(cells)
   const last = new Map<string, string>()
   for (const p of posts) if (p.kind === kind && p.subject && p.date < date) last.set(p.subject, p.date)
-  const fresh = queue.find((s) => !last.has(s))
+  /* A country post skips a country that would lead on the same capability as
+   * one of the last LEAD_MEMORY posts, so the run does not tell one story four
+   * times in a week (D201). If every fresh country would, the rule yields. */
+  const recent = new Set(
+    [...posts]
+      .filter((p) => p.date < date)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, LEAD_MEMORY)
+      .map(postLead)
+      .filter((d): d is Dimension => d !== null),
+  )
+  const freshAll = queue.filter((s) => !last.has(s))
+  const fresh = monday ? freshAll[0] : (freshAll.find((s) => !recent.has(leadingDimension(cells, s) as Dimension)) ?? freshAll[0])
   if (fresh) return { kind, subject: fresh }
   const oldest = [...queue].sort((a, b) => (last.get(a) ?? '').localeCompare(last.get(b) ?? ''))[0]
   if (!oldest) throw new Error(`no subject for a ${kind} post`)

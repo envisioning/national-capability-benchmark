@@ -97,6 +97,21 @@ for (const path of await walk(viewer)) {
     )
   }
 
+  /* An eyebrow is an uppercase kicker above a title. The viewer has none:
+   * a title says what the page holds, and a label above it is chrome. Only
+   * the wordmark's subtitle in the layout and the social card keep capitals.
+   * See D201 and docs/INFO-DESIGN.md rule 13. */
+  if (file !== 'app/layout.tsx' && file !== 'components/Og.tsx') {
+    for (const match of source.matchAll(/\buppercase\b|\bEyebrow\b|textTransform:\s*'uppercase'/g)) {
+      warn(
+        file,
+        lineOf(source, match.index ?? 0),
+        'eyebrow',
+        'uppercase label or eyebrow. The viewer has none: write a sentence-case label or a heading. See D201.',
+      )
+    }
+  }
+
   for (const match of visible.matchAll(/[—–]/g)) {
     warn(
       file,

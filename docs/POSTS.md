@@ -30,7 +30,14 @@ will not read a table. Every number in a post comes from the data. See D195.
 8. **A post is a closed edition.** It stores the dataset version and never
    changes when the data does. A correction is a new post that links the old
    one.
-9. **Copy rules.** The viewer's copy rules in `AGENTS.md` apply: sentence case,
+9. **Short, and a chart first (D201).** A country post opens on its
+   `profile`, a capability post on its `spread`. Title 12 words, dek 30,
+   each why 40, one closing text 45, 200 words in all. No prose before the
+   first chart. A why says what the rows mean in their own units ("two
+   procedures", "4.8% of GDP"); it never walks the points each row adds,
+   because the waterfall draws them. `bench validate` holds all of this
+   (`shapeProblems`).
+10. **Copy rules.** The viewer's copy rules in `AGENTS.md` apply: sentence case,
    no dashes, numbers one to nine spelled out, no reassurance. Run the prose
    through the humanizer.
 
@@ -38,9 +45,11 @@ will not read a table. Every number in a post comes from the data. See D195.
 
 1. `pnpm bench post income-gaps > /tmp/facts.json` (or another kind).
 2. Write `data/posts/<date>-<slug>.json` against `PostFile` in
-   `packages/core/src/model/posts.ts`: copy each case into a `gap` block
-   unchanged, add one `why` per case, add `text` and `heading` blocks around
-   them, and put any other quoted number in `figures` with a name. Set
+   `packages/core/src/model/posts.ts`: open on the facts' `profile` (country)
+   or `spread` (capability) block, copied unchanged. Copy each case into a
+   `gap` block unchanged with one `why`, then the pair, then at most one
+   closing `text` that says what the charts add up to. Put any other quoted
+   number in `figures` with a name. Set
    `lead`: the one figure the dek turns on, as printed (`+53.8`, `0.87`,
    `54.5%`), and a caption that says what it counts. The number rule checks
    both (D198).
@@ -66,7 +75,9 @@ reference: a block that is not on that page is not part of the set (D197).
 | --- | --- | --- |
 | Lead number | What is the answer, in one figure? | `PostTop` and `LeadFigure`, in the page's one dark band |
 | Heading | Which side of the story am I reading? | `PostArticle` |
-| Text | What is the question, and what holds it together? | `PostArticle` |
+| Profile | Where is this country ahead, level or behind, across all nine? | `ProfileChart`, first in a country post |
+| Spread | How closely does this capability follow income? | `SpreadChart`, first in a capability post |
+| Closing line | So what? | `PostArticle`, once, last |
 | Field strip | Where does this country sit among countries as rich as it? | `PeerField` (the shared `FlagField`) |
 | Waterfall | Why is the gap there? | `GapWaterfall` |
 | Twin | If not income, then what? | `PairBlock` and `PairRows`, once in a country post |
@@ -87,8 +98,8 @@ block type in `PostBlock`, a specimen on `/posts/blocks` and a decision entry.
 | `capability` | What does this capability follow, and who breaks the pattern? | `bench post capability <dimension>` |
 
 A `country` post holds one country's widest gaps against its income peers,
-up to three on each side, each at least `GAP_FLOOR` (10) points wide. A
-`capability` post holds the widest three on each side for one capability,
+up to two on each side, each at least `GAP_FLOOR` (10) points wide. A
+`capability` post holds the widest two on each side for one capability,
 one country each, with the capability's correlation with income. Both store
 the country or capability in `subject`. The facts also print counts the
 prose may want (`scored`, `level`): copy any you quote into `figures`.
@@ -106,6 +117,8 @@ One post a day. The subject is a rule, `nextPost` in
   gap, widest first.
 - Each queue takes the first subject no post of its kind has had, and starts
   again from the oldest when it is spent.
+- A country post skips a country whose widest gap is on the capability one of
+  the last three posts led on, unless every fresh country would (D201).
 
 The run, in a fresh checkout of `main`:
 

@@ -142,7 +142,7 @@ export function AgendaHistoryChart({
     <div>
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+          <p className="text-xs font-medium text-[var(--muted)]">
             {labels.dimension}
           </p>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={labels.dimension}>
@@ -172,7 +172,7 @@ export function AgendaHistoryChart({
 
         {spanOptions.length > 1 ? (
           <div>
-            <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+            <p className="text-xs font-medium text-[var(--muted)]">
               {labels.period}
             </p>
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={labels.period}>
@@ -334,7 +334,7 @@ export function AgendaHistoryChart({
 
           {activeEvents.length > 0 ? (
             <div className="mt-5">
-              <p className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+              <p className="text-xs font-medium text-[var(--muted)]">
                 {labels.agendaItems}
               </p>
               <div className="mt-2 rounded-xl border border-[var(--rule)] bg-[var(--surface-sunken)] p-3 sm:p-5">

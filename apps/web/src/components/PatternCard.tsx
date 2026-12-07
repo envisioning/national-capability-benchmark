@@ -69,12 +69,12 @@ export function PatternMechanism({ record }: { record: EvidenceRecord }) {
   if (!record.pattern) return null
   return (
     <Card className="mt-4">
-      <p className="mb-2 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+      <p className="mb-2 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
         <Icon name="shuffle" size={14} />
         The move, and what it needed
       </p>
       <p className="text-lg leading-relaxed">{record.pattern.mechanism}</p>
-      <p className="mt-3 text-xs uppercase tracking-[0.05em] text-[var(--muted)]">Preconditions</p>
+      <p className="mt-3 text-xs font-medium text-[var(--muted)]">Preconditions</p>
       <ul className="mt-1 list-disc space-y-1 pl-5 text-xs leading-relaxed">
         {record.pattern.preconditions.map((p) => (
           <li key={p}>{p}</li>

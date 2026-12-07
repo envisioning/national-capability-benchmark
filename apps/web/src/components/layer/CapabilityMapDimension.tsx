@@ -23,7 +23,6 @@ import {
   CountryLabel,
   DimensionScore,
   Empty,
-  Eyebrow,
   Meta,
   PageTitle,
   Score,
@@ -201,13 +200,13 @@ export async function CapabilityMapDimension({ reading, slug }: { reading: MapRe
       <Section title={m.scoreHeading}>
         <div className="mb-6 flex flex-wrap items-center gap-x-8 gap-y-3">
           <span className="inline-flex items-center gap-3">
-            <span className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+            <span className="text-xs font-medium text-[var(--muted)]">
               {m.scoreLabel}
             </span>
             <DimensionScore dim={map} size="lg" notMeasured={lex.agenda.noScore} locale={lex.numberLocale} />
           </span>
           <span className="inline-flex items-center gap-3">
-            <span className="text-xs uppercase tracking-[0.05em] text-[var(--muted)]">
+            <span className="text-xs font-medium text-[var(--muted)]">
               {m.confidenceLabel}
             </span>
             <Confidence value={map.confidence} size="md" locale={lex.numberLocale} />
@@ -239,7 +238,7 @@ export async function CapabilityMapDimension({ reading, slug }: { reading: MapRe
           </p>
         )}
 
-        <Eyebrow>{m.rowsHeading}</Eyebrow>
+        <h2 className="text-xl font-medium tracking-tight">{m.rowsHeading}</h2>
         <ul className="mt-3 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
           {map.rows.map((row) => (
             <li key={row.id} className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-8">
