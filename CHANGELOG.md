@@ -9,6 +9,13 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.67.0 — 2026-12-10
+
+- **The summary names every indicator.** `/api/summary` now lists each
+  registered indicator with its id, name, capability and whether it is
+  scored. envisioning.com pairs its organization statements with national
+  indicators and names them from here instead of a hand-typed copy.
+
 ## App 1.66.0 — 2026-12-10
 
 - **Posts are findings.** The list and every finding now live at

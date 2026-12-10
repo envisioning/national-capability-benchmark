@@ -154,7 +154,7 @@ export async function GET(request: Request): Promise<Response> {
     '',
     `- [One dimension across every country](${abs(origin, '/api/dimension/coordination')}): score, confidence, trend delta, basket size and span. Swap the id for any of: ${DIMENSIONS.join(', ')}.`,
     `- [One indicator across every country](${abs(origin, '/api/indicator/economic_complexity')}): the JSON the viewer fetches when a reader clicks a number.`,
-    `- [The benchmark in one document](${abs(origin, '/api/summary')}): dataset and app versions, country count, the nine dimensions with their questions, the scored publishers, and the current reading of the strong and weaker claims, with the sentences /thesis prints.`,
+    `- [The benchmark in one document](${abs(origin, '/api/summary')}): dataset and app versions, country count, the nine dimensions with their questions, every indicator by id and name, the scored publishers, and the current reading of the strong and weaker claims, with the sentences /thesis prints.`,
     '',
     '## Reading',
     '',
