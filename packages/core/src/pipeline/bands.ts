@@ -73,8 +73,8 @@ export const SCORE_BAND_COLORS: Record<
   ScoreBandId,
   { light: string; lightInk: string; dark: string; darkInk: string }
 > = {
-  weak: { light: '#d7dbe8', lightInk: '#272a3d', dark: '#2b3049', darkInk: '#fafafa' },
-  below_middle: { light: '#8b93b5', lightInk: '#272a3d', dark: '#646b8f', darkInk: '#fafafa' },
-  above_middle: { light: '#454c70', lightInk: '#fafafa', dark: '#c9cfe6', darkInk: '#272a3d' },
-  strong: { light: '#aacc00', lightInk: '#272a3d', dark: '#d6f249', darkInk: '#272a3d' },
+  weak: { light: '#dbdde4', lightInk: '#2d2e38', dark: '#323542', darkInk: '#fafafa' },
+  below_middle: { light: '#959aab', lightInk: '#2d2e38', dark: '#6f7284', darkInk: '#fafafa' },
+  above_middle: { light: '#505365', lightInk: '#fafafa', dark: '#d0d3df', darkInk: '#2d2e38' },
+  strong: { light: '#aacc00', lightInk: '#2d2e38', dark: '#d6f249', darkInk: '#2d2e38' },
 }

@@ -6,10 +6,10 @@ import { radarAngle, radarPoint, measuredRadarPoints, type RadarGeometry } from 
 export const OG_SIZE = { width: 1200, height: 630 } as const
 
 const COLORS = {
-  background: '#202333',
-  surface: '#313650',
+  background: '#25262e',
+  surface: '#393b48',
   foreground: '#fafafa',
-  muted: '#b8bdd9',
+  muted: '#c0c3d1',
   accent: '#d6f249',
   rule: '#525252',
 } as const

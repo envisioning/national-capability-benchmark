@@ -4,18 +4,19 @@
 
 /*
  * Envisioning brand tokens. Values follow envisioning.com/app/global.css, which
- * is the source of truth for color. Do not sample colors from anywhere else.
+ * is the source of truth for color. The tints below the named values are
+ * www's rule applied to NCB's ramps: the old navy, saturation halved. Do not sample colors from anywhere else.
  */
 @theme {
   --color-accent: #d6f249;
   --color-accentDown: #aacc00;
   --color-gray: #d9d9de;
-  --color-grayDown: #b8bdd9;
-  --color-blackUp: #5c6180;
-  --color-black: #272a3d;
-  --color-blackDown: #202333;
-  --color-blackDownUp: #313650;
-  --color-blackDownDown: #191c2b;
+  --color-grayDown: #c0c3d1;
+  --color-blackUp: #656877;
+  --color-black: #2d2e38;
+  --color-blackDown: #25262e;
+  --color-blackDownUp: #393b48;
+  --color-blackDownDown: #1e1f27;
 
   --font-sans: var(--font-inter), Inter, sans-serif;
   --font-display: var(--font-octa), var(--font-inter), sans-serif;
@@ -34,36 +35,36 @@
  * scheme, which the site used to leave to the browser's default. */
 :root {
   color-scheme: light dark;
-  --background: light-dark(#ffffff, #202333);
-  --foreground: light-dark(#272a3d, #fafafa);
-  --surface: light-dark(#ffffff, #313650);
-  --surface-sunken: light-dark(#f2f5f9, #191c2b);
+  --background: light-dark(#ffffff, #25262e);
+  --foreground: light-dark(#0a0a0a, #fafafa);
+  --surface: light-dark(#ffffff, #393b48);
+  --surface-sunken: light-dark(#f2f5f9, #1e1f27);
   --rule: light-dark(#d9d9de, #525252);
   --rule-soft: light-dark(#e4e4e7, #404040);
-  --muted: light-dark(#5c6180, #b8bdd9);
+  --muted: light-dark(#737373, #a3a3a3);
   --primary: light-dark(#aacc00, #d6f249);
   --ring: var(--primary);
-  --focus-ring-offset-color: light-dark(#ffffff, #202333);
+  --focus-ring-offset-color: light-dark(#ffffff, #25262e);
 
   /* Score bands. See packages/core/src/pipeline/bands.ts */
-  --score-weak: light-dark(#d7dbe8, #2b3049);
-  --score-weak-ink: light-dark(#272a3d, #fafafa);
-  --score-below_middle: light-dark(#8b93b5, #646b8f);
-  --score-below_middle-ink: light-dark(#272a3d, #fafafa);
-  --score-above_middle: light-dark(#454c70, #c9cfe6);
-  --score-above_middle-ink: light-dark(#fafafa, #272a3d);
+  --score-weak: light-dark(#dbdde4, #323542);
+  --score-weak-ink: light-dark(#2d2e38, #fafafa);
+  --score-below_middle: light-dark(#959aab, #6f7284);
+  --score-below_middle-ink: light-dark(#2d2e38, #fafafa);
+  --score-above_middle: light-dark(#505365, #d0d3df);
+  --score-above_middle-ink: light-dark(#fafafa, #2d2e38);
   --score-strong: light-dark(#aacc00, #d6f249);
-  --score-strong-ink: #272a3d;
+  --score-strong-ink: #2d2e38;
 
   /* Confidence bands, validated against this surface. See packages/core/src/pipeline/confidence.ts */
-  --band-very_thin: light-dark(#b8bdd9, #565d80);
-  --band-very_thin-ink: light-dark(#272a3d, #fafafa);
-  --band-thin: light-dark(#7b83a8, #8b93b5);
-  --band-thin-ink: #272a3d;
-  --band-usable: light-dark(#454c70, #c9cfe6);
-  --band-usable-ink: light-dark(#fafafa, #272a3d);
+  --band-very_thin: light-dark(#c0c3d1, #606476);
+  --band-very_thin-ink: light-dark(#2d2e38, #fafafa);
+  --band-thin: light-dark(#868a9d, #959aab);
+  --band-thin-ink: #2d2e38;
+  --band-usable: light-dark(#505365, #d0d3df);
+  --band-usable-ink: light-dark(#fafafa, #2d2e38);
   --band-good: light-dark(#aacc00, #d6f249);
-  --band-good-ink: #272a3d;
+  --band-good-ink: #2d2e38;
 }
 
 html {
@@ -215,7 +216,7 @@ body:has(.embed-theme-print),
 
 ::selection {
   background: #d6f249;
-  color: #272a3d;
+  color: #2d2e38;
 }
 
 :focus-visible {
@@ -224,7 +225,7 @@ body:has(.embed-theme-print),
 }
 
 html {
-  -webkit-tap-highlight-color: rgba(39, 42, 61, 0.12);
+  -webkit-tap-highlight-color: rgba(45, 46, 56, 0.12);
 }
 
 /* The one dark band above the fold, spanning the window and sharing the
@@ -233,10 +234,10 @@ html {
  * page-wide tokens, exactly as .footer-band does. The band is flat: its only
  * decoration is the dot motif, which DotField draws behind the content. */
 .hero-band {
-  --hero-bg: light-dark(#1a1d2b, #191c2b);
+  --hero-bg: light-dark(#1e2027, #1e1f27);
   --background: var(--hero-bg);
   --foreground: #ffffff;
-  --muted: light-dark(#b5bddf, #b8bdd9);
+  --muted: light-dark(#c0c4d5, #c0c3d1);
   --rule: rgba(255, 255, 255, 0.12);
   position: relative;
   isolation: isolate;
@@ -249,9 +250,9 @@ html {
  * The custom properties keep FooterNav's existing shared classes legible on
  * the darker surface without changing the page-wide light/dark tokens. */
 .footer-band {
-  --footer-bg: light-dark(#1a1d2b, #191c2b);
+  --footer-bg: light-dark(#1e2027, #1e1f27);
   --footer-ink: #ffffff;
-  --footer-muted: light-dark(#b5bddf, #b8bdd9);
+  --footer-muted: light-dark(#c0c4d5, #c0c3d1);
   --footer-rule: rgba(255, 255, 255, 0.12);
   --background: var(--footer-bg);
   --foreground: var(--footer-ink);

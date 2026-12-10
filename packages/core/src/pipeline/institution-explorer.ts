@@ -98,10 +98,10 @@ export const RELATION_FAMILY_STRENGTH: Record<InstitutionRelationFamily, number>
  */
 export const LEVEL_COLOURS: Record<InstitutionLevel, string> = {
   federal: '#d6f249',
-  state: '#8b93b5',
-  municipal: '#c9cfe6',
-  external: '#5c6180',
-  global: '#3b3f5c',
+  state: '#959aab',
+  municipal: '#d0d3df',
+  external: '#656877',
+  global: '#434554',
 }
 
 export type ExplorerBand = {
