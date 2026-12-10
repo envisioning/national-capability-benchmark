@@ -13,6 +13,7 @@ import { DIMENSION_ICON } from '@/components/Icon'
 import { LaneField } from '@/components/LaneField'
 import { CountryJump } from '@/components/views/CountryJump'
 import { ExampleQuestions } from '@/components/EntryPoints'
+import { PostCard } from '@/components/posts/PostViews'
 import { Card, Empty, FrameNote, Headline, HeroTitle, Section } from '@/components/ui'
 import { MISSING_DATA_HINT, loadDiagnostics, loadIndex, loadPosts } from '@/lib/data'
 import {
@@ -27,7 +28,6 @@ import {
   limitsHref,
   methodHref,
   objectionsHref,
-  postHref,
   postsHref,
   supportHref,
   thesisHref,
@@ -40,6 +40,9 @@ import { capitalize, countWord } from '@/lib/words'
 import { groundQuestions } from '@/lib/entry'
 
 export const dynamic = 'force-dynamic'
+
+/** How many exception posts the front page shows: two rows of two. */
+const EXCEPTION_POSTS = 4
 
 /**
  * The hero's answer to its own question, read from how closely the shared
@@ -86,14 +89,16 @@ function datasetJsonLd(data: { generatedAt: string; version?: string }): string 
  * is reached from that country's pages. See D69.
  *
  * The page tells the story in four steps: the question and its current
- * answer with a way into any country, the nine capabilities one at a time,
+ * answer with a way into any country, the exceptions to that answer, the
+ * nine capabilities one at a time,
  * how much of them is income, then one card each for the findings, the
  * method and taking part. No section reprints a list that has a page of its
  * own. See D75, D190 and D208.
  */
 export default async function Page() {
   const [data, diag, posts] = await Promise.all([loadIndex(), loadDiagnostics(), loadPosts()])
-  const latestPost = posts[0] ?? null
+  /* The newest country posts: one exception each. */
+  const exceptions = posts.filter((post) => post.kind === 'country').slice(0, EXCEPTION_POSTS)
   if (!data || data.countries.length === 0) return <Empty hint={MISSING_DATA_HINT} />
 
   const profiles = [...data.countries]
@@ -133,6 +138,9 @@ export default async function Page() {
               {HERO_ANSWER[factor.incomeBand ?? 'weak']} One shared factor carries {factor.sharePct} of the variation
               across {factor.solution.countries} countries and correlates{' '}
               {Math.abs(factor.solution.income.r).toFixed(2)} with income.{' '}
+              {factor.incomeBand === 'weak'
+                ? null
+                : 'What is left are the exceptions: countries far above or below others of their income on one capability. '}
               <Link href={thesisHref} className="underline underline-offset-4">
                 Read the result
               </Link>
@@ -154,6 +162,29 @@ export default async function Page() {
           <ExampleQuestions label="Questions to start from" questions={questions} />
         </div>
       </div>
+
+      {exceptions.length > 0 ? (
+        /* The exceptions are what the benchmark adds to an income table, and
+           the posts are where each one is explained. They come straight after
+           the answer they qualify. See D209. */
+        <Section
+          title="Where capability does not follow income"
+          hint="Each post takes one country that breaks from its income peers and names the numbers behind the gap."
+        >
+          <ul className="grid gap-6 md:grid-cols-2">
+            {exceptions.map((post) => (
+              <li key={post.slug}>
+                <PostCard post={post} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs">
+            <Link href={postsHref} className="underline underline-offset-4">
+              Every post
+            </Link>
+          </p>
+        </Section>
+      ) : null}
 
       <Section
         title="One capability at a time"
@@ -215,15 +246,6 @@ export default async function Page() {
         <Card>
           <h2 className="text-xl font-light leading-tight">Findings</h2>
           <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
-            {latestPost ? (
-              <>
-                Latest post:{' '}
-                <Link href={postHref(latestPost.slug)} className="underline underline-offset-4">
-                  {latestPost.title}
-                </Link>
-                .{' '}
-              </>
-            ) : null}
             The thesis states the claim and how far the data supports it.
           </p>
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">

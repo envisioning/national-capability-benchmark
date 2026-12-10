@@ -19,13 +19,8 @@ import { artefactHref, countryMapDimensionHref, decisionHref, postBlocksHref, po
  * tag is a link to the other posts that carry it. See D195.
  */
 
-const dateLabel = (iso: string): string =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
+/** A post's date, ISO 8601 as stored. */
+const dateLabel = (iso: string): string => iso.slice(0, 10)
 
 const countryName = (iso3: string): string => COUNTRY_NAMES[iso3] ?? iso3
 

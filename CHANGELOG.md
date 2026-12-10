@@ -9,6 +9,15 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.62.0 — 2026-12-10
+
+- **The exceptions come first.** Right under the answer, the front page
+  shows the four newest country posts: countries far above or below
+  others of their income on one capability, each with the numbers behind
+  the gap. The hero says that is what is left once income is taken out.
+  Decision D209.
+- **Post dates are ISO 8601** (2026-12-06).
+
 ## App 1.61.0 — 2026-12-10
 
 - **The site tells one story.** The header sections are Countries,
