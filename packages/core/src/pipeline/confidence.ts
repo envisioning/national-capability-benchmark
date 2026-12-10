@@ -57,7 +57,7 @@ export function confidenceBand(value: number): ConfidenceBand {
 
 /**
  * Band colors, validated with the dataviz palette checker against the light
- * surface (#ffffff) and the dark card surface (#313650).
+ * surface (#ffffff) and the dark card surface (#393b48).
  *
  * Ordinal chroma ramp: muted navy for thin evidence rising to brand lime for
  * good. Deliberately not a red-to-green scale, which fails for the most common
@@ -68,9 +68,9 @@ export function confidenceBand(value: number): ConfidenceBand {
  * visible legend names the bands.
  */
 export const CONFIDENCE_BAND_COLORS: Record<ConfidenceBandId, { light: string; dark: string }> = {
-  very_thin: { light: '#b8bdd9', dark: '#565d80' },
-  thin: { light: '#7b83a8', dark: '#8b93b5' },
-  usable: { light: '#454c70', dark: '#c9cfe6' },
+  very_thin: { light: '#c0c3d1', dark: '#606476' },
+  thin: { light: '#868a9d', dark: '#959aab' },
+  usable: { light: '#505365', dark: '#d0d3df' },
   good: { light: '#aacc00', dark: '#d6f249' },
 }
 

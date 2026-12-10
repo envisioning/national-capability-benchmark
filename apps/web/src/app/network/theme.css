@@ -9,14 +9,14 @@
  */
 .explorer-shell {
   /* neutral */
-  --black: #272a3d;
+  --black: #2d2e38;
   --white: #ffffff;
-  --gray: #5c6180;
+  --gray: #656877;
 
   /* content */
-  --foreground: #272a3d;
-  --dimmed: #5c6180;
-  --disabled: #b8bdd9;
+  --foreground: #2d2e38;
+  --dimmed: #656877;
+  --disabled: #c0c3d1;
   --tick: #d9d9de;
 
   /* surface */
@@ -29,19 +29,19 @@
   /* semantic */
   --accent: #d6f249;
   --accent-up: #aacc00;
-  --accent-fg: #272a3d;
+  --accent-fg: #2d2e38;
 
-  --accent2: #454c70;
-  --accent2-up: #272a3d;
+  --accent2: #505365;
+  --accent2-up: #2d2e38;
   --accent2-fg: #fafafa;
 
-  --stop: #b8bdd9;
-  --stop-up: #8b93b5;
-  --stop-fg: #272a3d;
+  --stop: #c0c3d1;
+  --stop-up: #959aab;
+  --stop-fg: #2d2e38;
 
   --go: #aacc00;
   --go-up: #d6f249;
-  --go-fg: #272a3d;
+  --go-fg: #2d2e38;
 
   /* `@envisioning/app` publishes these aliases at :root. Because the NCB
    * palette is scoped to this leaf route, the aliases must be scoped here too:
@@ -71,36 +71,36 @@
 }
 
 .explorer-shell.dark {
-    --black: #191c2b;
+    --black: #1e1f27;
     --white: #fafafa;
-    --gray: #b8bdd9;
+    --gray: #c0c3d1;
 
     --foreground: #fafafa;
-    --dimmed: #b8bdd9;
-    --disabled: #565d80;
-    --tick: #313650;
+    --dimmed: #c0c3d1;
+    --disabled: #606476;
+    --tick: #393b48;
 
     --border: #525252;
-    --panel-down: #191c2b;
-    --panel: #313650;
+    --panel-down: #1e1f27;
+    --panel: #393b48;
     --panel-up: #3a4060;
-    --panel-plus: #454c70;
+    --panel-plus: #505365;
 
     --accent: #d6f249;
     --accent-up: #aacc00;
-    --accent-fg: #202333;
+    --accent-fg: #25262e;
 
-    --accent2: #c9cfe6;
+    --accent2: #d0d3df;
     --accent2-up: #fafafa;
-    --accent2-fg: #202333;
+    --accent2-fg: #25262e;
 
-    --stop: #565d80;
-    --stop-up: #8b93b5;
+    --stop: #606476;
+    --stop-up: #959aab;
     --stop-fg: #fafafa;
 
     --go: #aacc00;
     --go-up: #d6f249;
-    --go-fg: #202333;
+    --go-fg: #25262e;
 }
 
 /* The network is a graph-reading surface, so its chrome stays dark and does

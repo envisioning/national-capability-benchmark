@@ -9,6 +9,16 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.59.0 — 2026-12-10
+
+- **The palette matches envisioning.com.** Body text, muted text, the dark
+  surfaces, the hero and footer bands, the score and confidence ramps and
+  the share cards now use www's current neutrals, in light and dark mode.
+  The navy tints keep their lightness with half their saturation, the rule
+  www applied to its own palette. Lime is unchanged.
+- **The completeness bars end at 100%.** The line stops at the whole, and
+  each share prints under its label with its counts.
+
 ## App 1.58.0 — 2026-12-10
 
 - **Two measures, kept apart.** Each country's ring now counts the rows it

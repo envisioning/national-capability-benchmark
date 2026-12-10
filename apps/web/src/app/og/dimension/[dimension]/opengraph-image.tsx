@@ -33,7 +33,7 @@ export default async function Image({ params }: { params: Promise<{ dimension: s
 
   return new ImageResponse(
     <OgFrame title={dimensionLabel(dimension)}>
-      <div style={{ color: '#b8bdd9', display: 'flex', fontSize: 20, marginTop: 16 }}>
+      <div style={{ color: '#c0c3d1', display: 'flex', fontSize: 20, marginTop: 16 }}>
         {values.length} countries with a score, with Brazil pinned for reference
       </div>
       <div style={{ display: 'flex', marginTop: 12 }}>

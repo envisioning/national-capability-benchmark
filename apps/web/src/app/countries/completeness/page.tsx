@@ -54,7 +54,6 @@ export default async function CompletenessPage() {
 
       <Section
         title="Every economy against the nine capabilities"
-        hint="Scored countries first, then by size. Any column sorts."
       >
         <p className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--muted)]">
           <span className="inline-flex items-center gap-2">
