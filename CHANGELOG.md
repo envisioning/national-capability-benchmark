@@ -9,6 +9,14 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.60.0 — 2026-12-10
+
+- **Quieter bars.** A filled bar is drawn at 70% ink, so a full white or
+  black slab no longer outshouts the number at its end. Dots, rings and
+  lines keep full ink. Decision D207.
+- **Shares at the end of their bars.** The completeness bars print each
+  share where the bar ends again, and the line still stops at 100%.
+
 ## App 1.59.0 — 2026-12-10
 
 - **The palette matches envisioning.com.** Body text, muted text, the dark

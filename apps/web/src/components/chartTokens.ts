@@ -61,6 +61,11 @@ export const CHART_INK = {
   emphasis: 0.4,
   /** A number or a word printed inside the chart. */
   label: 0.55,
+  /**
+   * A filled bar: a quantity read as an area. Full ink on a slab that wide
+   * outshouts the number printed at its end, in both schemes. See D207.
+   */
+  mass: 0.7,
 } as const
 
 /**
