@@ -82,7 +82,7 @@ reference: a block that is not on that page is not part of the set (D197).
 | Waterfall | Why is the gap there? | `GapWaterfall` |
 | Twin | If not income, then what? | `PairBlock` and `PairRows`, once in a country post |
 | Same rows elsewhere | Is this one country's story, or a pattern? | `RowEchoes`, at the foot of every post, drawn from published posts |
-| Post card | Which post do I want to read? | `PostCard` and `GapGlyph`, in the `/posts` list only |
+| Post card | Which post do I want to read? | `PostCard` and `GapGlyph`, in the `/posts` list and on the front page (D209) |
 | Case | What is the gap, and what does it come from? | `GapBlock`: why, field strip, waterfall, table behind a toggle |
 
 The writer adds no block by hand: a `gap` block draws its field strip and

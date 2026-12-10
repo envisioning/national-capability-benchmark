@@ -9,6 +9,14 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.63.0 — 2026-12-10
+
+- **Post card gaps read from one line.** Every bar on a post card starts at
+  the same centre line, where a country equals its income peers, and runs
+  right when it is above them and left when below. The scale is the same
+  on every card. The country's score and its peers' median print under
+  each label. Decision D210.
+
 ## App 1.62.0 — 2026-12-10
 
 - **The exceptions come first.** Right under the answer, the front page
