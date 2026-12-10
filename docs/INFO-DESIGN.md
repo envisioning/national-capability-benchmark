@@ -37,6 +37,10 @@ end before you ship. See D201.
 7. **Units a person says.** "Two procedures", "89 of 100", "4.8% of GDP".
    Never "count", "score 0-100" or a position on the scale where the published
    value exists.
+   A count of 1,000 or more is grouped by thousands: "1,184 of 1,215", never
+   "1184". A year is never grouped. In prose a count goes through `countWord`,
+   which spells one to nine; in a table or beside a unit through
+   `formatCount`. Both group from 1,000.
 8. **Show what is missing.** No data is a label ("no usable evidence"), never
    a zero, an empty bar or a gap in a sorted list. Confidence prints beside
    every score. Thin evidence is drawn differently, never hidden.

@@ -32,7 +32,14 @@ export type EconomyCoverage = {
   inFrame: boolean
   /** Capabilities with a published score, of nine. Null outside the frame. */
   scores: number | null
+  /**
+   * One cell per capability, in registry order: `scored`, `floor` (in the
+   * frame, too few rows to publish a score) or null outside the frame.
+   */
+  cells: (CellStatus | null)[]
 }
+
+export type CellStatus = 'scored' | 'floor'
 
 /** A part of a whole, with the share it makes. */
 export type Share = { covered: number; total: number; share: number }
@@ -81,15 +88,16 @@ export function buildCompleteness(
   frame: readonly { iso3: string; name: string }[] = COUNTRIES,
 ): Completeness {
   const frameNames = new Map(frame.map((c) => [c.iso3, c.name]))
-  const published = new Map(
+  const cellsOf = new Map(
     scored.map((c) => [
       c.iso3,
-      DIMENSIONS.filter((d) => {
+      DIMENSIONS.map((d): CellStatus => {
         const score = c.dimensions[d]?.score
-        return score !== null && score !== undefined
-      }).length,
+        return score !== null && score !== undefined ? 'scored' : 'floor'
+      }),
     ]),
   )
+  const floorRow: CellStatus[] = DIMENSIONS.map(() => 'floor')
 
   const statusOf = (e: WorldEconomy, inFrame: boolean, scores: number): CoverageStatus => {
     if (inFrame) return scores === DIMENSIONS.length ? 'complete' : 'partial'
@@ -99,7 +107,8 @@ export function buildCompleteness(
 
   const economies: EconomyCoverage[] = world.economies.map((e) => {
     const inFrame = frameNames.has(e.iso3)
-    const scores = inFrame ? (published.get(e.iso3) ?? 0) : null
+    const cells = inFrame ? (cellsOf.get(e.iso3) ?? floorRow) : DIMENSIONS.map(() => null)
+    const scores = inFrame ? cells.filter((cell) => cell === 'scored').length : null
     return {
       iso3: e.iso3,
       iso2: e.iso2,
@@ -110,6 +119,7 @@ export function buildCompleteness(
       status: statusOf(e, inFrame, scores ?? 0),
       inFrame,
       scores,
+      cells,
     }
   })
 

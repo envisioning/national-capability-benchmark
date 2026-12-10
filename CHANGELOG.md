@@ -9,6 +9,18 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.56.0 — 2026-12-10
+
+- **Completeness as one table.** `/countries/completeness` draws every
+  economy as a row against the nine capabilities: a filled dot where a
+  score is published, an open dot where a scored country has too few rows,
+  and an empty cell outside the benchmark. Any column sorts. It replaces
+  the lists by region.
+- **Thousands are grouped.** Counts of 1,000 or more print as "1,184", in
+  prose and in tables: the completeness chart, the diagnostics, the
+  history fill table and the sources table. The rule is in the information
+  design rulebook.
+
 ## App 1.55.0 — 2026-12-10
 
 - **How much of the world is scored.** `/countries/completeness` lists every

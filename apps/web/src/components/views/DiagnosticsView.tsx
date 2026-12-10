@@ -19,7 +19,7 @@ import { CapabilityLink } from '@/components/CapabilityLink'
 import { PageContents } from '@/components/PageContents'
 import { ClassBadge, Headline, Meta, PageTitle, PanelProvenanceNote, Section } from '@/components/ui'
 import type { Diagnostics } from '@ncb/core'
-import { capitalize, countWord } from '@/lib/words'
+import { capitalize, countWord, formatCount } from '@/lib/words'
 import { decisionHref, exploreHref } from '@/lib/links'
 import { readFactorTest } from '@/lib/factor'
 import { readResidualStructure } from '@/lib/residual'
@@ -605,7 +605,7 @@ export function DiagnosticsView({
 
       <Section
         title={`${Math.round(diag.outOfFrame.share * 100)}% of observed values clamp at the frame edge`}
-        hint={`${diag.outOfFrame.clampedCells} of ${diag.outOfFrame.observedCells} observed cells fall outside the frame and clamp to 0 or 100. These are historical or late-arriving values.`}
+        hint={`${formatCount(diag.outOfFrame.clampedCells)} of ${formatCount(diag.outOfFrame.observedCells)} observed cells fall outside the frame and clamp to 0 or 100. These are historical or late-arriving values.`}
       >
         <DataTable
           rows={diag.outOfFrame.perCountry.slice(0, 15)}
@@ -842,9 +842,9 @@ function ResidualSection({ reading }: { reading: ResidualReading }) {
             First-factor share {p1(a.firstFactorShare)}. Eigenvalues, largest first:{' '}
             {a.eigenvalues.map((v) => v.toFixed(2)).join(', ')}. Chance at {a.countries - 1}{' '}
             countries, one fewer because the income line uses one up: {p1(a.chance.mean)}, 95th{' '}
-            {p1(a.chance.p95)} ({a.chance.draws} draws, seed {a.chance.seed}). Each residual
+            {p1(a.chance.p95)} ({formatCount(a.chance.draws)} draws, seed {a.chance.seed}). Each residual
             column shuffled on its own: {p1(a.permutation.mean)}, 95th {p1(a.permutation.p95)} (
-            {a.permutation.draws} draws, seed {a.permutation.seed}). A share above the chance 95th
+            {formatCount(a.permutation.draws)} draws, seed {a.permutation.seed}). A share above the chance 95th
             reads structure.
           </p>
         </div>
@@ -875,7 +875,7 @@ function ResidualSection({ reading }: { reading: ResidualReading }) {
             countries. One null keeps every profile whole and deals the incomes out at random, so
             peers become countries picked without regard to income. The other deals each
             capability&apos;s residuals out across countries, which keeps their spread and breaks
-            any link between one country&apos;s nine. {b.incomeNull.draws} draws each, seeds{' '}
+            any link between one country&apos;s nine. {formatCount(b.incomeNull.draws)} draws each, seeds{' '}
             {b.shapeNull.seed} and {b.incomeNull.seed}.
           </p>
         </div>

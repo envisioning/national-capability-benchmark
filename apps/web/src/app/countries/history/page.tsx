@@ -4,6 +4,7 @@ import { DefineLink, Empty, Headline, PageTitle, Section } from '@/components/ui
 import { MISSING_DATA_HINT, loadAllHistories, loadHistoryIndex } from '@/lib/data'
 import { buildHistoryPage } from '@/lib/history'
 import { decisionHref } from '@/lib/links'
+import { formatCount } from '@/lib/words'
 
 export const dynamic = 'force-dynamic'
 
@@ -82,7 +83,7 @@ export default async function CountriesHistoryPage() {
               {validation.map((row) => (
                 <tr key={row.fill} className="border-b border-[var(--rule)]">
                   <td className="py-2 pr-4">{FILL_LABELS[row.fill] ?? row.fill}</td>
-                  <td className="py-2 pr-4">{row.n}</td>
+                  <td className="py-2 pr-4">{formatCount(row.n)}</td>
                   <td className="py-2 pr-4">{row.rmse.toFixed(1)}</td>
                   <td className="py-2 pr-4">{row.bias.toFixed(1)}</td>
                 </tr>
