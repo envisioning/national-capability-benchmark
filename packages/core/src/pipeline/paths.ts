@@ -20,6 +20,8 @@ export const FITNESS_ITEMS_DIR = resolve(FITNESS_DIR, 'items')
 export const FITNESS_SOURCES_DIR = resolve(FITNESS_DIR, 'sources')
 export const FITNESS_RUNS_DIR = resolve(FITNESS_DIR, 'runs')
 export const FITNESS_GRADES_DIR = resolve(FITNESS_DIR, 'grades')
+/** The world the frame is a part of, every economy in or out of it. See D204. */
+export const WORLD_DIR = resolve(DATA_DIR, 'world')
 export const SNAPSHOT_DIR = resolve(OBSERVATIONS_DIR, 'snapshots')
 export const OUT_DIR = resolve(DATA_DIR, 'out')
 export const COUNTRY_OUT_DIR = resolve(OUT_DIR, 'countries')
@@ -54,6 +56,8 @@ export const FILES = {
   institutionsBrazil: resolve(INSTITUTIONS_DIR, 'BRA.json'),
   /** The bodies no country owns, held once and reached by id. See D107. */
   institutionsGlobal: resolve(INSTITUTIONS_DIR, 'global.json'),
+  /** Every World Bank economy with its latest population, written by `bench world fetch`. See D204. */
+  world: resolve(WORLD_DIR, 'economies.json'),
   index: resolve(OUT_DIR, 'index.json'),
   flatTable: resolve(OUT_DIR, 'table.csv'),
   diagnostics: resolve(OUT_DIR, 'diagnostics.json'),

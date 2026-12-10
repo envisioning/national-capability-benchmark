@@ -31,6 +31,9 @@ export const countriesHref = '/countries'
 /** Every country and cohort over time, from the reconstructed history. See D178. */
 export const countriesHistoryHref = '/countries/history'
 
+/** Every economy in the world, scored or not, and the shares the benchmark covers. See D204. */
+export const completenessHref = '/countries/completeness'
+
 /** The full country profile. Ground layer, English. */
 export const countryProfileHref = (iso3: string): string => `/country/${iso3}`
 

@@ -1,7 +1,7 @@
 import { dimensionLabel } from '@/lib/labels'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DIMENSIONS, DIMENSION_LABELS, buildIndicatorLanes, docHref, confidenceBand, primaryMomentum } from '@ncb/core'
+import { DIMENSIONS, DIMENSION_LABELS, buildCompleteness, buildIndicatorLanes, docHref, confidenceBand, primaryMomentum } from '@ncb/core'
 import type { Dimension } from '@ncb/core'
 import { CHART_INK, CHART_MOTION, CHART_STROKE } from '@/components/chartTokens'
 import { CoverageMark } from '@/components/CoverageMark'
@@ -13,6 +13,7 @@ import { Radar } from '@/components/Radar'
 import { FlagHistogram } from '@/components/FlagHistogram'
 import { LaneField } from '@/components/LaneField'
 import { WealthTracking } from '@/components/WealthTracking'
+import { CompletenessBars } from '@/components/CompletenessBars'
 import { FactorHistory } from '@/components/FactorHistory'
 import { NeighbourSparkline } from '@/components/NeighbourSparkline'
 import { DIMENSION_ICON } from '@/components/Icon'
@@ -37,7 +38,7 @@ import {
   Section,
   Sparkline,
 } from '@/components/ui'
-import { loadCountry, loadDiagnostics, loadDoc, loadFactorHistory, loadHistory, loadHistoryIndex, loadIndex, loadPosts } from '@/lib/data'
+import { loadCountry, loadDiagnostics, loadDoc, loadFactorHistory, loadHistory, loadHistoryIndex, loadIndex, loadPosts, loadWorld } from '@/lib/data'
 import { agendaHref, decisionHref, postBlocksHref } from '@/lib/links'
 
 /**
@@ -193,7 +194,7 @@ function StateTable({
 /* ------------------------------------------------------------------ page -- */
 
 export default async function ChartsPage() {
-  const [index, country, diag, factorHistory, history, historyIndex, posts, rulesDoc] = await Promise.all([
+  const [index, country, diag, factorHistory, history, historyIndex, posts, rulesDoc, world] = await Promise.all([
     loadIndex(),
     loadCountry(SPECIMEN),
     loadDiagnostics(),
@@ -202,11 +203,13 @@ export default async function ChartsPage() {
     loadHistoryIndex(),
     loadPosts(),
     loadDoc('INFO-DESIGN.md'),
+    loadWorld(),
   ])
   /* The rules as one line each: the bold lead of every numbered rule in the doc, so the doc stays the one source. */
   const rules = [...(rulesDoc ?? '').matchAll(/^\d+\. \*\*(.+?)\*\*/gm)].map((m) => (m[1] ?? '').replace(/\.$/, ''))
   const profiles = [...(index?.countries ?? [])].sort((a, b) => a.country.localeCompare(b.country)).map(toHistogramProfile)
   const lanes = diag ? buildIndicatorLanes(diag) : null
+  const completeness = world && index ? buildCompleteness(world, index.countries) : null
   const wealth = diag ? readWealthTracking(diag) : null
   const neighbour = index?.countries.find((c) => c.iso3 === 'ARG')
   const historyDimension = history?.dimensions[SPECIMEN_DIMENSION]
@@ -486,6 +489,16 @@ export default async function ChartsPage() {
                 where="the thesis"
               >
                 <WealthTracking reading={wealth} />
+              </Specimen>
+            ) : null}
+            {completeness ? (
+              <Specimen
+                name="CompletenessBars"
+                encodes="How much of the world is scored, as four shares on one 0 to 100% scale, largest first, with the counts under each label."
+                decision="D204"
+                where="/countries/completeness"
+              >
+                <CompletenessBars completeness={completeness} />
               </Specimen>
             ) : null}
             {factorHistory && factorHistory.releases.length > 0 ? (
