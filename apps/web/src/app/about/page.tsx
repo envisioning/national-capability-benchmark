@@ -9,6 +9,7 @@ import {
   docHref,
   isScored,
   LIMITS_DOC,
+  PROGRAM_URLS,
 } from '@ncb/core'
 import {
   Empty,
@@ -216,7 +217,23 @@ export default async function AboutPage() {
           <a href="https://envisioning.com" className="underline underline-offset-4" rel="noopener">
             Envisioning
           </a>{' '}
-          is a technology research institute and advisory. Brazil is the first field case, and it
+          is a research institute that studies how institutions adapt to technological change. This
+          benchmark is the national half of its{' '}
+          <a href={PROGRAM_URLS.program} className="underline underline-offset-4" rel="noopener">
+            adaptive capacity research
+          </a>
+          . The{' '}
+          <a href={PROGRAM_URLS.organizations} className="underline underline-offset-4" rel="noopener">
+            Organizational Capability Benchmark
+          </a>{' '}
+          applies the same nine capabilities to one organization, which assesses itself, and{' '}
+          <a href={PROGRAM_URLS.hindsight} className="underline underline-offset-4" rel="noopener">
+            Hindsight
+          </a>{' '}
+          grades published forecasts against what happened.
+        </p>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+          Brazil is the first field case, and it
           gets no special treatment in the model. It does have a layer of its own: the{' '}
           {brazilLayer ? (
             <Link href={countryLayerHref(brazilLayer)} className="underline underline-offset-4">

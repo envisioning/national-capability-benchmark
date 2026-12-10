@@ -9,6 +9,18 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.54.0 — 2026-12-10
+
+- **The benchmark in one document.** `/api/summary` returns the dataset and
+  app versions, the country count, the nine dimensions with their questions,
+  the publishers behind the scored rows, and the current reading of both
+  claims with the sentences the thesis prints. envisioning.com reads it, so
+  its description of the benchmark follows each release.
+- **Where the benchmark sits.** The about page links up to Envisioning's
+  adaptive capacity research, to the Organizational Capability Benchmark,
+  which applies the same nine capabilities to one organization, and to
+  Hindsight.
+
 ## App 1.53.0 — 2026-12-07
 
 - **One look for every bar chart.** The capability profile, the bars under
