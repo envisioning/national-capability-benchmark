@@ -22,7 +22,7 @@ export function RowEchoes({ post, posts }: { post: PostFile; posts: PostFile[] }
     <section className="mt-16 border-t border-[var(--rule)] pt-6">
       <h2 className="text-xl font-medium tracking-tight">The same rows decide gaps elsewhere</h2>
       <p className="mt-3 max-w-3xl text-lg leading-relaxed">
-        The rows behind this post also carry the gaps in other posts. Each chip is another country, the capability, and
+        The rows behind this finding also carry the gaps in other findings. Each chip is another country, the capability, and
         the points that row adds or takes away there.
       </p>
       <ul className="mt-6 space-y-6">
@@ -37,9 +37,9 @@ export function RowEchoes({ post, posts }: { post: PostFile; posts: PostFile[] }
                 </Link>
                 <span className="font-normal text-[var(--muted)]">
                   {' '}
-                  · {down > 0 ? `lowers the score in ${countWord(down)} other ${down === 1 ? 'post' : 'posts'}` : null}
+                  · {down > 0 ? `lowers the score in ${countWord(down)} other ${down === 1 ? 'finding' : 'findings'}` : null}
                   {up > 0 && down > 0 ? ', ' : null}
-                  {up > 0 ? `${down > 0 ? 'raises it' : 'raises the score'} in ${countWord(up)} other ${up === 1 ? 'post' : 'posts'}` : null}
+                  {up > 0 ? `${down > 0 ? 'raises it' : 'raises the score'} in ${countWord(up)} other ${up === 1 ? 'finding' : 'findings'}` : null}
                 </span>
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">

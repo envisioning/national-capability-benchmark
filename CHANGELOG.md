@@ -9,6 +9,19 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.66.0 — 2026-12-10
+
+- **Posts are findings.** The list and every finding now live at
+  `/findings`, and the old `/posts` addresses redirect there. The Findings
+  menu opens on the list, and a finding's page lights the Findings section.
+- **More ways in to a finding.** Each country page and each capability page
+  shows the findings about it. A finding's dateline links back to the list,
+  and its foot offers more findings, those on the same country or
+  capability first.
+- **The twin says why it was picked.** Under the twin chart's heading, a
+  line names the rule (the income peer furthest away on the capability)
+  and prints both incomes. Decision D213.
+
 ## App 1.65.0 — 2026-12-10
 
 - **Every post says what it means.** A new section after the reading says

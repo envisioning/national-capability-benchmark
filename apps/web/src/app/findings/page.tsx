@@ -7,8 +7,8 @@ import { loadPosts } from '@/lib/data'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Posts, NCB',
-  description: 'Dated explainers that answer one question with the data and name the numbers behind the answer.',
+  title: 'Findings, NCB',
+  description: 'Countries and capabilities that break from income, the numbers behind each, and what each shows everyone else.',
 }
 
 const one = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v)

@@ -21,7 +21,8 @@ import { CapabilityCountryTable, type CapabilityCountryRow } from '@/components/
 import { EvidenceList } from '@/components/views/EvidenceList'
 import { IndicatorRegistry } from '@/components/views/IndicatorRegistry'
 import { Empty, FrameNote, Headline, Meta, PageTitle, Section } from '@/components/ui'
-import { MISSING_DATA_HINT, loadDiagnostics, loadDisputes, loadEvidence, loadIndex } from '@/lib/data'
+import { MISSING_DATA_HINT, loadDiagnostics, loadDisputes, loadEvidence, loadIndex, loadPosts } from '@/lib/data'
+import { FindingsAbout } from '@/components/posts/PostViews'
 import { capabilitiesHref, limitsHref, methodHref, ogDimensionHref } from '@/lib/links'
 
 export const dynamic = 'force-dynamic'
@@ -58,11 +59,12 @@ export default async function CapabilityPage({
   const dimension = asDimension(raw)
   if (!dimension) notFound()
 
-  const [data, evidence, disputes, diagnostics] = await Promise.all([
+  const [data, evidence, disputes, diagnostics, posts] = await Promise.all([
     loadIndex(),
     loadEvidence(),
     loadDisputes(),
     loadDiagnostics(),
+    loadPosts(),
   ])
   if (!data || data.countries.length === 0) return <Empty hint={MISSING_DATA_HINT} />
 
@@ -156,6 +158,8 @@ export default async function CapabilityPage({
         />
         <FrameNote />
       </Section>
+
+      <FindingsAbout posts={posts} tag={{ dimension }} title={`Findings about ${dimensionLabel(dimension)}`} />
 
       <IndicatorRegistry dimension={dimension} />
 

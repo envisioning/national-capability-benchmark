@@ -169,7 +169,7 @@ export default async function Page() {
            the answer they qualify. See D209. */
         <Section
           title="Where capability does not follow income"
-          hint="Each post takes one country that breaks from its income peers and names the numbers behind the gap."
+          hint="Each finding takes one country that breaks from its income peers and names the numbers behind the gap."
         >
           <ul className="grid gap-6 md:grid-cols-2">
             {exceptions.map((post) => (
@@ -180,7 +180,7 @@ export default async function Page() {
           </ul>
           <p className="mt-6 text-xs">
             <Link href={postsHref} className="underline underline-offset-4">
-              Every post
+              Every finding
             </Link>
           </p>
         </Section>
@@ -253,7 +253,7 @@ export default async function Page() {
               Thesis
             </Link>
             <Link href={postsHref} className="underline underline-offset-4">
-              All posts
+              All findings
             </Link>
             <Link href={briefHref} className="underline underline-offset-4">
               Two-page brief

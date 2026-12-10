@@ -326,7 +326,7 @@ port 3888. That entry starts Next directly and does not use the proxy.
   ships, publish a correction; D201 lets old prose be rewritten to the short
   contract and nothing else. The daily subject is
   `nextPost` in `pipeline/post-plan.ts` (`bench post next`), never the
-  agent's pick. A post is drawn from the blocks on `/posts/blocks` and nowhere else: a new
+  agent's pick. A post is drawn from the blocks on `/findings/blocks` and nowhere else: a new
   block needs a specimen there and a decision. Every post sets `lead`, the
   one figure it turns on, drawn in the page's one dark band. A country post
   holds a `pair` (the twin, picked by `pickTwin`, never the writer), and every

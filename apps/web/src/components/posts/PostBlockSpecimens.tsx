@@ -11,7 +11,7 @@ import { SpreadChart } from '@/components/posts/SpreadChart'
 /**
  * Every block a post can hold, drawn from real published posts, with the
  * question it answers, the fields it reads and the rule for when it appears.
- * `/posts/blocks` renders it for readers and the studio at `/charts` renders
+ * `/findings/blocks` renders it for readers and the studio at `/charts` renders
  * it beside every other chart. A block that is not here is not part of the
  * vocabulary. See D197 and D201.
  */
@@ -83,7 +83,7 @@ const SPECS = {
     name: "Post card",
     answers: "Which post do I want to read?",
     reads: "The post's title, lead and its three widest gaps, each as the peers' median and the country's score.",
-    rule: "Only in the list at /posts, one per post. The bars use the waterfall's marks: filled when above the peers, open when below.",
+    rule: "In the list at /findings and on the front page, one per finding. The bars use the waterfall's marks: filled when above the peers, open when below.",
   },
   gap: {
     name: "Case",

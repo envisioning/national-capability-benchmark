@@ -35,6 +35,9 @@ const config: NextConfig = {
       // project read that as a competition rather than as an invitation.
       { source: '/challenge', destination: '/objections', statusCode: 301 },
       { source: '/challenge/:id', destination: '/objections/:id', statusCode: 301 },
+      // Posts are called findings since D213, in the address as in the nav.
+      { source: '/posts', destination: '/findings', statusCode: 301 },
+      { source: '/posts/:path*', destination: '/findings/:path*', statusCode: 301 },
     ]
   },
   async rewrites() {
