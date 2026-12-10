@@ -51,6 +51,13 @@ export async function GET() {
         scored: INDICATORS.filter(isScored).length,
         registered: INDICATORS.length,
       },
+      /** Every registered indicator by id, name and capability, so a page that cites one can name it. */
+      indicatorList: INDICATORS.map((def) => ({
+        id: def.id,
+        name: def.name,
+        dimension: def.dimension,
+        scored: isScored(def),
+      })),
       publishers,
       /** How much of the world is scored, as covered, total and share. Null without the world file. See D204. */
       completeness: completeness
