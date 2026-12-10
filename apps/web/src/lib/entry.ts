@@ -1,15 +1,12 @@
 import {
-  COUNTRIES,
   MAP_PEER_COUNT,
   PT_BR,
   RAISE_BELOW,
   STORY_IDS,
-  buildStories,
   fill,
   fmt,
   fmtConf,
   incomePeers,
-  readFactorTest,
   readWealthTracking,
   splitAgenda,
   storyById,
@@ -17,26 +14,21 @@ import {
 } from '@ncb/core'
 import type { CountryAgenda, CountryResult, Diagnostics, IncomeRow, StorySet } from '@ncb/core'
 import { countryForDigest } from '@/lib/digest'
-import { dimensionLabel } from '@/lib/labels'
 import { countryLayer, layerSection, type LayerSectionId } from '@/lib/layers'
 import {
-  agendaHref,
   capabilityHref,
   compareHref,
   countryMapHref,
   layerSectionHref,
-  pressHref,
   storyHref,
-  thesisHref,
 } from '@/lib/links'
-import { countWord } from '@/lib/words'
 
 /**
- * The ways into the two front pages: example questions under the search and
- * one card per audience. Every question and every preview line is computed
+ * The ways into the two front pages: example questions under the search on
+ * both, and one card per audience on Brazil's. Every question and every preview line is computed
  * from the current release. The ground page's example country is the country
  * of the week, `countryForDigest`, so no country or number is chosen by hand.
- * See D194.
+ * See D194 and D208.
  */
 
 /** One question a reader might type, and the page that answers it. */
@@ -77,63 +69,6 @@ export function groundQuestions(countries: CountryResult[], diag: Diagnostics | 
     ...(weakest
       ? [{ text: `Who leads on ${weakest.label.toLowerCase()}, the capability least tied to income?`, href: capabilityHref(weakest.dimension) }]
       : []),
-  ]
-}
-
-/** The ground page's audiences. */
-export function groundAudiences(
-  countries: CountryResult[],
-  diag: Diagnostics | null,
-  version: string,
-  weekAgenda: CountryAgenda | null,
-): EntryAudience[] {
-  const income = diag?.income ?? []
-  const week = weekCountry(countries, income)
-  if (!week) return []
-  const { country } = week
-  const raise = weekAgenda ? splitAgenda(weekAgenda).raise.length : null
-  const standing = storyById(
-    buildStories({ iso3: country.iso3, version, generatedAt: '', countries, income }),
-    'peer_standing',
-  )
-  const above = standing?.above ?? null
-  const factor = diag ? readFactorTest(diag) : null
-  return [
-    {
-      audience: 'Governments and ministries',
-      job: `See which capabilities sit below ${RAISE_BELOW} on usable evidence, country by country.`,
-      preview:
-        raise === null
-          ? null
-          : `This week's example: ${country.country} has ${countWord(raise)} ${raise === 1 ? 'capability' : 'capabilities'} below ${RAISE_BELOW} with usable evidence.`,
-      linkLabel: `Open the agenda for ${country.country}`,
-      href: agendaHref(country.iso3),
-    },
-    {
-      audience: 'Development banks and agencies',
-      job: `Set a country beside the ${MAP_PEER_COUNT} countries nearest to it in income.`,
-      preview: above
-        ? `${country.country} sits ${fmt(above.gap, 'en')} points above its income peers' median on ${dimensionLabel(above.dimension).toLowerCase()}, with confidence ${fmtConf(above.subject.confidence, 'en')}.`
-        : null,
-      linkLabel: `Open the map for ${country.country}`,
-      href: countryMapHref(country.iso3),
-    },
-    {
-      audience: 'Researchers',
-      job: 'Check, release by release, whether capability is more than income.',
-      preview: factor?.solution.income
-        ? `One shared factor carries ${factor.sharePct} of the variation and correlates ${Math.abs(factor.solution.income.r).toFixed(2)} with income.`
-        : null,
-      linkLabel: 'Read the result',
-      href: thesisHref,
-    },
-    {
-      audience: 'Journalists',
-      job: 'Find where each number lives and how to cite it.',
-      preview: `${COUNTRIES.length} countries on one scale, dataset ${version}.`,
-      linkLabel: 'Open the press page',
-      href: pressHref,
-    },
   ]
 }
 

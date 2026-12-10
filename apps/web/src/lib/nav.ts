@@ -104,6 +104,15 @@ export const METHOD_PAGES: NavNode[] = [
 ]
 
 /**
+ * What the Method menu and the footer offer: the pages a reader checks a
+ * number against. The rest stay one click away as tabs inside the section.
+ * See D208.
+ */
+const METHOD_MENU: NavNode[] = METHOD_PAGES.filter((page) =>
+  ['/method', '/indicators', '/sources', '/diagnostics', '/limits', '/decisions'].includes(page.href),
+)
+
+/**
  * The cross-country views, which is what the row under Countries offers before
  * the reader has picked a country.
  *
@@ -121,33 +130,29 @@ export const COUNTRY_INDEX_PAGES: NavNode[] = [
   { href: completenessHref, label: 'Completeness' },
 ]
 
+/** The Countries menu and footer column: completeness stays a tab. See D208. */
+const COUNTRY_MENU: NavNode[] = COUNTRY_INDEX_PAGES.filter((page) => page.href !== completenessHref)
+
 /**
- * What the project says about itself.
- *
- * The thesis argues and the overview describes, which D75 settled, and both
- * answer the one question a newcomer asks before either: what is this and
- * should I believe it. Two jobs are two pages, never two sections. See D80.
+ * What the benchmark has found: the argument and its test, the posts that
+ * read one result each, and the two-page brief. The answer to the front
+ * page's question lives here, so it is a section and never a page under
+ * About. See D208, which supersedes the About half of D80.
  */
-export const ABOUT_PAGES: NavNode[] = [
-  { href: aboutHref, label: 'Overview', exact: true },
+export const FINDINGS_PAGES: NavNode[] = [
   { href: thesisHref, label: 'Thesis' },
-  { href: briefHref, label: 'Brief' },
   { href: postsHref, label: 'Posts' },
-  { href: pressHref, label: 'Press' },
-  { href: changelogHref, label: 'Changelog', exact: true },
+  { href: briefHref, label: 'Brief' },
 ]
 
-/** Whether a path belongs to the about section. */
-export const isAboutSection = (pathname: string): boolean =>
-  ABOUT_PAGES.some((page) => nodeOwns(page, pathname))
+/** Whether a path belongs to the findings section. */
+export const isFindingsSection = (pathname: string): boolean =>
+  FINDINGS_PAGES.some((page) => nodeOwns(page, pathname))
 
 /**
- * How somebody takes part, in reading order.
- *
- * The project had four ways in and no address for three of them: `/support`
- * and `/contact` were in no navigation at all, reachable only from a sentence
- * at the foot of another page. A section that asks for help has to be findable
- * by a reader who has decided to give it. See D78.
+ * How somebody takes part, in reading order. These pages sit under About,
+ * beside the project's own pages, because both answer "who is behind this
+ * and how do I reach them". See D78 and D208.
  */
 export const PARTICIPATE_PAGES: NavNode[] = [
   { href: supportHref, label: 'Ways to help', exact: true },
@@ -156,9 +161,31 @@ export const PARTICIPATE_PAGES: NavNode[] = [
   { href: contactHref, label: 'Contact' },
 ]
 
-/** Whether a path belongs to the participate section. */
-export const isParticipateSection = (pathname: string): boolean =>
-  PARTICIPATE_PAGES.some((page) => nodeOwns(page, pathname))
+/** The project's own pages, without the ways to take part. */
+const ABOUT_OWN_PAGES: NavNode[] = [
+  { href: aboutHref, label: 'Overview', exact: true },
+  { href: pressHref, label: 'Press' },
+  { href: changelogHref, label: 'Changelog', exact: true },
+]
+
+/** Every page under About, as its tabs list them. */
+export const ABOUT_PAGES: NavNode[] = [
+  ABOUT_OWN_PAGES[0]!,
+  ...PARTICIPATE_PAGES,
+  ...ABOUT_OWN_PAGES.slice(1),
+]
+
+/**
+ * The About menu and footer column. Open gaps is reached from Ways to help,
+ * and the changelog from the footer's version line. See D208.
+ */
+const ABOUT_MENU: NavNode[] = ABOUT_PAGES.filter(
+  (page) => page.href !== gapsHref && page.href !== changelogHref,
+)
+
+/** Whether a path belongs to the about section. */
+export const isAboutSection = (pathname: string): boolean =>
+  ABOUT_PAGES.some((page) => nodeOwns(page, pathname))
 
 /** Whether a path belongs to the method section. */
 export const isMethodSection = (pathname: string): boolean =>
@@ -272,7 +299,7 @@ export const NAV_TREE: NavNode[] = [
     /* Opened from a country page, the resolved row is that one country, which
        is the crumb's job. A menu is opened from anywhere, so it offers the
        readings that hold whatever the path says. See D85. */
-    menuChildren: COUNTRY_INDEX_PAGES,
+    menuChildren: COUNTRY_MENU,
   },
   {
     href: capabilitiesHref,
@@ -282,18 +309,25 @@ export const NAV_TREE: NavNode[] = [
       label: dimensionLabel(dimension),
     })),
   },
-  { href: '/method', label: 'Method', claims: isMethodSection, children: METHOD_PAGES },
   {
-    href: supportHref,
-    label: 'Participate',
-    claims: isParticipateSection,
-    children: PARTICIPATE_PAGES,
+    href: thesisHref,
+    label: 'Findings',
+    claims: isFindingsSection,
+    children: FINDINGS_PAGES,
+  },
+  {
+    href: '/method',
+    label: 'Method',
+    claims: isMethodSection,
+    children: METHOD_PAGES,
+    menuChildren: METHOD_MENU,
   },
   {
     href: aboutHref,
     label: 'About',
     claims: isAboutSection,
     children: ABOUT_PAGES,
+    menuChildren: ABOUT_MENU,
   },
 ]
 
@@ -365,7 +399,9 @@ export const FOOTER_NAV_GROUPS: { label: string; items: NavNode[] }[] = NAV_TREE
 /**
  * The pages a reader lands on, flat.
  *
- * The header shows five sections and opens the rest a level down. A machine
+ * The header shows five sections and opens the rest a level down. The ways to
+ * take part are listed apart by llms.txt and the search palette, so they are
+ * not repeated here. A machine
  * reading `/llms.txt` has no rows to open, so it gets the destinations instead,
  * from the same lists the header walks. See D59 and D80.
  */
@@ -373,5 +409,6 @@ export const READING_PAGES: NavNode[] = [
   { href: '/', label: 'Overview', exact: true },
   ...COUNTRY_INDEX_PAGES,
   { href: capabilitiesHref, label: 'Capabilities' },
-  ...ABOUT_PAGES,
+  ...FINDINGS_PAGES,
+  ...ABOUT_OWN_PAGES,
 ]

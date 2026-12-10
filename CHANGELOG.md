@@ -9,6 +9,25 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.61.0 — 2026-12-10
+
+- **The site tells one story.** The header sections are Countries,
+  Capabilities, Findings, Method and About. Findings holds the thesis, the
+  posts and the brief, so the answer to the front page's question has its
+  own section. The ways to take part sit under About. The Method and About
+  menus and the footer list only the pages a reader starts from; every
+  page is still a tab inside its section.
+- **A shorter front page.** It asks whether a country's capability is more
+  than its wealth, answers from the current release, and opens any country.
+  Then the nine capabilities one at a time, how much of them is income, and
+  one card each for the findings, checking the numbers and taking part. The
+  audience cards, the agendas card, the Brazil network card and the facts
+  strip are gone; their pages stay in the nav.
+- **The hero's answer matches its question.** The old title asked whether
+  wealth is the same as capability and answered "mostly no", while the
+  data says the shared factor tracks income.
+- **Citation dates are ISO 8601** in every language. Decision D208.
+
 ## App 1.60.1 — 2026-12-10
 
 - **A softer dot field.** The dots behind the front page title are about

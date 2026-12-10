@@ -559,12 +559,15 @@ port 3888. That entry starts Next directly and does not use the proxy.
   layer is a reading beside the English one, never a level under its pages, and
   both readings share one crumb joined by a middot, because they are alternatives
   rather than steps. **There are five sections and adding a sixth is a decision,
-  not a page.** A new page joins the
+  not a page.** The sections are Countries, Capabilities, Findings, Method and
+  About, in the order the story reads (D208). A new page joins the
   section that already answers its reader's question: `COUNTRY_INDEX_PAGES`,
-  `METHOD_PAGES`, `PARTICIPATE_PAGES` or `ABOUT_PAGES`, all in the same file.
+  `FINDINGS_PAGES`, `METHOD_PAGES`, `PARTICIPATE_PAGES` (tabs under About) or
+  `ABOUT_PAGES`, all in the same file, and goes in the section's menu only if a
+  reader starts there.
   Countries resolves its row from the path because 135 countries will not fit in
   a control, and before the path names one it offers the cross-country readings
-  instead; Method, Participate, Capabilities and About list theirs. See D80.
+  instead; Capabilities, Findings, Method and About list theirs. See D80 and D208.
   Both bands render above every layout that could
   read a file, so which surfaces a country has comes from a registry and never
   from the filesystem: `hasLocalDestination` and `INSTITUTION_MAPS`, both in
@@ -577,14 +580,14 @@ port 3888. That entry starts Next directly and does not use the proxy.
   benchmark. `ContributionList` renders it, `contributionHref` in `links.ts`
   addresses it, and no entry asks for money, because Envisioning funds the
   project itself (D164). Never write a list of ways to help into a page. Taking part is
-  a section of the nav tree, `PARTICIPATE_PAGES`, holding `/support`, `/gaps`,
-  `/objections` and `/contact`: a page that asks for help and sits in no
+  `PARTICIPATE_PAGES` in the nav tree, holding `/support`, `/gaps`,
+  `/objections` and `/contact` as tabs under About (D208): a page that asks for help and sits in no
   navigation is not published. `/gaps` is a second reading of the indicator
   registry and never a second list of gaps. See D78.
 - **The thesis argues, the about page describes, and neither restates the
   other.** `/thesis` owns the claim and draws how far the data supports it.
   `/about` owns the object: size, date, refusals, known failures and how to
-  argue with it. The front page carries one module per section of the site, each
+  argue with it. The front page tells the story in four parts (D208) and carries one module per section of the site, each
   a sentence, a live number and one link out, and no module reprints a list that
   has a page of its own. Every number in those three pages is computed:
   `readWealthTracking` in `apps/web/src/lib/wealth.ts` is the only place the GDP
@@ -967,7 +970,9 @@ as the reference, and see NOTICE.md before reusing the brand.
   `sectionMenuEntries` in `apps/web/src/lib/nav.ts`, which is the same level of
   the same tree the tab strip reads. Never give a menu its own list: a node
   that owes a menu something different than it owes the walk declares
-  `menuChildren`, and Countries is the only one that does. The panel's top
+  `menuChildren`. Countries, Method and About do: their menus, and so the
+  footer, list the pages a reader starts from, and the rest stay tabs (D208).
+  The panel's top
   offset is padding on the panel and never a margin, or the pointer falls
   through the gap; it closes on pointer-out after a beat, on Escape with focus
   back on the link, and on a route change, and ArrowDown opens it for a

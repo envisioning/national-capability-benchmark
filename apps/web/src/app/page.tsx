@@ -5,7 +5,6 @@ import {
   INDICATORS,
   isDeclaredGap,
   buildIndicatorLanes,
-  buildInstitutionMatrix,
   isScored,
 } from '@ncb/core'
 import { DotField } from '@/components/DotField'
@@ -13,30 +12,11 @@ import { FlagHistogram } from '@/components/FlagHistogram'
 import { DIMENSION_ICON } from '@/components/Icon'
 import { LaneField } from '@/components/LaneField'
 import { CountryJump } from '@/components/views/CountryJump'
-import { AudienceCards, ExampleQuestions } from '@/components/EntryPoints'
+import { ExampleQuestions } from '@/components/EntryPoints'
+import { Card, Empty, FrameNote, Headline, HeroTitle, Section } from '@/components/ui'
+import { MISSING_DATA_HINT, loadDiagnostics, loadIndex, loadPosts } from '@/lib/data'
 import {
-  Card,
-  Empty,
-  FactStrip,
-  FrameNote,
-  Headline,
-  HeroTitle,
-  Section,
-  type Fact,
-} from '@/components/ui'
-import {
-  MISSING_DATA_HINT,
-  loadDiagnostics,
-  loadEvidence,
-  loadIndex,
-  loadInstitutionNetwork,
-  loadPosts,
-} from '@/lib/data'
-import {
-  aboutHref,
-  agendasHref,
-  objectionsHref,
-  postHref,
+  briefHref,
   changelogReleaseHref,
   compareBaseHref,
   countriesHref,
@@ -44,10 +24,11 @@ import {
   decisionsHref,
   diagnosticsHref,
   exploreHref,
-  indicatorsHref,
-  institutionGraphDatasetHref,
   limitsHref,
   methodHref,
+  objectionsHref,
+  postHref,
+  postsHref,
   supportHref,
   thesisHref,
 } from '@/lib/links'
@@ -56,10 +37,20 @@ import { readWealthTracking } from '@/lib/wealth'
 import { readFactorTest } from '@/lib/factor'
 import { readResidualStructure } from '@/lib/residual'
 import { capitalize, countWord } from '@/lib/words'
-import { loadAgenda } from '@/lib/agenda'
-import { groundAudiences, groundQuestions, weekCountry } from '@/lib/entry'
+import { groundQuestions } from '@/lib/entry'
 
 export const dynamic = 'force-dynamic'
+
+/**
+ * The hero's answer to its own question, read from how closely the shared
+ * factor follows income (`FACTOR_INCOME_BANDS`), so the word moves when the
+ * data does. See D208.
+ */
+const HERO_ANSWER: Record<'strong' | 'moderate' | 'weak', string> = {
+  strong: 'So far, mostly no.',
+  moderate: 'So far, partly.',
+  weak: 'So far, yes.',
+}
 
 /**
  * Schema.org Dataset markup, so the benchmark is indexable by dataset search
@@ -94,22 +85,14 @@ function datasetJsonLd(data: { generatedAt: string; version?: string }): string 
  * no second copy of itself, so there is nothing to switch to. A country layer
  * is reached from that country's pages. See D69.
  *
- * The order follows what a reader came for: the question and its current
- * answer, their country, the chart, the income test, then a sentence, a live
- * number and a link for the rest of the site. No section reprints a list that
- * has a page of its own. See D75 and D190.
+ * The page tells the story in four steps: the question and its current
+ * answer with a way into any country, the nine capabilities one at a time,
+ * how much of them is income, then one card each for the findings, the
+ * method and taking part. No section reprints a list that has a page of its
+ * own. See D75, D190 and D208.
  */
 export default async function Page() {
-  /* Brazil is the one country with an institution map, so its wiring is the
-   * one such picture the front page can draw. A second map makes this a list
-   * and a choice. See D113. */
-  const [data, diag, evidence, brazil, posts] = await Promise.all([
-    loadIndex(),
-    loadDiagnostics(),
-    loadEvidence(),
-    loadInstitutionNetwork('BRA'),
-    loadPosts(),
-  ])
+  const [data, diag, posts] = await Promise.all([loadIndex(), loadDiagnostics(), loadPosts()])
   const latestPost = posts[0] ?? null
   if (!data || data.countries.length === 0) return <Empty hint={MISSING_DATA_HINT} />
 
@@ -121,32 +104,12 @@ export default async function Page() {
   const factor = diag ? readFactorTest(diag) : null
   const residual = diag ? readResidualStructure(diag) : null
   const lanes = diag ? buildIndicatorLanes(diag) : null
-  const wiring = brazil.network
-    ? buildInstitutionMatrix(brazil.network.nodes, brazil.network.edges)
-    : null
-  const week = weekCountry(data.countries, diag?.income ?? [])
-  const weekAgenda = week ? await loadAgenda(week.country.iso3) : null
   const questions = groundQuestions(data.countries, diag)
-  const audiences = groundAudiences(data.countries, diag, data.version ?? DATASET_VERSION, weekAgenda)
+  const version = data.version ?? DATASET_VERSION
   const spread = widestSpread(profiles)
   const wired = INDICATORS.filter(isScored).length
   const gaps = INDICATORS.filter(isDeclaredGap).length
 
-  const facts: Fact[] = [
-    {
-      label: 'Dataset',
-      value: data.version ?? DATASET_VERSION,
-      href: changelogReleaseHref(data.version ?? DATASET_VERSION),
-    },
-    { label: 'Countries', value: COUNTRIES.length, href: countriesHref },
-    {
-      label: 'Indicators',
-      value: `${wired} of ${INDICATORS.length}`,
-      href: indicatorsHref,
-      note: `${gaps} declared gaps.`,
-    },
-    { label: 'Generated', value: data.generatedAt.slice(0, 10), href: methodHref },
-  ]
 
   return (
     <>
@@ -160,15 +123,15 @@ export default async function Page() {
       <div className="hero-band full-bleed -mt-12 mb-12 sm:-mt-16">
         <DotField id="hero-dots" />
         <div className="relative m-auto max-w-6xl px-6 py-12 sm:px-12 sm:py-16">
-          <HeroTitle>Is wealth the same as capability?</HeroTitle>
+          <HeroTitle>Is a country&apos;s capability more than its wealth?</HeroTitle>
           <Headline>
-            NCB tests whether a country&apos;s ability to anticipate change, coordinate around it and
-            build what it decides is separate from its income, and whether public data can see it.
+            NCB scores {COUNTRIES.length} countries on nine capabilities from public data. Each
+            release tests whether those scores tell you anything that income does not.
           </Headline>
           {factor?.solution.income ? (
             <p className="-mt-4 mb-8 max-w-3xl text-lg leading-relaxed">
-              So far the data says mostly no. One shared factor carries {factor.sharePct} of the
-              variation across {factor.solution.countries} countries and correlates{' '}
+              {HERO_ANSWER[factor.incomeBand ?? 'weak']} One shared factor carries {factor.sharePct} of the variation
+              across {factor.solution.countries} countries and correlates{' '}
               {Math.abs(factor.solution.income.r).toFixed(2)} with income.{' '}
               <Link href={thesisHref} className="underline underline-offset-4">
                 Read the result
@@ -189,18 +152,8 @@ export default async function Page() {
             </Link>
           </div>
           <ExampleQuestions label="Questions to start from" questions={questions} />
-          {latestPost ? (
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed">
-              <span className="text-xs font-medium text-[var(--muted)]">Latest post</span>{' '}
-              <Link href={postHref(latestPost.slug)} className="underline underline-offset-4">
-                {latestPost.title}
-              </Link>
-            </p>
-          ) : null}
         </div>
       </div>
-
-      <AudienceCards title="Who is this for?" audiences={audiences} />
 
       <Section
         title="One capability at a time"
@@ -255,38 +208,63 @@ export default async function Page() {
         </Section>
       ) : null}
 
+      {/* The page closes on one card per remaining section: what the project
+          has found, how to check it, and how to take part. Each is a sentence,
+          a live number and its links. See D75 and D208. */}
       <div className="mb-16 grid gap-6 md:grid-cols-3">
         <Card>
-          <h2 className="text-xl font-light leading-tight">What each country should work on</h2>
+          <h2 className="text-xl font-light leading-tight">Findings</h2>
           <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
-            The scores turn into three lists: raise, measure first, and keep watching. Beside them
-            sit {evidence.length} documented deliveries, which never move a score.
+            {latestPost ? (
+              <>
+                Latest post:{' '}
+                <Link href={postHref(latestPost.slug)} className="underline underline-offset-4">
+                  {latestPost.title}
+                </Link>
+                .{' '}
+              </>
+            ) : null}
+            The thesis states the claim and how far the data supports it.
           </p>
-          <Link href={agendasHref()} className="mt-4 inline-block text-xs underline underline-offset-4">
-            {COUNTRIES.length} agendas
-          </Link>
-        </Card>
-        {wiring && brazil.network ? (
-          <Card>
-            <h2 className="text-xl font-light leading-tight">How Brazil&apos;s institutions connect</h2>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
-              {wiring.filled} of {wiring.cells.length} system pairs hold a relation, across{' '}
-              {brazil.network.nodes.length} institutions. The map explains a score and is no input
-              to one.
-            </p>
-            <Link
-              href={institutionGraphDatasetHref('BRA')}
-              className="mt-4 inline-block text-xs underline underline-offset-4"
-            >
-              Open the network
+          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <Link href={thesisHref} className="underline underline-offset-4">
+              Thesis
             </Link>
-          </Card>
-        ) : null}
+            <Link href={postsHref} className="underline underline-offset-4">
+              All posts
+            </Link>
+            <Link href={briefHref} className="underline underline-offset-4">
+              Two-page brief
+            </Link>
+          </p>
+        </Card>
         <Card>
-          <h2 className="text-xl font-light leading-tight">Help improve it</h2>
+          <h2 className="text-xl font-light leading-tight">Check the numbers</h2>
           <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
-            {gaps} indicators have no dataset yet. A research prototype from Envisioning, early, with
-            its gaps declared.
+            Dataset{' '}
+            <Link href={changelogReleaseHref(version)} className="underline underline-offset-4">
+              {version}
+            </Link>
+            , generated {data.generatedAt.slice(0, 10)}. {wired} indicators are scored, each with
+            its source and year.
+          </p>
+          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <Link href={methodHref} className="underline underline-offset-4">
+              How a score is built
+            </Link>
+            <Link href={limitsHref} className="underline underline-offset-4">
+              Where the data is wrong
+            </Link>
+            <Link href={decisionsHref} className="underline underline-offset-4">
+              Every decision
+            </Link>
+          </p>
+        </Card>
+        <Card>
+          <h2 className="text-xl font-light leading-tight">Take part</h2>
+          <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
+            {gaps} indicators still have no dataset. If you know of one, or think a score misreads a
+            country, tell us.
           </p>
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">
             <Link href={supportHref} className="underline underline-offset-4">
@@ -295,27 +273,9 @@ export default async function Page() {
             <Link href={objectionsHref} className="underline underline-offset-4">
               Challenge a score
             </Link>
-            <Link href={aboutHref} className="underline underline-offset-4">
-              About
-            </Link>
           </p>
         </Card>
       </div>
-
-      <Section title="Check the numbers">
-        <FactStrip facts={facts} />
-        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs">
-          <Link href={methodHref} className="underline underline-offset-4">
-            How a statistic becomes a score
-          </Link>
-          <Link href={limitsHref} className="underline underline-offset-4">
-            Where the data is wrong
-          </Link>
-          <Link href={decisionsHref} className="underline underline-offset-4">
-            Every decision and what would overturn it
-          </Link>
-        </p>
-      </Section>
     </>
   )
 }
