@@ -54,6 +54,18 @@ export const PairRowSchema = z.object({
   unit: z.string(),
   a: z.object({ value: z.number().nullable(), year: z.number().nullable(), position: z.number() }),
   b: z.object({ value: z.number().nullable(), year: z.number().nullable(), position: z.number() }),
+  /**
+   * What the row's 0 and 100 stand for, in the row's own unit, read from the
+   * same release: the value at each end of the scale, and whether more than
+   * one country sits there, which means the end holds that value or beyond.
+   * Optional because posts written before D212 did not store it. See D212.
+   */
+  ends: z
+    .object({
+      zero: z.object({ value: z.number(), beyond: z.boolean() }),
+      hundred: z.object({ value: z.number(), beyond: z.boolean() }),
+    })
+    .optional(),
 })
 
 /**
@@ -130,6 +142,14 @@ export const PostFile = z.object({
    * as "+53.8" or "54.5%", and the number rule checks it like prose (D198).
    */
   lead: z.object({ figure: z.string(), caption: z.string() }).optional(),
+  /**
+   * What the exception shows the rest of the world: one or two sentences,
+   * drawn from the post's own charts, on what a reader in any country can
+   * take from it. It interprets and never tells the subject what to do.
+   * Optional in the schema so a draft parses; `shapeProblems` requires it on
+   * every published post. See D212.
+   */
+  meaning: z.string().optional(),
   datasetVersion: z.string(),
   /** When the data the post read was generated. */
   dataGeneratedAt: z.string(),

@@ -15,7 +15,7 @@ import type { CountryResult, DelphiRunFile, Dimension, IndicatorAcrossCountries,
 import { buildCapabilityMap, mapIndicatorIds } from '../pipeline/capability-map.js'
 import { explainGap, incomeGaps, widestGaps } from '../pipeline/income-gaps.js'
 import { GAP_FLOOR, capabilityCases, countryCases, countryProfile, nextPost } from '../pipeline/post-plan.js'
-import { buildPair, pickTwin } from '../pipeline/post-pair.js'
+import { buildPair, pickTwin, scaleEnds } from '../pipeline/post-pair.js'
 import { readWealthTracking } from '../pipeline/wealth-reading.js'
 import { round } from '../pipeline/stats.js'
 import type { GapCell } from '../pipeline/income-gaps.js'
@@ -304,7 +304,18 @@ async function postFacts(args: Args): Promise<void> {
     const widest = [...cases].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))[0]
     const twin = widest ? pickTwin(widest) : null
     if (!widest || !twin) return null
-    return buildPair(await mapFor(widest.iso3, widest.dimension), await mapFor(twin.iso3, widest.dimension), diag.income ?? [])
+    const pair = buildPair(await mapFor(widest.iso3, widest.dimension), await mapFor(twin.iso3, widest.dimension), diag.income ?? [])
+    /* Each row carries what its 0 and 100 stand for in this release (D212). */
+    for (const row of pair.rows) {
+      try {
+        const file = await read<IndicatorAcrossCountries>(resolve(INDICATOR_OUT_DIR, `${row.indicatorId}.json`))
+        const ends = scaleEnds(row.indicatorId, file.values)
+        if (ends) row.ends = ends
+      } catch {
+        /* No file for the row: the chart draws it without ends. */
+      }
+    }
+    return pair
   }
   const base = { kind, subject: subject ?? null, date: date ?? null, datasetVersion: index.version, dataGeneratedAt: index.generatedAt }
   if (kind === 'income-gaps') {

@@ -327,6 +327,14 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
             )
         }
       })}
+      {post.meaning ? (
+        /* What the case shows everyone else, last in the reading and before the
+           rows it shares with other posts. See D212. */
+        <section className="mt-16 border-t border-[var(--rule)] pt-6">
+          <h2 className="text-xl font-medium tracking-tight">What it means</h2>
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed">{post.meaning}</p>
+        </section>
+      ) : null}
       <RowEchoes post={post} posts={posts} />
       <section className="mt-16 border-t border-[var(--rule)] pt-6">
         <h2 className="text-xl font-medium tracking-tight">How the gaps are read</h2>

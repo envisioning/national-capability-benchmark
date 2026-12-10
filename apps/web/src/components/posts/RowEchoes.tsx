@@ -13,17 +13,17 @@ import { postHref, postsTagHref } from '@/lib/links'
  * See D200.
  */
 
-const signed = (n: number): string => `${n > 0 ? '+' : ''}${n.toFixed(1)}`
+const signed = (n: number): string => `${n > 0 ? '+' : '−'}${Math.abs(n).toFixed(1)}`
 
 export function RowEchoes({ post, posts }: { post: PostFile; posts: PostFile[] }) {
   const echoes = rowEchoes(post, posts)
   if (echoes.length === 0) return null
   return (
     <section className="mt-16 border-t border-[var(--rule)] pt-6">
-      <h2 className="text-xl font-medium tracking-tight">The same rows in other posts</h2>
+      <h2 className="text-xl font-medium tracking-tight">The same rows decide gaps elsewhere</h2>
       <p className="mt-3 max-w-3xl text-lg leading-relaxed">
-        These rows carry a gap here and carry one for other countries in other posts. A row that keeps coming back is a
-        pattern across countries, not one country&apos;s story.
+        The rows behind this post also carry the gaps in other posts. Each chip is another country, the capability, and
+        the points that row adds or takes away there.
       </p>
       <ul className="mt-6 space-y-6">
         {echoes.map((e) => {
@@ -37,9 +37,9 @@ export function RowEchoes({ post, posts }: { post: PostFile; posts: PostFile[] }
                 </Link>
                 <span className="font-normal text-[var(--muted)]">
                   {' '}
-                  · {down > 0 ? `pulls the score down for ${countWord(down)} other ${down === 1 ? 'country' : 'countries'}` : null}
+                  · {down > 0 ? `lowers the score in ${countWord(down)} other ${down === 1 ? 'post' : 'posts'}` : null}
                   {up > 0 && down > 0 ? ', ' : null}
-                  {up > 0 ? `${down > 0 ? 'lifts it' : 'lifts the score'} for ${countWord(up)} other ${up === 1 ? 'country' : 'countries'}` : null}
+                  {up > 0 ? `${down > 0 ? 'raises it' : 'raises the score'} in ${countWord(up)} other ${up === 1 ? 'post' : 'posts'}` : null}
                 </span>
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
@@ -52,8 +52,9 @@ export function RowEchoes({ post, posts }: { post: PostFile; posts: PostFile[] }
                     >
                       <Flag iso3={x.iso3} />
                       <span>{COUNTRY_NAMES[x.iso3] ?? x.iso3}</span>
+                      <span className="tabular-nums">{signed(x.contribution)}</span>
                       <span className="text-[var(--muted)]">
-                        {dimensionLabel(x.dimension as Dimension)} {signed(x.contribution)}
+                        points on {dimensionLabel(x.dimension as Dimension)}
                       </span>
                     </Link>
                   </li>

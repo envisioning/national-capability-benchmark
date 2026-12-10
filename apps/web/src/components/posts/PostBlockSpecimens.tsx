@@ -37,6 +37,12 @@ const SPECS = {
     reads: "Prose. Every number in it must be one the post stores, or the post fails validation.",
     rule: "Once, at the end, at most 45 words. It says what the charts add up to and never walks their numbers again.",
   },
+  meaning: {
+    name: "What it means",
+    answers: "What does this exception show the rest of the world?",
+    reads: "Prose in the post's `meaning`. Every number in it must be one the post stores.",
+    rule: "Once, after the reading, at most 60 words. It says what any reader can take from the case and never tells the country what to do (D212).",
+  },
   profile: {
     name: "Profile",
     answers: "Where is this country ahead, level or behind, across all nine?",
@@ -148,6 +154,12 @@ export function PostBlockSpecimens({ posts }: { posts: PostFile[] }) {
           {text && text.type === 'text' ? (
             <Specimen spec={SPECS.text}>
               <p className="max-w-3xl text-lg leading-relaxed">{text.text}</p>
+            </Specimen>
+          ) : null}
+          {text && posts.find((p) => p.meaning)?.meaning ? (
+            <Specimen spec={SPECS.meaning}>
+              <h2 className="text-xl font-medium tracking-tight">What it means</h2>
+              <p className="mt-3 max-w-3xl text-lg leading-relaxed">{posts.find((p) => p.meaning)?.meaning}</p>
             </Specimen>
           ) : null}
           {profileBlock && profileBlock.type === 'profile' ? (

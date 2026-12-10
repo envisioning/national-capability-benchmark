@@ -11460,3 +11460,41 @@ starting a click on the link.
 
 **Overturned by.** Readers who try to select a figure on a card to quote it.
 
+## D212 — A post says what its exception means, and its twin chart labels its values
+
+*Recorded 2026-12-10. Amends D130 for posts, D195, D200 and D201.*
+
+**Why.** The owner read the posts and found that they stop at describing
+the gap: nothing says what the exception shows, for the country or for
+anyone else, so a post achieves nothing a reader can use. The owner chose a
+lesson for others over advice to the country. The twin chart drew two dots
+on an unlabelled 0 to 100 line, and the shared-rows section read as a
+puzzle.
+
+**Decision.**
+
+1. **Every post sets `meaning`,** at most 60 words outside the 200 word
+   budget, rendered as "What it means" after the reading. It interprets
+   what the case shows any reader, mostly through the twin: what is
+   possible, or separate, at a given income. It never tells the subject
+   what to do, and `bench validate` fails advice words there
+   (`PRESCRIPTION`). D130's rule holds everywhere else.
+2. **The 20 published posts get a meaning now.** It is new prose, not a
+   change of numbers, so the closed edition (D195) holds; the same goes for
+   the pair rows' `ends` below, read from the same release, 10.2.0.
+3. **The twin chart labels everything.** Each dot prints its value, the
+   subject's above and the twin's below; each end prints what 0 and 100
+   stand for, from `ends` on each pair row (`scaleEnds`), with ≥ or ≤ where
+   more than one country sits at the end. `bench post country` writes
+   `ends` for new posts.
+4. **The shared-rows section is rewritten** as "The same rows decide gaps
+   elsewhere", counting other posts, with chips that read country, points,
+   capability.
+
+**Cost.** The meaning is the first prose in a post that interprets, so it
+is the first a reader can fairly dispute. The advice-word check catches
+grammar, not intent.
+
+**Overturned by.** A meaning that a reader shows the charts do not
+support, or one that reads as advice to the country despite the check.
+

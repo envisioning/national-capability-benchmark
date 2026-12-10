@@ -9,6 +9,20 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.65.0 — 2026-12-10
+
+- **Every post says what it means.** A new section after the reading says
+  what the exception shows the rest of the world, read from the post's own
+  charts and its twin. It never tells the country what to do. All 20
+  published posts carry one; their numbers are unchanged.
+- **The twin chart prints its values.** Each dot carries its value, the
+  subject's above the line and the twin's below, and each end of the line
+  prints what 0 and 100 stand for in the row's unit, with ≥ or ≤ where
+  several countries share an end. The unit sits under the row's name.
+- **Clearer shared rows.** "The same rows decide gaps elsewhere" lists
+  each row with the other posts where it lowers or raises the score, and
+  each chip reads as country, points and capability. Decision D212.
+
 ## App 1.64.0 — 2026-12-10
 
 - **A post card opens on a click anywhere.** The tags still open their own
