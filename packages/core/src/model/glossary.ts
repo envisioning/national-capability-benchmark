@@ -157,7 +157,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     term: 'Completeness',
     group: 'What is missing',
     short: 'How much of the world the benchmark covers, as four shares.',
-    full: 'The world here is every economy the World Bank lists, plus Taiwan, which it does not. Four shares describe how much of it the benchmark covers: scored countries out of all economies, scored countries out of economies of a million people or more, people living in a scored country out of everyone, and capability scores published out of nine per scored country. An economy outside the scored set is eligible if it has a million people or more but too little data to score all nine capabilities. The entry rule leaves out an economy with fewer people.',
+    full: 'The world here is every economy the World Bank lists, plus Taiwan, which it does not. Four shares describe how much of it the benchmark covers: scored countries out of all economies, scored countries out of economies of a million people or more, people living in a scored country out of everyone, and capability scores published out of nine per scored country. An economy outside the scored set is eligible if it has a million people or more but too little data to score all nine capabilities. The entry rule leaves out an economy with fewer people. Beside each scored country the table also counts the indicator rows it carries, of every row the model asks for, scored rows and open gaps together, so no country reaches all of them while gaps stay open.',
     example: 'An economy of two million people with data for seven capabilities is eligible and not scored.',
   },
   {

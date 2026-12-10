@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { buildCompleteness } from '@ncb/core'
 import { CompletenessBars } from '@/components/CompletenessBars'
+import { InfoRing } from '@/components/InfoRing'
 import { CellMark, CompletenessTable } from '@/components/views/CompletenessTable'
 import { DefineLink, Empty, Headline, Meta, PageTitle, Section } from '@/components/ui'
 import { MISSING_DATA_HINT, loadIndex, loadWorld } from '@/lib/data'
@@ -63,8 +64,12 @@ export default async function CompletenessPage() {
             <CellMark cell="floor" /> too few rows to score
           </span>
           <span>Empty: not in the benchmark</span>
+          <span className="inline-flex items-center gap-2">
+            <InfoRing observed={Math.round(c.rowsAsked / 2)} asked={c.rowsAsked} /> data rows held, of the {c.rowsAsked} the
+            model asks for
+          </span>
         </p>
-        <CompletenessTable economies={c.economies} />
+        <CompletenessTable economies={c.economies} rowsAsked={c.rowsAsked} />
       </Section>
 
       {c.missingFromWorld.length > 0 ? (

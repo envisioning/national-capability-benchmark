@@ -9,6 +9,13 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.57.0 — 2026-12-10
+
+- **How much data each economy carries.** The first data column of the
+  completeness table is a ring that fills with the indicator rows a
+  country holds, of every row the model asks for, with the count beside
+  it. Any column still sorts, this one included. Decision D205.
+
 ## App 1.56.1 — 2026-12-10
 
 - **Grouped value counts on the sources page.** The values column of the

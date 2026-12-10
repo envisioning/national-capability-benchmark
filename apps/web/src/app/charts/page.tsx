@@ -14,6 +14,7 @@ import { FlagHistogram } from '@/components/FlagHistogram'
 import { LaneField } from '@/components/LaneField'
 import { WealthTracking } from '@/components/WealthTracking'
 import { CompletenessBars } from '@/components/CompletenessBars'
+import { InfoRing } from '@/components/InfoRing'
 import { FactorHistory } from '@/components/FactorHistory'
 import { NeighbourSparkline } from '@/components/NeighbourSparkline'
 import { DIMENSION_ICON } from '@/components/Icon'
@@ -499,6 +500,31 @@ export default async function ChartsPage() {
                 where="/countries/completeness"
               >
                 <CompletenessBars completeness={completeness} />
+              </Specimen>
+            ) : null}
+            {completeness ? (
+              <Specimen
+                name="InfoRing"
+                encodes="The indicator rows one country carries, of every row the model asks for, as a ring with the count beside it. Drawn for none held, a quarter, the median scored country and the most complete."
+                decision="D205"
+                where="/countries/completeness"
+              >
+                <div className="flex flex-wrap items-center gap-6 text-xs tabular-nums">
+                  {[
+                    null,
+                    Math.round(completeness.rowsAsked / 4),
+                    (() => {
+                      const held = completeness.economies.flatMap((e) => (e.rows === null ? [] : [e.rows])).sort((a, b) => a - b)
+                      return held[Math.floor(held.length / 2)] ?? 0
+                    })(),
+                    Math.max(0, ...completeness.economies.map((e) => e.rows ?? 0)),
+                  ].map((rows, i) => (
+                    <span key={i} className="inline-flex items-center gap-2">
+                      <InfoRing observed={rows} asked={completeness.rowsAsked} />
+                      {rows === null ? 'none held' : `${rows} of ${completeness.rowsAsked} rows`}
+                    </span>
+                  ))}
+                </div>
               </Specimen>
             ) : null}
             {factorHistory && factorHistory.releases.length > 0 ? (
