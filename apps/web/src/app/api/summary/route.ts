@@ -1,0 +1,68 @@
+import { NextResponse } from 'next/server'
+import {
+  APP_VERSION,
+  DIMENSIONS,
+  DIMENSION_LABELS,
+  DIMENSION_QUESTIONS,
+  INDICATORS,
+  factorIncomeBand,
+  headlineFactor,
+  isScored,
+  readResidualStructure,
+} from '@ncb/core'
+import { loadDiagnostics, loadIndex } from '@/lib/data'
+
+/**
+ * The benchmark in one small document, for pages outside this site that
+ * describe it (envisioning.com/capability/national first).
+ *
+ * Those pages used to copy the country count, the source list and the
+ * dimension questions by hand, and the copies went stale within weeks. This
+ * route is what they read instead. Every field is computed from the release
+ * files, and the two claim sentences are the same ones /thesis prints, so a
+ * page that quotes them cannot keep a verdict the data has dropped.
+ */
+export async function GET() {
+  const [index, diag] = await Promise.all([loadIndex(), loadDiagnostics()])
+  if (!index) return NextResponse.json({ error: 'no scored output' }, { status: 404 })
+
+  const publishers = [
+    ...new Set(INDICATORS.filter(isScored).map((def) => def.source.publisher)),
+  ].sort((a, b) => a.localeCompare(b))
+
+  const factor = diag?.factorStructure ? headlineFactor(diag.factorStructure) : null
+  const residual = diag ? readResidualStructure(diag) : null
+  const band = factorIncomeBand(factor?.solution.income?.r ?? null)
+
+  return NextResponse.json(
+    {
+      datasetVersion: index.version ?? null,
+      appVersion: APP_VERSION,
+      generatedAt: index.generatedAt,
+      countries: index.countries.length,
+      dimensions: DIMENSIONS.map((id) => ({
+        id,
+        label: DIMENSION_LABELS[id],
+        question: DIMENSION_QUESTIONS[id],
+      })),
+      indicators: {
+        scored: INDICATORS.filter(isScored).length,
+        registered: INDICATORS.length,
+      },
+      publishers,
+      claim: {
+        /** Strong claim: capability is separate from wealth. From the shared factor (D137). */
+        strong:
+          band === 'strong' ? 'fails' : band === 'moderate' ? 'partly' : band === 'weak' ? 'holds' : null,
+        /** Weaker claim: same income, different shapes. The D138 reading. */
+        weak: residual?.rs.weakClaim ?? null,
+        strongSentence: residual?.strongClaimSentence ?? null,
+        weakSentence: residual?.weakClaimSentence ?? null,
+        countries: factor?.solution.countries ?? null,
+        sharedFactorShare: factor?.solution.firstFactorShare ?? null,
+        incomeR: factor?.solution.income?.r ?? null,
+      },
+    },
+    { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400' } },
+  )
+}

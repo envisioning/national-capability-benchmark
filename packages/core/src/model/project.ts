@@ -9,6 +9,18 @@
 export const REPO_URL = 'https://github.com/envisioning/national-capability-benchmark'
 
 /**
+ * The research program this benchmark belongs to, on envisioning.com. The
+ * program page is the parent of this benchmark, its organizational sibling
+ * and Hindsight; the about page links up to it.
+ */
+export const PROGRAM_URLS = {
+  program: 'https://www.envisioning.com/capability',
+  national: 'https://www.envisioning.com/capability/national',
+  organizations: 'https://www.envisioning.com/capability/organizations',
+  hindsight: 'https://www.envisioning.com/hindsight',
+} as const
+
+/**
  * Where the viewer is published. A rendered document that leaves the site,
  * such as the brief, links its pages from here; the viewer reads it through
  * `siteOrigin` in `apps/web/src/lib/links.ts`, which an environment variable
