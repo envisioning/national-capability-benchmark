@@ -35,8 +35,8 @@ const BUBBLE_MIN = 2.5
 const BUBBLE_MAX = 10
 /* Atmosphere, not texture. The centre is the brighter of the two and carries
    the motif; the bubble is barely there. */
-const AMBIENT_ALPHA = 0.05
-const CENTRE_ALPHA = 0.22
+const AMBIENT_ALPHA = 0.03
+const CENTRE_ALPHA = 0.12
 /* The parent's PHASE_STEP and BREATHE_CYCLE_MS: the phase each step along a
    diagonal advances by, and how long one breath takes. */
 const PHASE_STEP = 0.55

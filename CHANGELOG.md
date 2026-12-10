@@ -9,6 +9,11 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.60.1 — 2026-12-10
+
+- **A softer dot field.** The dots behind the front page title are about
+  half as bright, so the motif sits back against the band.
+
 ## App 1.60.0 — 2026-12-10
 
 - **Quieter bars.** A filled bar is drawn at 70% ink, so a full white or
