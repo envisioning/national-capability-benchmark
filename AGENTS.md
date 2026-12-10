@@ -954,8 +954,8 @@ as the reference, and see NOTICE.md before reusing the brand.
   reader allows motion and the band is on screen; the server and a
   reduced-motion reader get one still SVG frame, and the canvas's first frame
   is that frame, because both read `phaseAt`. Change the geometry in one place
-  and both drawings follow. The alphas are not the parent's: ambient 0.05 and
-  centre 0.22, because on the hero band the parent's opaque centre is a white
+  and both drawings follow. The alphas are not the parent's: ambient 0.03 and
+  centre 0.12, because on the hero band the parent's opaque centre is a white
   pinprick every 36px. Atmosphere is felt, not seen: if you can count the dots
   before you have read the sentence over them, they are too loud. It is
   atmosphere and never data. Every distribution on this site is a `FlagField`,
