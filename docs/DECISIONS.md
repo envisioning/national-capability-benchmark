@@ -11415,3 +11415,27 @@ exceptions were written last.
 **Overturned by.** A factor reading where income explains little, which
 makes the exceptions the rule and the sentence wrong.
 
+## D210 — A post card's gaps share one zero line
+
+*Recorded 2026-12-10. Supersedes the drawing D199 gave `GapGlyph`.*
+
+**Why.** D199 drew each gap on the 0 to 100 scale, from the peers' median
+to the country's score. Every row then started at a different place, so
+three bars on one card had three baselines. The owner found it confusing
+and the bars "unhinged", now that the cards lead the front page (D209).
+
+**Decision.**
+
+1. **One centre line per row, at a gap of zero.** The bar runs from it to
+   the gap: right and filled above the peers, left and open below.
+2. **One scale on every card,** plus or minus `GLYPH_GAP_HALF` points, so
+   a bar's length compares across posts.
+3. **The absolutes print under the label:** the country's score against
+   its peers' median, so the reader keeps where on 0 to 100 the gap sits.
+
+**Cost.** The card no longer shows where on the scale the gap sits except
+in the small text. A gap wider than `GLYPH_GAP_HALF` reaches the edge.
+
+**Overturned by.** A published gap wider than the half, or readers reading
+the centre line as a score of 50.
+
