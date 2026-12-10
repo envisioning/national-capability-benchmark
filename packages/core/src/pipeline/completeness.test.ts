@@ -44,6 +44,8 @@ test('each economy gets one status from the frame, its scores and its population
   const status = Object.fromEntries(c.economies.map((e) => [e.iso3, e.status]))
   assert.deepEqual(status, { BRA: 'complete', VEN: 'partial', GAB: 'eligible', ABW: 'small', TWN: 'unlisted' })
   assert.equal(c.economies.find((e) => e.iso3 === 'VEN')?.scores, 3)
+  assert.deepEqual(c.economies.find((e) => e.iso3 === 'VEN')?.cells.slice(0, 4), ['scored', 'scored', 'scored', 'floor'])
+  assert.ok(c.economies.find((e) => e.iso3 === 'GAB')?.cells.every((cell) => cell === null))
   assert.equal(c.economies.find((e) => e.iso3 === 'BRA')?.name, 'Brazil', 'the registry name wins')
 })
 

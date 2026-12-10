@@ -25,7 +25,7 @@ import { Icon, TIER_ICON } from '@/components/Icon'
 import { RecencyTick } from '@/components/RecencyTick'
 import { loadIndicatorCoverage } from '@/lib/data'
 import { capabilityHref, indicatorHref, indicatorsHref, limitsHref, publisherSlug } from '@/lib/links'
-import { capitalize, countWord } from '@/lib/words'
+import { capitalize, countWord, formatCount } from '@/lib/words'
 
 export const metadata: Metadata = {
   title: 'Sources, NCB',
@@ -193,7 +193,7 @@ export default async function SourcesPage() {
                         </span>
                       ))}
                     </Td>
-                    <Td align="right">{p.total}</Td>
+                    <Td align="right">{formatCount(p.total)}</Td>
                     <Td dim>{routeSummary(p.routes)}</Td>
                     <Td align="right">{values || ''}</Td>
                     <Td>

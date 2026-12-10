@@ -1,4 +1,4 @@
-import { LEXICONS, countWord, mergeOverride, ptCountWord } from '@ncb/core'
+import { LEXICONS, countWord, formatCount, mergeOverride, ptCountWord } from '@ncb/core'
 import type { Lang } from '@ncb/core'
 import type { FlagFieldWords } from '@/components/FlagField'
 import type { ConditionListWords } from '@/components/views/ConditionList'
@@ -112,7 +112,7 @@ export const PT_HISTORY_WORDS: HistoryChartWords = {
 
 /* A count as prose, spelled out to nine: defined in core so the bench's
  * documents and the pages spell a count the same way. */
-export { countWord, ptCountWord }
+export { countWord, formatCount, ptCountWord }
 
 /** The same word at the start of a sentence. */
 export const capitalize = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)

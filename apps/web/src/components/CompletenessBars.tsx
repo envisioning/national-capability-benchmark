@@ -1,4 +1,5 @@
 import type { Completeness, Share } from '@ncb/core'
+import { formatCount } from '@ncb/core'
 import { Bar, BarRow, BarRows, ChartFrame, Track } from '@/components/chart/Kit'
 
 /**
@@ -18,7 +19,7 @@ export function CompletenessBars({ completeness: c }: { completeness: Completene
     { label: 'People', detail: `${billions(c.population.covered)} of ${billions(c.population.total)}`, share: c.population },
     { label: 'Economies of a million or more', detail: `${c.eligible.covered} of ${c.eligible.total}`, share: c.eligible },
     { label: 'Every economy', detail: `${c.countries.covered} of ${c.countries.total}`, share: c.countries },
-    { label: 'Capability scores', detail: `${c.scores.covered} of ${c.scores.total}, nine per scored country`, share: c.scores },
+    { label: 'Capability scores', detail: `${formatCount(c.scores.covered)} of ${formatCount(c.scores.total)}, nine per scored country`, share: c.scores },
   ]
   return (
     <ChartFrame
