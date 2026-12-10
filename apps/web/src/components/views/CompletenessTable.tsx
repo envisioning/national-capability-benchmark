@@ -6,6 +6,7 @@ import type { CellStatus, EconomyCoverage } from '@ncb/core'
 import { DataTable, type Column } from '@/components/DataTable'
 import { DIMENSION_ICON, Icon } from '@/components/Icon'
 import { CHART_STROKE } from '@/components/chartTokens'
+import { InfoRing } from '@/components/InfoRing'
 import { Flag } from '@/components/ui'
 import { dimensionLabel } from '@/lib/labels'
 import { countryProfileHref } from '@/lib/links'
@@ -48,7 +49,7 @@ export function CellMark({ cell }: { cell: CellStatus | null }) {
   )
 }
 
-export function CompletenessTable({ economies }: { economies: EconomyCoverage[] }) {
+export function CompletenessTable({ economies, rowsAsked }: { economies: EconomyCoverage[]; rowsAsked: number }) {
   const columns: Array<Column<EconomyCoverage>> = [
     {
       key: 'country',
@@ -69,6 +70,19 @@ export function CompletenessTable({ economies }: { economies: EconomyCoverage[] 
           <span className="text-[var(--muted)]">{label}</span>
         )
       },
+    },
+    {
+      key: 'rows',
+      label: 'Data',
+      sort: (e) => e.rows,
+      render: (e) => (
+        <span className="inline-flex items-center gap-2 whitespace-nowrap tabular-nums">
+          <InfoRing observed={e.rows} asked={rowsAsked} />
+          <span className={e.rows === null ? 'text-[var(--muted)]' : ''}>
+            {e.rows === null ? 'none held' : `${e.rows} of ${rowsAsked} rows`}
+          </span>
+        </span>
+      ),
     },
     ...DIMENSIONS.map((d, i) => {
       const label = dimensionLabel(d)

@@ -1,5 +1,6 @@
 import { COUNTRIES } from '../model/countries.js'
 import { DIMENSIONS } from '../model/dimensions.js'
+import { INDICATORS, countedForCoverage } from '../model/indicators.js'
 import { FRAME_MIN_POPULATION } from '../model/world.js'
 import type { WorldEconomy, WorldFile } from '../model/world.js'
 
@@ -37,6 +38,11 @@ export type EconomyCoverage = {
    * frame, too few rows to publish a score) or null outside the frame.
    */
   cells: (CellStatus | null)[]
+  /**
+   * Indicator rows observed across the nine capabilities, of `rowsAsked`.
+   * Null outside the frame, where the project holds no observations.
+   */
+  rows: number | null
 }
 
 export type CellStatus = 'scored' | 'floor'
@@ -64,6 +70,11 @@ export type Completeness = {
   population: Share
   /** Published capability scores over nine per frame economy. */
   scores: Share
+  /**
+   * Indicator rows the model asks of every country: the coverage denominator
+   * the scorer uses, scored rows and declared gaps, summed over the nine.
+   */
+  rowsAsked: number
   /** Frame countries the world file does not list. A non-empty list is a fault to fix. */
   missingFromWorld: string[]
 }
@@ -71,7 +82,7 @@ export type Completeness = {
 /** The minimum the builder needs from a scored country: its code and which capabilities publish. */
 export type ScoredCountry = {
   iso3: string
-  dimensions: Partial<Record<string, { score: number | null } | undefined>>
+  dimensions: Partial<Record<string, { score: number | null; observedIndicators?: number } | undefined>>
 }
 
 const share = (covered: number, total: number): Share => ({
@@ -98,6 +109,9 @@ export function buildCompleteness(
     ]),
   )
   const floorRow: CellStatus[] = DIMENSIONS.map(() => 'floor')
+  const rowsOf = new Map(
+    scored.map((c) => [c.iso3, DIMENSIONS.reduce((sum, d) => sum + (c.dimensions[d]?.observedIndicators ?? 0), 0)]),
+  )
 
   const statusOf = (e: WorldEconomy, inFrame: boolean, scores: number): CoverageStatus => {
     if (inFrame) return scores === DIMENSIONS.length ? 'complete' : 'partial'
@@ -120,6 +134,7 @@ export function buildCompleteness(
       inFrame,
       scores,
       cells,
+      rows: inFrame ? (rowsOf.get(e.iso3) ?? 0) : null,
     }
   })
 
@@ -161,6 +176,7 @@ export function buildCompleteness(
       inFrame.reduce((sum, e) => sum + (e.scores ?? 0), 0),
       inFrame.length * DIMENSIONS.length,
     ),
+    rowsAsked: countedForCoverage(INDICATORS).length,
     missingFromWorld,
   }
 }

@@ -11249,3 +11249,38 @@ stay the place for that count.
 **Overturned by.** A frame rule that admits economies the World Bank does
 not list, which would make `OUTSIDE_WORLD_BANK` the larger part of the
 world; or an owner call to count against the UN membership instead.
+
+## D205 — Each economy carries a ring of the rows it holds
+
+*Recorded 2026-12-10. Builds on D114, D204.*
+
+**Why.** The completeness table (D204) says which capabilities publish a
+score for each economy. Two countries with nine scores each can rest on 18
+rows or on 31. The owner asked for a glyph in the first data column that
+shows how much information each country carries.
+
+**Decision.**
+
+1. **`InfoRing`** in `apps/web/src/components/InfoRing.tsx` draws the
+   indicator rows one country holds as an arc over a ring. The ring is
+   every row the model asks of a country: `countedForCoverage` over the
+   whole registry, scored rows and declared gaps, the same denominator the
+   scorer's coverage uses (53 at 10.2.0, of which 31 scored). The arc is
+   the sum of `observedIndicators` over the nine capabilities.
+2. **The count prints beside it** ("27 of 53 rows"), so the ring is a
+   second encoding. An economy outside the frame draws the empty ring and
+   "none held".
+3. **D114 still holds for one capability.** D114 refuses a meter for a
+   capability's coverage because seven rows do not make a percentage. A
+   total over about fifty rows does carry that resolution, and the count
+   beside it keeps the reader on rows, not on a percentage.
+4. **Gaps stay in the denominator**, so no country fills the ring while a
+   gap is open. That is the point: the ring shows what the benchmark asks
+   for, not what it has managed to fetch.
+
+**Cost.** A ring that never fills can read as failure for every country.
+The legend and the count say what it measures.
+
+**Overturned by.** A reader test where the ring is read as a score or a
+ranking; then the count alone, with the ticks of `CoverageMark` per
+capability, replaces it.

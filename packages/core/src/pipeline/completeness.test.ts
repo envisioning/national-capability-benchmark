@@ -32,7 +32,7 @@ const world: WorldFile = {
   ],
 }
 
-const all = Object.fromEntries(DIMENSIONS.map((d) => [d, { score: 50 }]))
+const all = Object.fromEntries(DIMENSIONS.map((d) => [d, { score: 50, observedIndicators: 3 }]))
 const three = Object.fromEntries(DIMENSIONS.map((d, i) => [d, { score: i < 3 ? 50 : null }]))
 const frame = [
   { iso3: 'BRA', name: 'Brazil' },
@@ -47,6 +47,9 @@ test('each economy gets one status from the frame, its scores and its population
   assert.deepEqual(c.economies.find((e) => e.iso3 === 'VEN')?.cells.slice(0, 4), ['scored', 'scored', 'scored', 'floor'])
   assert.ok(c.economies.find((e) => e.iso3 === 'GAB')?.cells.every((cell) => cell === null))
   assert.equal(c.economies.find((e) => e.iso3 === 'BRA')?.name, 'Brazil', 'the registry name wins')
+  assert.equal(c.economies.find((e) => e.iso3 === 'BRA')?.rows, 3 * DIMENSIONS.length)
+  assert.equal(c.economies.find((e) => e.iso3 === 'GAB')?.rows, null)
+  assert.ok(c.rowsAsked >= 3 * DIMENSIONS.length, 'the denominator holds every scored row and gap')
 })
 
 test('the shares count the same economies the statuses do', () => {
