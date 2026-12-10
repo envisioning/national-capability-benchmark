@@ -9,6 +9,15 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.58.0 — 2026-12-10
+
+- **Two measures, kept apart.** Each country's ring now counts the rows it
+  holds out of the rows the benchmark can measure today, so a country
+  with nothing left to fetch shows a full ring. How much the benchmark can
+  measure at all, scored rows out of every row it asks for, is one bar
+  beside the other completeness shares and a field in `/api/summary`.
+  Confidence is unchanged. Decision D206.
+
 ## App 1.57.0 — 2026-12-10
 
 - **How much data each economy carries.** The first data column of the

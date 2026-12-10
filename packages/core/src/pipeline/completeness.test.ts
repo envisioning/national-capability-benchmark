@@ -50,6 +50,8 @@ test('each economy gets one status from the frame, its scores and its population
   assert.equal(c.economies.find((e) => e.iso3 === 'BRA')?.rows, 3 * DIMENSIONS.length)
   assert.equal(c.economies.find((e) => e.iso3 === 'GAB')?.rows, null)
   assert.ok(c.rowsAsked >= 3 * DIMENSIONS.length, 'the denominator holds every scored row and gap')
+  assert.ok(c.rowsScored <= c.rowsAsked)
+  assert.deepEqual(c.measurable, { covered: c.rowsScored, total: c.rowsAsked, share: c.rowsScored / c.rowsAsked })
 })
 
 test('the shares count the same economies the statuses do', () => {
