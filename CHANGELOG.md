@@ -9,6 +9,12 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.64.0 — 2026-12-10
+
+- **A post card opens on a click anywhere.** The tags still open their own
+  filters. The line that says what the big number means now sits above
+  it. Decision D211.
+
 ## App 1.63.0 — 2026-12-10
 
 - **Post card gaps read from one line.** Every bar on a post card starts at
