@@ -11387,3 +11387,31 @@ coarse as those bands.
 indicator map, the glossary) losing most of its entry traffic, or readers
 asking who the benchmark is for.
 
+## D209 — The front page leads with the exceptions
+
+*Recorded 2026-12-10. Amends D208 point 3.*
+
+**Why.** The shared factor follows income, so what the benchmark adds to an
+income table is the countries that break from it. The country posts are
+those exceptions, one each, explained. D208 left them as one link in a card
+at the foot of the front page. The owner pointed out that the exceptions
+are what makes the benchmark useful.
+
+**Decision.**
+
+1. **The exceptions follow the answer.** Directly under the hero, the front
+   page shows the `EXCEPTION_POSTS` newest posts of kind `country` through
+   `PostCard`, with a link to every post. The order is now: answer,
+   exceptions, one capability at a time, the income test, the three cards.
+2. **The hero names them.** After the factor sentence it says what is left
+   are the exceptions, countries far above or below their income peers on
+   one capability.
+3. The Findings card stops repeating the latest post.
+
+**Cost.** The newest posts are the ones shown, not the widest gaps: the
+post plan (`nextPost`) decides the order, so the front page shows whichever
+exceptions were written last.
+
+**Overturned by.** A factor reading where income explains little, which
+makes the exceptions the rule and the sentence wrong.
+
