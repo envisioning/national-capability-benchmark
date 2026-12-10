@@ -195,7 +195,7 @@ export default async function SourcesPage() {
                     </Td>
                     <Td align="right">{formatCount(p.total)}</Td>
                     <Td dim>{routeSummary(p.routes)}</Td>
-                    <Td align="right">{values || ''}</Td>
+                    <Td align="right">{values ? formatCount(values) : ''}</Td>
                     <Td>
                       {latestYear === null ? (
                         ''
