@@ -11498,3 +11498,37 @@ grammar, not intent.
 **Overturned by.** A meaning that a reader shows the charts do not
 support, or one that reads as advice to the country despite the check.
 
+## D213 — Posts are findings, and a finding links both ways
+
+*Recorded 2026-12-10. Amends D195, D200 and D208.*
+
+**Why.** The owner found few links into a finding and none from a finding
+back to the list, and the nav said Findings while the address said posts.
+The Ireland finding named the United Arab Emirates as its twin under a
+heading that said "about the same income", with no reason given, although
+Ireland earns about twice as much: the richest country's nearest peers are
+all well below it.
+
+**Decision.**
+
+1. **The address is `/findings`.** `postsHref` moves, and `/posts` and
+   every path under it redirect there with a 301. The code keeps the word
+   post for the file and the schema (`data/posts`, `PostFile`): only what a
+   reader sees changes.
+2. **The Findings section opens on the list.** `FINDINGS_PAGES` leads with
+   "All findings", which owns every finding page, then the thesis and the
+   brief.
+3. **A finding links both ways.** The dateline links to the list; the foot
+   carries `MoreFindings`, two cards, those sharing a country or capability
+   first. The country page and the capability page carry `FindingsAbout`,
+   the findings tagged with them.
+4. **The twin states its rule.** The pair heading says "income peers", and
+   a line under it says the twin is the one of the `MAP_PEER_COUNT`
+   countries nearest in income furthest away on the capability, with both
+   incomes.
+
+**Cost.** Old links to `/posts` take one redirect.
+
+**Overturned by.** Readers who search for the word post and do not find
+the list.
+

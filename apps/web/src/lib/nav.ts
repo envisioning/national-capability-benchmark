@@ -134,14 +134,15 @@ export const COUNTRY_INDEX_PAGES: NavNode[] = [
 const COUNTRY_MENU: NavNode[] = COUNTRY_INDEX_PAGES.filter((page) => page.href !== completenessHref)
 
 /**
- * What the benchmark has found: the argument and its test, the posts that
- * read one result each, and the two-page brief. The answer to the front
+ * What the benchmark has found: one finding per exception, the argument and
+ * its test, and the two-page brief. A finding's own page sits under the list's
+ * address, so the list owns it (D213). The answer to the front
  * page's question lives here, so it is a section and never a page under
  * About. See D208, which supersedes the About half of D80.
  */
 export const FINDINGS_PAGES: NavNode[] = [
+  { href: postsHref, label: 'All findings' },
   { href: thesisHref, label: 'Thesis' },
-  { href: postsHref, label: 'Posts' },
   { href: briefHref, label: 'Brief' },
 ]
 
@@ -310,7 +311,7 @@ export const NAV_TREE: NavNode[] = [
     })),
   },
   {
-    href: thesisHref,
+    href: postsHref,
     label: 'Findings',
     claims: isFindingsSection,
     children: FINDINGS_PAGES,

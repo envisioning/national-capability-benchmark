@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { COUNTRY_NAMES, EN, indicatorName } from '@ncb/core'
+import { COUNTRY_NAMES, EN, MAP_PEER_COUNT, countWord, indicatorName } from '@ncb/core'
 import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
 import { Card, CountryLabel, Headline, PageTitle, Score, Confidence, ConfidenceText } from '@/components/ui'
 import { GapGlyph } from '@/components/posts/GapGlyph'
@@ -54,8 +54,12 @@ function Dateline({ post, link = true }: { post: PostFile; link?: boolean }) {
       {link ? (
         <>
           {' · '}
+          <Link href={postsTagHref({})} className="underline underline-offset-2">
+            All findings
+          </Link>
+          {' · '}
           <Link href={decisionHref('D195')} className="underline underline-offset-2">
-            How posts are made
+            How findings are made
           </Link>
         </>
       ) : null}
@@ -130,25 +134,95 @@ export function PostCard({ post }: { post: PostFile }) {
   )
 }
 
+/** How many other findings close a finding's page. */
+const MORE_FINDINGS = 2
+
+/**
+ * The newest other findings, as cards, so a finding's page always leads to
+ * the next one and to the list. Those that share a country or a capability
+ * with this one come first. See D213.
+ */
+export function MoreFindings({ post, posts }: { post: PostFile; posts: PostFile[] }) {
+  const shares = (p: PostFile) =>
+    p.tags.countries.some((c) => post.tags.countries.includes(c)) ||
+    p.tags.dimensions.some((d) => post.tags.dimensions.includes(d))
+  const others = posts.filter((p) => p.slug !== post.slug)
+  const more = [...others.filter(shares), ...others.filter((p) => !shares(p))].slice(0, MORE_FINDINGS)
+  if (more.length === 0) return null
+  return (
+    <section className="mt-16 border-t border-[var(--rule)] pt-6">
+      <h2 className="text-xl font-medium tracking-tight">More findings</h2>
+      <ul className="mt-6 grid gap-6 md:grid-cols-2">
+        {more.map((p) => (
+          <li key={p.slug}>
+            <PostCard post={p} />
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-xs">
+        <Link href={postsTagHref({})} className="underline underline-offset-4">
+          All findings
+        </Link>
+      </p>
+    </section>
+  )
+}
+
+/**
+ * Findings that carry one tag, as cards, for the page about that country or
+ * capability. Nothing renders when none does. See D213.
+ */
+export function FindingsAbout({
+  posts,
+  tag,
+  title,
+}: {
+  posts: PostFile[]
+  tag: { country?: string; dimension?: Dimension }
+  title: string
+}) {
+  const shown = filterPosts(posts, tag)
+  if (shown.length === 0) return null
+  return (
+    <section className="mt-16">
+      <h2 className="text-2xl font-light leading-tight sm:text-3xl">{title}</h2>
+      <ul className="mt-6 grid gap-6 md:grid-cols-2">
+        {shown.slice(0, 4).map((p) => (
+          <li key={p.slug}>
+            <PostCard post={p} />
+          </li>
+        ))}
+      </ul>
+      {shown.length > 4 ? (
+        <p className="mt-6 text-xs">
+          <Link href={postsTagHref(tag)} className="underline underline-offset-4">
+            All {shown.length} findings
+          </Link>
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
 export function PostList({ posts, filter }: { posts: PostFile[]; filter: PostFilter }) {
   const label = filterLabel(filter)
   const shown = filterPosts(posts, filter)
   return (
     <div>
-      <PageTitle>{label ? `Posts about ${label}` : 'Posts'}</PageTitle>
+      <PageTitle>{label ? `Findings about ${label}` : 'Findings'}</PageTitle>
       <Headline>
-        Each post answers one question with the data, and says which numbers make the answer.
+        Each finding is one country or capability that breaks from income, the numbers behind it, and what it shows everyone else.
         {label ? (
           <>
             {' '}
             <Link href={postsTagHref({})} className="underline underline-offset-4">
-              See every post
+              See every finding
             </Link>
           </>
         ) : null}
       </Headline>
       {shown.length === 0 ? (
-        <p className="text-lg text-[var(--muted)]">No post carries this tag yet.</p>
+        <p className="text-lg text-[var(--muted)]">No finding carries this tag yet.</p>
       ) : (
         <ul className="grid gap-6 md:grid-cols-2">
           {shown.map((post) => (
@@ -165,13 +239,22 @@ export function PostList({ posts, filter }: { posts: PostFile[]; filter: PostFil
 const signed = (n: number): string => `${n > 0 ? '+' : ''}${n.toFixed(1)}`
 
 /** The twin: the subject beside the income peer furthest from it on one capability, and why (D200). */
+const perHead = (v: number): string => `$${Math.round(v).toLocaleString('en-US')}`
+
 export function PairBlock({ pair, why }: { pair: Pair; why: string }) {
   return (
     <section className="mb-14 border-t border-[var(--rule)] pt-6">
       <h3 className="text-xl font-medium tracking-tight">
-        {countryName(pair.a.iso3)} and {countryName(pair.b.iso3)}: about the same income, far apart on{' '}
+        {countryName(pair.a.iso3)} and {countryName(pair.b.iso3)}: income peers, far apart on{' '}
         {dimensionLabel(pair.dimension).toLowerCase()}
       </h3>
+      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-[var(--muted)]">
+        Why these two: of the {countWord(MAP_PEER_COUNT)} countries nearest {countryName(pair.a.iso3)} in income per person,{' '}
+        {countryName(pair.b.iso3)} is the one furthest from it on {dimensionLabel(pair.dimension)}.
+        {pair.a.gdpPerCapita !== null && pair.b.gdpPerCapita !== null
+          ? ` ${countryName(pair.a.iso3)} earns ${perHead(pair.a.gdpPerCapita)} a head, ${countryName(pair.b.iso3)} ${perHead(pair.b.gdpPerCapita)}.`
+          : null}
+      </p>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed">{why}</p>
       <div className="mt-8">
         <PairRows pair={pair} />
@@ -336,6 +419,7 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
         </section>
       ) : null}
       <RowEchoes post={post} posts={posts} />
+      <MoreFindings post={post} posts={posts} />
       <section className="mt-16 border-t border-[var(--rule)] pt-6">
         <h2 className="text-xl font-medium tracking-tight">How the gaps are read</h2>
         <p className="mt-3 max-w-3xl text-lg leading-relaxed">

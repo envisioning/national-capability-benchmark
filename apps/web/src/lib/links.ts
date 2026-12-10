@@ -248,7 +248,7 @@ export const thesisHref = '/thesis'
 export const briefHref = '/brief'
 
 /** The posts: dated explainers, newest first. See D195. */
-export const postsHref = '/posts'
+export const postsHref = '/findings'
 
 /** Every block a post is drawn from, shown with real data. See D197. */
 export const postBlocksHref = `${postsHref}/blocks`

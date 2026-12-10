@@ -66,7 +66,7 @@ will not read a table. Every number in a post comes from the data. See D195.
    values. Say what separates them; never say what the subject should do
    (D200).
 3. Tags: every country, capability and the two leading driver rows of each
-   case. The tags make `/posts?country=VNM` and the other filters work.
+   case. The tags make `/findings?country=VNM` and the other filters work.
 4. `pnpm bench validate`, then `pnpm typecheck`.
 5. Commit with the post's title in the message. The post goes live on the next
    deploy of `main`.
@@ -74,7 +74,7 @@ will not read a table. Every number in a post comes from the data. See D195.
 ## Blocks
 
 A post is drawn from a fixed set of blocks, each answering one question a
-reader asks. `/posts/blocks` draws every one from a published post and is the
+reader asks. `/findings/blocks` draws every one from a published post and is the
 reference: a block that is not on that page is not part of the set (D197).
 
 | Block | Answers | Drawn by |
@@ -89,12 +89,12 @@ reference: a block that is not on that page is not part of the set (D197).
 | Waterfall | Why is the gap there? | `GapWaterfall` |
 | Twin | If not income, then what? | `PairBlock` and `PairRows`, once in a country post; each dot and each end of the line prints its value (D212) |
 | Same rows elsewhere | Is this one country's story, or a pattern? | `RowEchoes`, at the foot of every post, drawn from published posts |
-| Post card | Which post do I want to read? | `PostCard` and `GapGlyph`, in the `/posts` list and on the front page (D209) |
+| Post card | Which post do I want to read? | `PostCard` and `GapGlyph`, in the `/findings` list and on the front page (D209) |
 | Case | What is the gap, and what does it come from? | `GapBlock`: why, field strip, waterfall, table behind a toggle |
 
 The writer adds no block by hand: a `gap` block draws its field strip and
 waterfall from the stored `peerScores` and `drivers`. A new block is a new
-block type in `PostBlock`, a specimen on `/posts/blocks` and a decision entry.
+block type in `PostBlock`, a specimen on `/findings/blocks` and a decision entry.
 
 ## Kinds
 
@@ -137,5 +137,5 @@ The run, in a fresh checkout of `main`:
    the day and say so; never pick another subject.
 4. Commit to a branch, open a pull request titled with the post's title,
    squash-merge it, and check the Vercel status on the merge commit. The
-   post is live when `/posts/<slug>` answers 200.
+   post is live when `/findings/<slug>` answers 200.
 

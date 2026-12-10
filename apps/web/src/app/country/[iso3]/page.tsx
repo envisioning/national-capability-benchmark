@@ -61,7 +61,9 @@ import {
   loadHistory,
   loadHistoryIndex,
   loadIndex,
+  loadPosts,
 } from '@/lib/data'
+import { FindingsAbout } from '@/components/posts/PostViews'
 import { toProfile } from '@/lib/profile'
 import { dimensionLabel, sentenceLabel } from '@/lib/labels'
 import { HISTORY_WORDS_EN } from '@/lib/words'
@@ -90,7 +92,7 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
   const { iso3 } = await params
   const country = await loadCountry(iso3)
   if (!country) notFound()
-  const [data, agenda, loadedRun, allEvidence, disputes, history, historyIndex] = await Promise.all([
+  const [data, agenda, loadedRun, allEvidence, disputes, history, historyIndex, posts] = await Promise.all([
     loadIndex(),
     loadAgenda(country.iso3),
     loadDelphiRun(),
@@ -98,6 +100,7 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
     loadDisputes(),
     loadHistory(country.iso3),
     loadHistoryIndex(),
+    loadPosts(),
   ])
   /* A mock run exercises the pipeline and is never presented as evidence, so
    * the page treats it as no run at all. See the provenance invariant. */
@@ -149,7 +152,9 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
         />
       </div>
 
-      <ConfidenceLegend className="mb-6" />
+      <FindingsAbout posts={posts} tag={{ country: country.iso3 }} title={`Findings about ${country.country}`} />
+
+      <ConfidenceLegend className="mb-6 mt-12" />
 
       <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--muted)]">
         {meta?.reason ? <p>Why this country is included: {meta.reason}.</p> : null}

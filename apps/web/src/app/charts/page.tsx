@@ -571,7 +571,7 @@ export default async function ChartsPage() {
                 name="GapGlyph"
                 encodes="A post's widest gaps, small: one zero line, the gap as a bar left or right of it, the two scores under the label."
                 decision="D210"
-                where="the post cards at /posts"
+                where="the finding cards at /findings"
               >
                 <GapGlyph post={cardPost} />
               </Specimen>

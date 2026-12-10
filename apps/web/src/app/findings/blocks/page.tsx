@@ -8,7 +8,7 @@ import { decisionHref } from '@/lib/links'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'How a post is drawn, NCB',
+  title: 'How a finding is drawn, NCB',
   description: 'Every block a post is made of, drawn with real data from a published post.',
 }
 
@@ -23,7 +23,7 @@ export default async function PostBlocksPage() {
   const posts = await loadPosts()
   return (
     <div>
-      <PageTitle>How a post is drawn</PageTitle>
+      <PageTitle>How a finding is drawn</PageTitle>
       <Headline>
         A post is made of a few blocks, and each one answers one question a reader asks. Every block here is drawn
         from a published post. The rules are{' '}
