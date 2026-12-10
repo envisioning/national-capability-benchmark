@@ -61,6 +61,7 @@ export function unbackedNumbers(post: PostFile): string[] {
     ['dek', post.dek],
     ['title', post.title],
     ...(post.lead ? ([['lead.figure', post.lead.figure], ['lead.caption', post.lead.caption]] as Array<[string, string]>) : []),
+    ...(post.meaning ? ([['meaning', post.meaning]] as Array<[string, string]>) : []),
     ...post.blocks.flatMap((b, i): Array<[string, string]> =>
       b.type === 'gap' || b.type === 'pair'
         ? [[`blocks.${i}.why`, b.why]]
@@ -98,7 +99,14 @@ export function unknownTags(post: PostFile): string[] {
  */
 export const SHORT_FROM = '2026-11-18'
 
-export const WORD_LIMITS = { title: 12, dek: 30, why: 40, text: 45, total: 200 } as const
+export const WORD_LIMITS = { title: 12, dek: 30, why: 40, text: 45, total: 200, meaning: 60 } as const
+
+/**
+ * Words that turn a reading into advice to the subject. The meaning speaks to
+ * every reader about what the case shows, and never tells a country what to
+ * do (D130, D212).
+ */
+export const PRESCRIPTION = /\b(should|must|ought to|needs? to|has to|have to)\b/i
 
 /** Phrases that restate a chart or pad a post. Each one has a chart that says it better. */
 export const SLOP_PATTERNS: ReadonlyArray<[RegExp, string]> = [
@@ -137,6 +145,18 @@ export function shapeProblems(post: PostFile): string[] {
     }
   }
   if (total > WORD_LIMITS.total) out.push(`${total} words of prose, the limit is ${WORD_LIMITS.total}`)
+  /* The meaning has its own budget, outside the 200 words of the reading. */
+  if (!post.meaning) out.push('no meaning: every post says what the case shows the rest of the world (D212)')
+  else {
+    const n = words(post.meaning)
+    if (n > WORD_LIMITS.meaning) out.push(`meaning: ${n} words, the limit is ${WORD_LIMITS.meaning}`)
+    const advice = post.meaning.match(PRESCRIPTION)
+    if (advice) out.push(`meaning: "${advice[0]}" tells a country what to do (D130)`)
+    for (const [re, why] of SLOP_PATTERNS) {
+      const m = post.meaning.match(re)
+      if (m) out.push(`meaning: "${m[0]}" ${why}`)
+    }
+  }
   const charts = new Set(['gap', 'pair', 'profile', 'spread'])
   const first = post.blocks[0]
   if (first && !charts.has(first.type)) out.push('the first block must be a chart, not prose')

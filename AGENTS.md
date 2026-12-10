@@ -330,7 +330,9 @@ port 3888. That entry starts Next directly and does not use the proxy.
   block needs a specimen there and a decision. Every post sets `lead`, the
   one figure it turns on, drawn in the page's one dark band. A country post
   holds a `pair` (the twin, picked by `pickTwin`, never the writer), and every
-  post page draws `rowEchoes` from published posts. The playbook is
+  post page draws `rowEchoes` from published posts. Every post sets
+  `meaning`, what the exception shows the rest of the world, which may
+  interpret and never prescribes (D212). The playbook is
   `docs/POSTS.md`. See D195 to D201.
 - The wealth residual is never summed across dimensions. `ResidualFile` has no
   country-level field, `buildResidual` in

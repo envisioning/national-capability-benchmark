@@ -21,7 +21,7 @@ will not read a table. Every number in a post comes from the data. See D195.
    what the rows show. It never guesses a cause the data does not hold
    ("because of oil", "because of policy").
 5. **Describe, never prescribe.** No sentence says what a country should do
-   (D130).
+   (D130). The one place a post interprets is its meaning (rule 11).
 6. **A score never travels alone.** The page prints confidence beside every
    score. Cases with thin evidence are not selected (D192).
 7. **The selection is a rule.** The command picks the cases. The agent does
@@ -40,6 +40,12 @@ will not read a table. Every number in a post comes from the data. See D195.
 10. **Copy rules.** The viewer's copy rules in `AGENTS.md` apply: sentence case,
    no dashes, numbers one to nine spelled out, no reassurance. Run the prose
    through the humanizer.
+11. **Say what it means.** Every post sets `meaning`: one or two sentences,
+   at most 60 words, on what the exception shows the rest of the world. Read
+   it from the charts, above all the twin: what the case shows is possible,
+   or separate, at a given income. It interprets for every reader and never
+   tells the subject what to do; `bench validate` fails "should", "must",
+   "needs to" and the like there (D212).
 
 ## Writing one
 
@@ -52,7 +58,7 @@ will not read a table. Every number in a post comes from the data. See D195.
    number in `figures` with a name. Set
    `lead`: the one figure the dek turns on, as printed (`+53.8`, `0.87`,
    `54.5%`), and a caption that says what it counts. The number rule checks
-   both (D198).
+   both (D198). Write `meaning` last, after the charts are in (rule 11).
    A country post's facts carry a `pair`: the subject and its twin, the
    income peer furthest from it on the widest case. Copy it unchanged into a
    `pair` block after the cases and write one `why`: the two incomes, the two
@@ -78,9 +84,10 @@ reference: a block that is not on that page is not part of the set (D197).
 | Profile | Where is this country ahead, level or behind, across all nine? | `ProfileChart`, first in a country post |
 | Spread | How closely does this capability follow income? | `SpreadChart`, first in a capability post |
 | Closing line | So what? | `PostArticle`, once, last |
+| What it means | What does this exception show the rest of the world? | `PostArticle`, from `meaning`, after the reading (D212) |
 | Field strip | Where does this country sit among countries as rich as it? | `PeerField` (the shared `FlagField`) |
 | Waterfall | Why is the gap there? | `GapWaterfall` |
-| Twin | If not income, then what? | `PairBlock` and `PairRows`, once in a country post |
+| Twin | If not income, then what? | `PairBlock` and `PairRows`, once in a country post; each dot and each end of the line prints its value (D212) |
 | Same rows elsewhere | Is this one country's story, or a pattern? | `RowEchoes`, at the foot of every post, drawn from published posts |
 | Post card | Which post do I want to read? | `PostCard` and `GapGlyph`, in the `/posts` list and on the front page (D209) |
 | Case | What is the gap, and what does it come from? | `GapBlock`: why, field strip, waterfall, table behind a toggle |

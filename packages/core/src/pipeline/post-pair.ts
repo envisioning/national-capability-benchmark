@@ -58,6 +58,34 @@ export function buildPair(a: CapabilityMap, b: CapabilityMap, income: readonly I
   return { dimension: a.dimension, a: side(a), b: side(b), rows }
 }
 
+/**
+ * What the 0 and 100 of one row stand for, from every country's value in the
+ * release. A country at an end holds that end's value; several at one end
+ * means the scale clamps there, so the end reads as the value nearest the
+ * middle among them, or beyond. Null when a row has no country at an end.
+ * See D212.
+ */
+export function scaleEnds(
+  id: string,
+  values: ReadonlyArray<{ raw: number | null; normalized: number | null }>,
+): PairRow['ends'] | null {
+  const scored = values.flatMap((v) =>
+    v.raw === null || v.normalized === null ? [] : [{ raw: valueAsUnit(id, v.raw) as number, normalized: v.normalized }],
+  )
+  const end = (at: number) => {
+    const here = scored.filter((v) => Math.abs(v.normalized - at) < 1e-6)
+    if (here.length === 0) return null
+    const inner = scored.filter((v) => Math.abs(v.normalized - at) >= 1e-6)
+    /* The value nearest the rest of the countries is where the clamp starts. */
+    const centre = inner.length ? inner.reduce((t, v) => t + v.raw, 0) / inner.length : here[0]!.raw
+    const nearest = here.reduce((best, v) => (Math.abs(v.raw - centre) < Math.abs(best.raw - centre) ? v : best))
+    return { value: round(nearest.raw, 2), beyond: here.length > 1 }
+  }
+  const zero = end(0)
+  const hundred = end(100)
+  return zero && hundred ? { zero, hundred } : null
+}
+
 /** A row that carries a gap in this post and in others. */
 export type RowEcho = {
   indicatorId: string
