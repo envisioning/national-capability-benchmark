@@ -29,6 +29,7 @@ export const RUNTIME_FILES = [
   'data/out/institutions/*.json',
   'data/evidence/*.json',
   'data/posts/*.json',
+  'data/world/*.json',
   'data/institutions/*.json',
   'data/out/delphi-applied.json',
   'data/out/brief/*.md',

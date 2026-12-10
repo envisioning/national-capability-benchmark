@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import {
   APP_VERSION,
+  buildCompleteness,
   DIMENSIONS,
   DIMENSION_LABELS,
   DIMENSION_QUESTIONS,
@@ -10,7 +11,7 @@ import {
   isScored,
   readResidualStructure,
 } from '@ncb/core'
-import { loadDiagnostics, loadIndex } from '@/lib/data'
+import { loadDiagnostics, loadIndex, loadWorld } from '@/lib/data'
 
 /**
  * The benchmark in one small document, for pages outside this site that
@@ -23,7 +24,7 @@ import { loadDiagnostics, loadIndex } from '@/lib/data'
  * page that quotes them cannot keep a verdict the data has dropped.
  */
 export async function GET() {
-  const [index, diag] = await Promise.all([loadIndex(), loadDiagnostics()])
+  const [index, diag, world] = await Promise.all([loadIndex(), loadDiagnostics(), loadWorld()])
   if (!index) return NextResponse.json({ error: 'no scored output' }, { status: 404 })
 
   const publishers = [
@@ -32,6 +33,7 @@ export async function GET() {
 
   const factor = diag?.factorStructure ? headlineFactor(diag.factorStructure) : null
   const residual = diag ? readResidualStructure(diag) : null
+  const completeness = world ? buildCompleteness(world, index.countries) : null
   const band = factorIncomeBand(factor?.solution.income?.r ?? null)
 
   return NextResponse.json(
@@ -50,6 +52,16 @@ export async function GET() {
         registered: INDICATORS.length,
       },
       publishers,
+      /** How much of the world is scored, as covered, total and share. Null without the world file. See D204. */
+      completeness: completeness
+        ? {
+            economies: completeness.countries,
+            economiesOfAMillion: completeness.eligible,
+            population: completeness.population,
+            scores: completeness.scores,
+            worldListedAt: completeness.worldGeneratedAt,
+          }
+        : null,
       claim: {
         /** Strong claim: capability is separate from wealth. From the shared factor (D137). */
         strong:

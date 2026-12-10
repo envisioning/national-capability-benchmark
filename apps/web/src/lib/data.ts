@@ -16,6 +16,7 @@ import {
   HistoryIndexFile as HistoryIndexFileSchema,
   VelocityFile as VelocityFileSchema,
   PostFile as PostFileSchema,
+  WorldFile as WorldFileSchema,
 } from '@ncb/core'
 import type {
   CountryResult,
@@ -63,6 +64,7 @@ const PATHS = {
   historyIndex: 'data/out/history/index.json',
   history: (iso3: string) => `data/out/history/${iso3.toUpperCase()}.json`,
   posts: 'data/posts',
+  world: 'data/world/economies.json',
 }
 
 async function readJson<T>(path: string): Promise<T | null> {
@@ -113,6 +115,13 @@ export async function loadLeverage(): Promise<LeverageFile | null> {
 export async function loadResidual(): Promise<ResidualFile | null> {
   const raw = await readJson<unknown>(PATHS.residual)
   const parsed = ResidualFileSchema.safeParse(raw)
+  return parsed.success ? parsed.data : null
+}
+
+/** Every economy in or out of the frame, validated before a page reads it. See D204. */
+export async function loadWorld(): Promise<WorldFileSchema | null> {
+  const raw = await readJson<unknown>(PATHS.world)
+  const parsed = WorldFileSchema.safeParse(raw)
   return parsed.success ? parsed.data : null
 }
 

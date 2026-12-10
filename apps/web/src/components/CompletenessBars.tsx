@@ -1,0 +1,39 @@
+import type { Completeness, Share } from '@ncb/core'
+import { Bar, BarRow, BarRows, ChartFrame, Track } from '@/components/chart/Kit'
+
+/**
+ * How much of the world the benchmark covers, as four shares on one 0 to 100
+ * scale. Each bar is the covered part, filled, so the empty track to its right
+ * is what is missing. The counts sit under each label, because a share without
+ * its whole cannot be checked. See D204.
+ */
+/* Room past 100 for the label at the end of a full bar; the tick marks the whole. */
+const DOMAIN = [0, 118] as const
+
+const pct = (s: Share): string => `${Math.round(s.share * 100)}%`
+
+export function CompletenessBars({ completeness: c }: { completeness: Completeness }) {
+  const billions = (n: number) => `${(n / 1e9).toFixed(2)} billion`
+  const rows: { label: string; detail: string; share: Share }[] = [
+    { label: 'People', detail: `${billions(c.population.covered)} of ${billions(c.population.total)}`, share: c.population },
+    { label: 'Economies of a million or more', detail: `${c.eligible.covered} of ${c.eligible.total}`, share: c.eligible },
+    { label: 'Every economy', detail: `${c.countries.covered} of ${c.countries.total}`, share: c.countries },
+    { label: 'Capability scores', detail: `${c.scores.covered} of ${c.scores.total}, nine per scored country`, share: c.scores },
+  ]
+  return (
+    <ChartFrame
+      title="What share of the world is covered?"
+      caption="Each bar is the share covered, and the tick marks the whole."
+    >
+      <BarRows label="Completeness of the benchmark">
+        {[...rows].sort((a, b) => b.share.share - a.share.share).map((row) => (
+          <BarRow key={row.label} label={row.label} detail={row.detail}>
+            <Track domain={DOMAIN} zero={0} ticks={[100]}>
+              <Bar domain={DOMAIN} from={0} to={row.share.share * 100} mark="fill" value={pct(row.share)} />
+            </Track>
+          </BarRow>
+        ))}
+      </BarRows>
+    </ChartFrame>
+  )
+}

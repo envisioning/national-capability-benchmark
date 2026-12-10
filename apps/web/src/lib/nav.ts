@@ -12,6 +12,7 @@ import {
   contactHref,
   countriesHref,
   countriesHistoryHref,
+  completenessHref,
   countryLayerHref,
   countryLocalHref,
   countryMapHref,
@@ -117,6 +118,7 @@ export const COUNTRY_INDEX_PAGES: NavNode[] = [
   { href: compareBaseHref, label: 'Compare' },
   { href: countriesHistoryHref, label: 'History' },
   { href: agendasIndexHref, label: 'Agendas' },
+  { href: completenessHref, label: 'Completeness' },
 ]
 
 /**

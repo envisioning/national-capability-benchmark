@@ -11200,3 +11200,52 @@ the 0 to 100 scale reads them on the capability map the case links to.
 
 **Overturned by.** A chart the kit cannot draw without a mark it does not
 have; that is a new mark in the kit, not a chart drawn by hand.
+
+## D204 — The benchmark publishes how much of the world it covers
+
+*Recorded 2026-12-10. Builds on D47, D153, D176.*
+
+**Why.** The registry says which 135 countries are scored, and nothing said
+which economies are not, or what share of the world the frame holds. The
+D153 and D176 frame studies counted the candidates by hand, once, in a memo.
+The owner asked for a tracker that lists every country, marks which ones the
+benchmark has data for, gives a percentage, and stays current without anybody
+updating it.
+
+**Decision.**
+
+1. **The world is the World Bank's economy list**, aggregates removed (217
+   at 2026-12-10), plus economies it does not list, each declared in
+   `OUTSIDE_WORLD_BANK` in `packages/core/src/model/world.ts` with a reason
+   and no population. Taiwan is the one entry. The World Bank list is the
+   one the D153 candidates were counted against, and most scored rows come
+   from it. A UN-members list would drop territories the World Bank scores
+   data for; an ISO 3166 list would add economies no source covers.
+2. **`bench world fetch`** writes `data/world/economies.json`: code, name,
+   region, income group and the latest `SP.POP.TOTL`. Two requests. `bench
+   all` runs it after `bench score`. It prints the shares and fails when a
+   frame country is missing from the list.
+3. **Five statuses**, computed by `buildCompleteness` in
+   `packages/core/src/pipeline/completeness.ts` from the registry, the scored
+   index and the world file: complete (in the frame, nine scores), partial
+   (in the frame, fewer), eligible (outside, a million people or more),
+   small (outside, under a million, which D153 leaves out) and unlisted.
+4. **Four shares, never one.** Frame economies over all economies; over the
+   economies of a million or more; people in frame economies over all
+   people with a listed population; published capability scores over nine
+   per frame economy. One blended percentage would hide that the frame is
+   nearly all the world's people and well under all its economies.
+5. **Read at request time.** `/countries/completeness` and `/api/summary`
+   call `buildCompleteness` on every request, so a frame change or a
+   release moves them with no step of its own. Only the population and the
+   list need `bench world fetch`.
+
+**Cost.** Outside the frame, the page shows no per-capability data: the
+project holds observations only for the frame, and a count from World Bank
+rows alone would understate the other sources. An eligible economy reads
+"not scored", not "missing two capabilities". The frame-expansion memos
+stay the place for that count.
+
+**Overturned by.** A frame rule that admits economies the World Bank does
+not list, which would make `OUTSIDE_WORLD_BANK` the larger part of the
+world; or an owner call to count against the UN membership instead.

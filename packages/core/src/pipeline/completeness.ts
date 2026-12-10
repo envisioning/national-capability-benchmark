@@ -1,0 +1,156 @@
+import { COUNTRIES } from '../model/countries.js'
+import { DIMENSIONS } from '../model/dimensions.js'
+import { FRAME_MIN_POPULATION } from '../model/world.js'
+import type { WorldEconomy, WorldFile } from '../model/world.js'
+
+/**
+ * How much of the world the benchmark covers, read from the registry, the
+ * scored output and the world file together. The viewer calls this at request
+ * time, so the reading follows every frame change and every release without a
+ * step of its own. See D204.
+ */
+
+/**
+ * - `complete`: in the frame, a score in all nine capabilities.
+ * - `partial`: in the frame, fewer than nine scores.
+ * - `eligible`: outside the frame, a million people or more (D153).
+ * - `small`: outside the frame, under a million people.
+ * - `unlisted`: outside the frame and outside the World Bank's list.
+ */
+export type CoverageStatus = 'complete' | 'partial' | 'eligible' | 'small' | 'unlisted'
+
+export const COVERAGE_STATUSES: readonly CoverageStatus[] = ['complete', 'partial', 'eligible', 'small', 'unlisted']
+
+export type EconomyCoverage = {
+  iso3: string
+  iso2: string
+  name: string
+  region: string
+  incomeGroup: string | null
+  population: number | null
+  status: CoverageStatus
+  inFrame: boolean
+  /** Capabilities with a published score, of nine. Null outside the frame. */
+  scores: number | null
+}
+
+/** A part of a whole, with the share it makes. */
+export type Share = { covered: number; total: number; share: number }
+
+export type RegionCoverage = {
+  region: string
+  economies: EconomyCoverage[]
+  inFrame: number
+}
+
+export type Completeness = {
+  /** When the world file was fetched. */
+  worldGeneratedAt: string
+  economies: EconomyCoverage[]
+  regions: RegionCoverage[]
+  counts: Record<CoverageStatus, number>
+  /** Frame economies over every economy in the world file. */
+  countries: Share
+  /** Frame economies of a million or more over every economy of a million or more. */
+  eligible: Share
+  /** People in frame economies over people in every economy with a population. */
+  population: Share
+  /** Published capability scores over nine per frame economy. */
+  scores: Share
+  /** Frame countries the world file does not list. A non-empty list is a fault to fix. */
+  missingFromWorld: string[]
+}
+
+/** The minimum the builder needs from a scored country: its code and which capabilities publish. */
+export type ScoredCountry = {
+  iso3: string
+  dimensions: Partial<Record<string, { score: number | null } | undefined>>
+}
+
+const share = (covered: number, total: number): Share => ({
+  covered,
+  total,
+  share: total > 0 ? covered / total : 0,
+})
+
+const STATUS_ORDER = Object.fromEntries(COVERAGE_STATUSES.map((s, i) => [s, i])) as Record<CoverageStatus, number>
+
+export function buildCompleteness(
+  world: WorldFile,
+  scored: readonly ScoredCountry[],
+  frame: readonly { iso3: string; name: string }[] = COUNTRIES,
+): Completeness {
+  const frameNames = new Map(frame.map((c) => [c.iso3, c.name]))
+  const published = new Map(
+    scored.map((c) => [
+      c.iso3,
+      DIMENSIONS.filter((d) => {
+        const score = c.dimensions[d]?.score
+        return score !== null && score !== undefined
+      }).length,
+    ]),
+  )
+
+  const statusOf = (e: WorldEconomy, inFrame: boolean, scores: number): CoverageStatus => {
+    if (inFrame) return scores === DIMENSIONS.length ? 'complete' : 'partial'
+    if (e.population === null) return 'unlisted'
+    return e.population >= FRAME_MIN_POPULATION ? 'eligible' : 'small'
+  }
+
+  const economies: EconomyCoverage[] = world.economies.map((e) => {
+    const inFrame = frameNames.has(e.iso3)
+    const scores = inFrame ? (published.get(e.iso3) ?? 0) : null
+    return {
+      iso3: e.iso3,
+      iso2: e.iso2,
+      name: frameNames.get(e.iso3) ?? e.name,
+      region: e.region,
+      incomeGroup: e.incomeGroup,
+      population: e.population,
+      status: statusOf(e, inFrame, scores ?? 0),
+      inFrame,
+      scores,
+    }
+  })
+
+  /* Sort by the story: covered first, then by size, missing last. */
+  economies.sort(
+    (a, b) =>
+      STATUS_ORDER[a.status] - STATUS_ORDER[b.status] ||
+      (b.population ?? -1) - (a.population ?? -1) ||
+      a.name.localeCompare(b.name),
+  )
+
+  const listed = new Set(world.economies.map((e) => e.iso3))
+  const missingFromWorld = frame.map((c) => c.iso3).filter((iso3) => !listed.has(iso3))
+
+  const counts = Object.fromEntries(COVERAGE_STATUSES.map((s) => [s, 0])) as Record<CoverageStatus, number>
+  for (const e of economies) counts[e.status]++
+
+  const inFrame = economies.filter((e) => e.inFrame)
+  const big = economies.filter((e) => (e.population ?? 0) >= FRAME_MIN_POPULATION)
+  const people = (list: EconomyCoverage[]) => list.reduce((sum, e) => sum + (e.population ?? 0), 0)
+
+  const regionNames = [...new Set(economies.map((e) => e.region))]
+  const regions = regionNames
+    .map((region) => {
+      const members = economies.filter((e) => e.region === region)
+      return { region, economies: members, inFrame: members.filter((e) => e.inFrame).length }
+    })
+    .sort((a, b) => b.economies.length - a.economies.length || a.region.localeCompare(b.region))
+
+  return {
+    worldGeneratedAt: world.generatedAt,
+    economies,
+    regions,
+    counts,
+    countries: share(inFrame.length, economies.length),
+    eligible: share(big.filter((e) => e.inFrame).length, big.length),
+    population: share(people(inFrame), people(economies)),
+    scores: share(
+      inFrame.reduce((sum, e) => sum + (e.scores ?? 0), 0),
+      inFrame.length * DIMENSIONS.length,
+    ),
+    missingFromWorld,
+  }
+}

@@ -17,6 +17,7 @@ pnpm bench ilostat fetch derive and gate the ILOSTAT long-term unemployment shar
 pnpm bench atlas fetch  count new export products from the pinned Growth Lab HS92 4-digit file (about 450 MB, checksum-checked), for every end year from 2010 (D183), into data/observations/atlas-new-export-products.json, with the pin and every count under `atlas`
 pnpm bench openalex fetch count the OpenAlex top 10% cited share and pin requests and counts into data/observations/openalex-citation-impact.json (set OPENALEX_MAILTO; OPENALEX_API_KEY optional); a refetch keeps the stored history
 pnpm bench openalex history count every publication year from 1990 into the same pin, without refetching the pinned window, and emit the earlier three-year windows (D184)
+pnpm bench world fetch every World Bank economy and its latest population into data/world/economies.json, then print how much of the world the frame covers (D204)
 pnpm bench score       normalise and score, write data/out/index.json, data/out/countries/*.json and table.csv
 pnpm bench delphi      run the LLM panel (add --mock to run offline)
 pnpm bench diagnose    correlations, redundancy, GDP-sensitivity test
@@ -35,7 +36,7 @@ pnpm bench fitness cost      price a fitness run: --scope items|pilot|full, --sa
 pnpm bench fitness run       answer every item with every roster model into data/fitness/runs/<runId>.json: --models, --mode, --samples 3, --batch, --mock
 pnpm bench fitness grade     judge a run under the no-own-lab rule into data/fitness/grades/<runId>.json, with judge alpha and the stop rule: --run <runId>, --batch, --mock
 pnpm bench fitness report    write data/out/fitness/<lab>/<model>.json profiles and gate.json from a graded run; refuses a mock unless --out <dir>
-pnpm bench all         ingest, score, diagnose, report, agenda, brief
+pnpm bench all         ingest, score, world, diagnose, report, agenda, brief
 pnpm build             tsc for packages/core, then next build for apps/web
 pnpm typecheck         both packages
 pnpm dev               the viewer at https://ncb.localhost (port 3888 behind it)
@@ -113,6 +114,12 @@ port 3888. That entry starts Next directly and does not use the proxy.
   `revisions.json` is the append-only log of what each run restated,
   added or dropped, and `snapshots/` holds dated full copies written only on
   `--snapshot`.
+- `data/world/economies.json` — every World Bank economy, aggregates removed,
+  plus `OUTSIDE_WORLD_BANK`, with its latest population. Never scored. The
+  world the frame is a part of: `buildCompleteness` in
+  `packages/core/src/pipeline/completeness.ts` joins it with `COUNTRIES` and
+  the index at request time for `/countries/completeness` and
+  `/api/summary`. Never type a coverage count or share into copy. See D204.
 - `data/delphi` — one file per panel run, plus `latest.json`, which is a pointer
   to the active run rather than an archive. Keep the original alongside it.
 - `data/institutions` — one country map per ISO3, plus `global.json`, the

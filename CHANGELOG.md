@@ -9,6 +9,16 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.55.0 — 2026-12-10
+
+- **How much of the world is scored.** `/countries/completeness` lists every
+  economy in the world by region and marks which ones the benchmark scores,
+  how many capabilities each scored country publishes, and which large
+  economies are not scored yet. Four shares sit on top: economies, economies
+  of a million or more, people, and capability scores. `/api/summary`
+  carries the same shares. `pnpm bench world fetch` refreshes the world
+  list and populations. Decision D204.
+
 ## App 1.54.0 — 2026-12-10
 
 - **The benchmark in one document.** `/api/summary` returns the dataset and

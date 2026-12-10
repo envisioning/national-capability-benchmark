@@ -1,7 +1,7 @@
 import { dimensionLabel } from '@/lib/labels'
 import Link from 'next/link'
 import type { Lexicon, MeasurementClass, Provenance } from '@ncb/core'
-import { DIMENSIONS, DIMENSION_LABELS, EN, countryFlag, fill, isEvidential } from '@ncb/core'
+import { DIMENSIONS, DIMENSION_LABELS, EN, countryFlag, fill, flagFromIso2, isEvidential } from '@ncb/core'
 import { DIMENSION_ICON, Icon, type IconName } from '@/components/Icon'
 import { ClassBadge } from '@/components/ClassBadge'
 import { CHART_INK, CHART_STROKE } from '@/components/chartTokens'
@@ -60,8 +60,9 @@ export function Headline({ children }: { children: React.ReactNode }) {
  * box loses nothing. The fixed width keeps a column of names aligned when a
  * flag fails to render.
  */
-export function Flag({ iso3 }: { iso3: string }) {
-  const flag = countryFlag(iso3)
+export function Flag({ iso3, iso2 }: { iso3: string; iso2?: string }) {
+  /* `iso2` reaches an economy outside the registry, such as one on the completeness page. */
+  const flag = countryFlag(iso3) || (iso2 ? flagFromIso2(iso2) : '')
   if (!flag) return null
   return (
     <span

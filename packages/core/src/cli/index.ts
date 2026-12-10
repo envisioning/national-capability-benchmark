@@ -31,6 +31,8 @@ import { fetchAtlasNewExportProducts } from '../pipeline/adapters/atlas.js'
 import type { Observation } from '../model/index.js'
 import { fetchOpenAlexCitationImpact, fetchOpenAlexHistory, type OpenAlexPin } from '../pipeline/adapters/openalex.js'
 import { fetchGithubNewRepositories } from '../pipeline/adapters/github.js'
+import { fetchWorld } from '../pipeline/world.js'
+import { buildCompleteness } from '../pipeline/completeness.js'
 import { probeSeries, registrySeries, searchCatalogue } from '../pipeline/probe.js'
 import { loadFitnessItems } from '../fitness/validate.js'
 import { estimateFitnessCost, FITNESS_PRICES_VERIFIED, FITNESS_SCOPES, FITNESS_TOKENS, measureFitnessTokens } from '../fitness/cost.js'
@@ -768,6 +770,36 @@ async function writeAdapterFile(
   )
 }
 
+/**
+ * Refresh the world the frame is a part of, then print how much of it the
+ * benchmark covers. Reads the scored index if there is one. See D204.
+ */
+async function world(args: Args): Promise<void> {
+  const action = args._[1] ?? 'fetch'
+  if (action !== 'fetch') {
+    throw new Error(`Unknown world action "${action}". Use pnpm bench world fetch.`)
+  }
+  const file = await fetchWorld()
+  await mkdir(resolve(FILES.world, '..'), { recursive: true })
+  await writeFile(FILES.world, JSON.stringify(file, null, 2) + '\n')
+  console.log(`world       -> ${relative(ROOT, FILES.world)} (${file.economies.length} economies)`)
+  let scored: CountryResult[] = []
+  try {
+    scored = IndexFile.parse(JSON.parse(await readFile(FILES.index, 'utf8'))).countries
+  } catch {
+    console.log('  no scored index yet: shares count the frame with zero scores')
+  }
+  const c = buildCompleteness(file, scored)
+  const pct = (s: { covered: number; total: number; share: number }) =>
+    `${s.covered}/${s.total} (${(s.share * 100).toFixed(1)}%)`
+  console.log(`  countries ${pct(c.countries)}, a million or more ${pct(c.eligible)}, scores ${pct(c.scores)}`)
+  console.log(`  people ${(c.population.share * 100).toFixed(1)}%`)
+  if (c.missingFromWorld.length > 0) {
+    console.log(`  frame countries the world file does not list: ${c.missingFromWorld.join(' ')}`)
+    process.exitCode = 1
+  }
+}
+
 async function wdd(args: Args): Promise<void> {
   const action = args._[1] ?? 'fetch'
   if (action !== 'fetch') {
@@ -1307,6 +1339,9 @@ async function main() {
     case 'wdd':
       await wdd(args)
       break
+    case 'world':
+      await world(args)
+      break
     case 'ilostat':
       await ilostat(args)
       break
@@ -1825,6 +1860,7 @@ Start with file 1.
       const subnational = await writeSubnationalOutputs()
       console.log(`subnational -> ${FILES.subnationalIndex} (${subnational.files.length} published series)`)
       await score(args)
+      await world(args)
       const { countries, diag, delphi } = await diagnose(args)
       await writeOut(FILES.report, buildReport(countries, diag, delphi))
       console.log(`report      -> ${FILES.report}`)
@@ -1854,6 +1890,7 @@ Start with file 1.
   pnpm bench vdem     fetch                fetch and parse V-Dem v16 civil society, court compliance and the polarization and turnout checks
   pnpm bench unctad   fetch                fetch and parse the pinned UNCTADstat export concentration index
   pnpm bench grs      fetch                fill tax revenue from the pinned OECD Global Revenue Statistics where the World Bank has no value (run after ingest)
+  pnpm bench world    fetch                every World Bank economy and its population, then how much of the world the benchmark covers (D204)
   pnpm bench wdd      fetch                read the pinned OECD top 10% wealth share, a condition beside Shared purpose (D191)
   pnpm bench ilostat  fetch [--only ltu|informality]  ILOSTAT: long-term unemployment share behind its gate, and the informal employment rate (a condition)
   pnpm bench atlas    fetch                new export products rate from the pinned Growth Lab HS92 4-digit file (about 450 MB)
@@ -1880,7 +1917,7 @@ Start with file 1.
   pnpm bench agenda    [BRA IND ...] [--lang pt-BR]
                                           write the capability agenda, JSON plus one markdown per lexicon
   pnpm bench brief                        write the two-page brief from the release files, one markdown per language
-  pnpm bench all                          ingest, score, diagnose, report, agenda, brief
+  pnpm bench all                          ingest, score, world, diagnose, report, agenda, brief
 `)
   }
 }
