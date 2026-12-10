@@ -11342,3 +11342,48 @@ too contrasty.
 
 **Overturned by.** A filled bar that no longer reads apart from a quiet
 one at a glance; then `quiet` moves down, not `mass` up.
+
+## D208 — The site's sections tell the benchmark's story
+
+*Recorded 2026-12-10. Supersedes D80's section list and D194's ground-page
+audience cards. D80's rule of five sections and D194's computed questions
+stand.*
+
+**Why.** The owner found the site overwhelming. The header opened 36 pages
+across five sections, the footer repeated all of them, and the front page
+held nine blocks with about 20 links, several of them twice. The answer to
+the front page's question, the thesis, sat fourth under About. The hero
+asked "Is wealth the same as capability?" and answered "mostly no", which a
+reader takes as the opposite of the finding: the shared factor tracks
+income.
+
+**Decision.**
+
+1. **Five sections in story order:** Countries, Capabilities, Findings,
+   Method, About. Findings (`FINDINGS_PAGES`) holds the thesis, the posts
+   and the brief. Participate stops being a section: `PARTICIPATE_PAGES`
+   are tabs under About, beside the overview, press and changelog.
+2. **A menu lists where a reader starts, the tabs list everything.**
+   Countries, Method and About declare `menuChildren`: Completeness, the
+   indicator map, examples, panel, glossary, open gaps and the changelog
+   stay tabs inside their section and leave the header menu and the
+   footer. The footer still derives from the tree (D88).
+3. **The front page has four parts:** the question with its computed answer
+   and the country search, the capability histogram, the income test, and
+   one card each for Findings, Method and taking part. The audience cards
+   leave the ground page; Brazil's front page keeps its own.
+4. **The hero asks "Is a country's capability more than its wealth?"** so
+   that "mostly no" answers it in the direction the factor test reads.
+5. **A citation date is ISO 8601** in every language.
+
+**Cost.** Seven pages lose their place in the header menu and the footer,
+and are one click further away. The four audience cards were the only
+place the front page named who the benchmark serves; the about page and
+the press page still do. The hero's answer word ("mostly no", "partly",
+"yes") follows `FACTOR_INCOME_BANDS` through `incomeBand`, so it is as
+coarse as those bands.
+
+**Overturned by.** Analytics showing a demoted page (completeness, the
+indicator map, the glossary) losing most of its entry traffic, or readers
+asking who the benchmark is for.
+

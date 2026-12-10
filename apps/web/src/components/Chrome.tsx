@@ -118,15 +118,12 @@ export function FooterMeta({
  * never what a reader cites. See D193.
  */
 export function CiteLine({ datasetVersion }: { datasetVersion: string }) {
-  const { lang, words } = useChrome()
+  const { words } = useChrome()
   const pathname = usePathname()
   const [copied, setCopied] = useState(false)
   const c = words.cite
-  const date = new Date().toLocaleDateString(LEXICONS[lang].numberLocale, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+  /* ISO 8601 in every language: a citation date reads the same everywhere. */
+  const date = new Date().toISOString().slice(0, 10)
   const text = fill(c.template, { version: datasetVersion, url: absoluteHref(pathname ?? '/'), date })
   return (
     <aside aria-label={c.heading} className="mt-16 max-w-3xl rounded-lg border border-[var(--rule)] px-4 py-4">
