@@ -11315,3 +11315,30 @@ and the measurable bar say why.
 
 **Overturned by.** A reader who takes a full ring for full evidence on a
 country whose confidence is thin.
+
+## D207 — A filled bar is drawn at mass ink, not full ink
+
+*Recorded 2026-12-10. Extends D103 and D203.*
+
+**Why.** The kit drew a `fill` bar at full foreground. With the www
+palette (App 1.59.0) that is #fafafa on #25262e in dark and #0a0a0a on
+white in light: a 16px slab at about 15:1, louder than the number printed
+at its end. Rule 2 says the answer is the biggest thing, and rule 9 puts
+ink on data, not as much ink as possible. The owner called the white bars
+too contrasty.
+
+**Decision.**
+
+1. `CHART_INK` gains a sixth step, `mass: 0.7`, for a filled bar: a
+   quantity read as an area. `Bar` applies it to `fill`. `quiet` stays at
+   `emphasis` (0.4), so the two still read apart.
+2. A dot, a ring and a line keep full ink: they are thin, and fading them
+   would lose the mark.
+3. `Track` takes `end`: the line stops at the whole where the domain runs
+   past it to make room for a label. The completeness bars use it, so the
+   line ends at 100% and the share prints at the end of its bar (rule 4).
+
+**Cost.** A sixth opacity, which D103 asks a decision for; this is it.
+
+**Overturned by.** A filled bar that no longer reads apart from a quiet
+one at a glance; then `quiet` moves down, not `mass` up.

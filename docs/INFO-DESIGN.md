@@ -46,7 +46,10 @@ end before you ship. See D201.
    every score. Thin evidence is drawn differently, never hidden.
 9. **Ink goes on data.** The frame is a hairline, the grid barely there. No
    boxes around a track unless the box is the scale, no gradients, no shadows,
-   no 3D, no decoration that could be read as data.
+   no 3D, no decoration that could be read as data. A filled bar is drawn at
+   `CHART_INK.mass`, never at full ink: a slab at full strength outshouts the
+   number at its end. A line stops at the end of its scale, even where the
+   domain runs on to leave room for a label.
 10. **The scale fits the data.** A 0 to 100 score is drawn on 0 to 100. A gap or
     a contribution is drawn on a scale that ends just past the widest bar and
     its label, so the bars use the space.

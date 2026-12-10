@@ -201,7 +201,7 @@ port 3888. That entry starts Next directly and does not use the proxy.
   D108.
 - **Every chart draws from one set of weights and shades.** `CHART_STROKE`,
   `CHART_INK` and `CHART_MOTION` in `apps/web/src/components/chartTokens.ts`
-  hold five line weights, five opacities and three speeds, and `Radar`,
+  hold five line weights, six opacities and three speeds, and `Radar`,
   `FlagField`, `FlagBubble` and `Sparkline` read them. Never write a stroke
   width or a frame opacity into a chart by hand: a hairline is the frame and a
   heavy line is the data, on every chart, and a sixth weight nobody named is how

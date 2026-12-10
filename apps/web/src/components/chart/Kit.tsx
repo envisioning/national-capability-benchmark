@@ -100,10 +100,13 @@ export function Track({
   zero,
   band,
   ticks = [],
+  end,
   size = 'md',
   children,
 }: {
   domain: Domain
+  /** Where the line stops, when the domain runs past the whole to leave room for a label. */
+  end?: number
   zero?: number
   band?: readonly [number, number]
   ticks?: readonly number[]
@@ -122,8 +125,8 @@ export function Track({
     <span className={`relative block ${size === 'md' ? 'h-5' : 'h-3'}`}>
       <span
         aria-hidden
-        className="absolute inset-x-0 top-1/2 bg-[var(--foreground)]"
-        style={{ height: CHART_STROKE.hair, opacity: CHART_INK.grid }}
+        className="absolute left-0 top-1/2 bg-[var(--foreground)]"
+        style={{ width: `${end === undefined ? 100 : at(end, domain)}%`, height: CHART_STROKE.hair, opacity: CHART_INK.grid }}
       />
       {band ? (
         <span
@@ -164,7 +167,9 @@ export function Bar({
   const b = at(to, domain)
   const left = Math.min(a, b)
   const width = Math.max(Math.abs(b - a), 0.6)
-  const { className, style } = markStyle(mark)
+  const marked = markStyle(mark)
+  const className = marked.className
+  const style = mark === 'fill' ? { ...marked.style, opacity: CHART_INK.mass } : marked.style
   const forward = to >= from
   return (
     <>
