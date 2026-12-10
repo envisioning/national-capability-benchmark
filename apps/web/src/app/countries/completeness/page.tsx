@@ -39,7 +39,7 @@ export default async function CompletenessPage() {
         {index.version ? <Meta>Dataset {index.version}</Meta> : null}
       </p>
 
-      <Section title="Four ways to count it">
+      <Section title="How complete is it?">
         <CompletenessBars completeness={c} />
         <p className="mt-6 max-w-3xl text-lg leading-relaxed">
           An economy joins when it has a million people and enough data to score all nine
@@ -65,11 +65,11 @@ export default async function CompletenessPage() {
           </span>
           <span>Empty: not in the benchmark</span>
           <span className="inline-flex items-center gap-2">
-            <InfoRing observed={Math.round(c.rowsAsked / 2)} asked={c.rowsAsked} /> data rows held, of the {c.rowsAsked} the
-            model asks for
+            <InfoRing observed={Math.round(c.rowsScored / 2)} of={c.rowsScored} /> data rows held, of the {c.rowsScored} the
+            benchmark can measure
           </span>
         </p>
-        <CompletenessTable economies={c.economies} rowsAsked={c.rowsAsked} />
+        <CompletenessTable economies={c.economies} rowsScored={c.rowsScored} />
       </Section>
 
       {c.missingFromWorld.length > 0 ? (

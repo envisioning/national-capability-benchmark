@@ -59,6 +59,8 @@ export async function GET() {
             economiesOfAMillion: completeness.eligible,
             population: completeness.population,
             scores: completeness.scores,
+            /** Scored rows over every row the model asks, gaps included. The same for every country. See D206. */
+            rowsMeasurable: completeness.measurable,
             worldListedAt: completeness.worldGeneratedAt,
           }
         : null,

@@ -11284,3 +11284,34 @@ The legend and the count say what it measures.
 **Overturned by.** A reader test where the ring is read as a score or a
 ranking; then the count alone, with the ticks of `CoverageMark` per
 capability, replaces it.
+
+## D206 — Rows held and rows measurable are two measures
+
+*Recorded 2026-12-10. Supersedes D205 points 1 and 4.*
+
+**Why.** D205 drew each country's ring out of every row the model asks
+for, 53, gaps included, to match the coverage part of confidence. The
+ring then mixed two measures: how much the benchmark can measure at all
+(31 of 53 rows have a dataset, the same for every country) and how much of
+that one country holds (Colombia 31 of 31, Brazil 26 of 31). No ring could
+fill, so a complete country read as a failure. The owner agreed these are
+two measures.
+
+**Decision.**
+
+1. **The ring is out of the scored rows**, `INDICATORS.filter(isScored)`:
+   every row a country can hold today. A full ring means nothing left to
+   fetch.
+2. **What the benchmark can measure** is one share for the whole
+   benchmark, scored rows over `countedForCoverage`, drawn once as a bar
+   beside the other completeness shares and published in `/api/summary`
+   as `rowsMeasurable`.
+3. **Confidence does not change.** Its coverage part still counts gaps
+   (D23, D100). The ring is a completeness reading, not a confidence one.
+
+**Cost.** The ring and confidence's coverage no longer share a
+denominator, so a full ring can sit beside thin confidence. The legend
+and the measurable bar say why.
+
+**Overturned by.** A reader who takes a full ring for full evidence on a
+country whose confidence is thin.

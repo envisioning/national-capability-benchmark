@@ -495,7 +495,7 @@ export default async function ChartsPage() {
             {completeness ? (
               <Specimen
                 name="CompletenessBars"
-                encodes="How much of the world is scored, as four shares on one 0 to 100% scale, largest first, with the counts under each label."
+                encodes="How complete the benchmark is: the world it scores and the rows it can measure, as shares on one 0 to 100% scale, largest first, with the counts under each label."
                 decision="D204"
                 where="/countries/completeness"
               >
@@ -505,14 +505,14 @@ export default async function ChartsPage() {
             {completeness ? (
               <Specimen
                 name="InfoRing"
-                encodes="The indicator rows one country carries, of every row the model asks for, as a ring with the count beside it. Drawn for none held, a quarter, the median scored country and the most complete."
-                decision="D205"
+                encodes="The indicator rows one country holds, of every row the benchmark can measure today, as a ring with the count beside it. Drawn for none held, half, the median scored country and the most complete."
+                decision="D206"
                 where="/countries/completeness"
               >
                 <div className="flex flex-wrap items-center gap-6 text-xs tabular-nums">
                   {[
                     null,
-                    Math.round(completeness.rowsAsked / 4),
+                    Math.round(completeness.rowsScored / 2),
                     (() => {
                       const held = completeness.economies.flatMap((e) => (e.rows === null ? [] : [e.rows])).sort((a, b) => a - b)
                       return held[Math.floor(held.length / 2)] ?? 0
@@ -520,8 +520,8 @@ export default async function ChartsPage() {
                     Math.max(0, ...completeness.economies.map((e) => e.rows ?? 0)),
                   ].map((rows, i) => (
                     <span key={i} className="inline-flex items-center gap-2">
-                      <InfoRing observed={rows} asked={completeness.rowsAsked} />
-                      {rows === null ? 'none held' : `${rows} of ${completeness.rowsAsked} rows`}
+                      <InfoRing observed={rows} of={completeness.rowsScored} />
+                      {rows === null ? 'none held' : `${rows} of ${completeness.rowsScored} rows`}
                     </span>
                   ))}
                 </div>

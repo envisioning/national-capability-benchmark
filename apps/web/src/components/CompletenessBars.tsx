@@ -3,7 +3,7 @@ import { formatCount } from '@ncb/core'
 import { Bar, BarRow, BarRows, ChartFrame, Track } from '@/components/chart/Kit'
 
 /**
- * How much of the world the benchmark covers, as four shares on one 0 to 100
+ * How complete the benchmark is, as shares on one 0 to 100
  * scale. Each bar is the covered part, filled, so the empty track to its right
  * is what is missing. The counts sit under each label, because a share without
  * its whole cannot be checked. See D204.
@@ -19,11 +19,12 @@ export function CompletenessBars({ completeness: c }: { completeness: Completene
     { label: 'People', detail: `${billions(c.population.covered)} of ${billions(c.population.total)}`, share: c.population },
     { label: 'Economies of a million or more', detail: `${c.eligible.covered} of ${c.eligible.total}`, share: c.eligible },
     { label: 'Every economy', detail: `${c.countries.covered} of ${c.countries.total}`, share: c.countries },
+    { label: 'Rows the benchmark can measure', detail: `${c.measurable.covered} of ${c.measurable.total}; the rest have no dataset for any country`, share: c.measurable },
     { label: 'Capability scores', detail: `${formatCount(c.scores.covered)} of ${formatCount(c.scores.total)}, nine per scored country`, share: c.scores },
   ]
   return (
     <ChartFrame
-      title="What share of the world is covered?"
+      title="How complete is the benchmark?"
       caption="Each bar is the share covered, and the tick marks the whole."
     >
       <BarRows label="Completeness of the benchmark">

@@ -156,8 +156,8 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: 'Completeness',
     group: 'What is missing',
-    short: 'How much of the world the benchmark covers, as four shares.',
-    full: 'The world here is every economy the World Bank lists, plus Taiwan, which it does not. Four shares describe how much of it the benchmark covers: scored countries out of all economies, scored countries out of economies of a million people or more, people living in a scored country out of everyone, and capability scores published out of nine per scored country. An economy outside the scored set is eligible if it has a million people or more but too little data to score all nine capabilities. The entry rule leaves out an economy with fewer people. Beside each scored country the table also counts the indicator rows it carries, of every row the model asks for, scored rows and open gaps together, so no country reaches all of them while gaps stay open.',
+    short: 'How much of the world the benchmark scores, and how much of what it asks it can measure.',
+    full: 'The world here is every economy the World Bank lists, plus Taiwan, which it does not. Four shares describe how much of it the benchmark covers: scored countries out of all economies, scored countries out of economies of a million people or more, people living in a scored country out of everyone, and capability scores published out of nine per scored country. An economy outside the scored set is eligible if it has a million people or more but too little data to score all nine capabilities. The entry rule leaves out an economy with fewer people. Two more counts sit apart. The benchmark asks for more indicator rows than any dataset covers, and the share of rows it can measure is the same for every country. Each scored country then holds some of those measurable rows, and a country that holds them all has nothing left to fetch.',
     example: 'An economy of two million people with data for seven capabilities is eligible and not scored.',
   },
   {

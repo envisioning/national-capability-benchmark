@@ -1,6 +1,6 @@
 import { COUNTRIES } from '../model/countries.js'
 import { DIMENSIONS } from '../model/dimensions.js'
-import { INDICATORS, countedForCoverage } from '../model/indicators.js'
+import { INDICATORS, countedForCoverage, isScored } from '../model/indicators.js'
 import { FRAME_MIN_POPULATION } from '../model/world.js'
 import type { WorldEconomy, WorldFile } from '../model/world.js'
 
@@ -39,7 +39,7 @@ export type EconomyCoverage = {
    */
   cells: (CellStatus | null)[]
   /**
-   * Indicator rows observed across the nine capabilities, of `rowsAsked`.
+   * Indicator rows observed across the nine capabilities, of `rowsScored`.
    * Null outside the frame, where the project holds no observations.
    */
   rows: number | null
@@ -70,6 +70,13 @@ export type Completeness = {
   population: Share
   /** Published capability scores over nine per frame economy. */
   scores: Share
+  /**
+   * Scored rows in the registry: every row a country can hold today. A
+   * country's `rows` is read against this. See D206.
+   */
+  rowsScored: number
+  /** Scored rows over every row the model asks: how much the benchmark can measure at all. See D206. */
+  measurable: Share
   /**
    * Indicator rows the model asks of every country: the coverage denominator
    * the scorer uses, scored rows and declared gaps, summed over the nine.
@@ -176,6 +183,8 @@ export function buildCompleteness(
       inFrame.reduce((sum, e) => sum + (e.scores ?? 0), 0),
       inFrame.length * DIMENSIONS.length,
     ),
+    rowsScored: INDICATORS.filter(isScored).length,
+    measurable: share(INDICATORS.filter(isScored).length, countedForCoverage(INDICATORS).length),
     rowsAsked: countedForCoverage(INDICATORS).length,
     missingFromWorld,
   }

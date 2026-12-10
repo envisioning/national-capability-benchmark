@@ -49,7 +49,7 @@ export function CellMark({ cell }: { cell: CellStatus | null }) {
   )
 }
 
-export function CompletenessTable({ economies, rowsAsked }: { economies: EconomyCoverage[]; rowsAsked: number }) {
+export function CompletenessTable({ economies, rowsScored }: { economies: EconomyCoverage[]; rowsScored: number }) {
   const columns: Array<Column<EconomyCoverage>> = [
     {
       key: 'country',
@@ -77,9 +77,9 @@ export function CompletenessTable({ economies, rowsAsked }: { economies: Economy
       sort: (e) => e.rows,
       render: (e) => (
         <span className="inline-flex items-center gap-2 whitespace-nowrap tabular-nums">
-          <InfoRing observed={e.rows} asked={rowsAsked} />
+          <InfoRing observed={e.rows} of={rowsScored} />
           <span className={e.rows === null ? 'text-[var(--muted)]' : ''}>
-            {e.rows === null ? 'none held' : `${e.rows} of ${rowsAsked} rows`}
+            {e.rows === null ? 'none held' : `${e.rows} of ${rowsScored} rows`}
           </span>
         </span>
       ),
