@@ -91,18 +91,29 @@ const filterLabel = (filter: PostFilter): string | null =>
  * dark band, and lime stays with the charts. See D199.
  */
 export function PostCard({ post }: { post: PostFile }) {
+  /* The whole card is the post's link: the title's link stretches over the
+     card, and the tags sit above that layer so each still opens its filter.
+     A link inside a link is invalid HTML, which is why the card is not an
+     anchor itself. See D211. */
   return (
-    <Card tone="plain" padding="lg" className="flex h-full flex-col">
+    <Card
+      tone="plain"
+      padding="lg"
+      className="group relative flex h-full flex-col transition-colors duration-200 hover:border-[var(--foreground)]"
+    >
       <h2 className="text-2xl font-light leading-tight">
-        <Link href={postHref(post.slug)} className="hover:underline">
+        <Link
+          href={postHref(post.slug)}
+          className="group-hover:underline after:absolute after:inset-0 after:rounded-lg after:content-['']"
+        >
           {post.title}
         </Link>
       </h2>
       {post.lead ? (
-        <p className="mt-5 flex items-baseline gap-3">
-          <span className="text-4xl font-light leading-none tabular-nums">{post.lead.figure}</span>
-          <span className="text-xs leading-snug text-[var(--muted)]">{post.lead.caption}</span>
-        </p>
+        <div className="mt-5">
+          <p className="text-xs leading-snug text-[var(--muted)]">{post.lead.caption}</p>
+          <p className="mt-2 text-4xl font-light leading-none tabular-nums">{post.lead.figure}</p>
+        </div>
       ) : (
         <p className="mt-4 text-lg leading-relaxed">{post.dek}</p>
       )}
@@ -110,7 +121,9 @@ export function PostCard({ post }: { post: PostFile }) {
         <GapGlyph post={post} />
       </div>
       <div className="mt-auto pt-5">
-        <Tags post={post} />
+        <div className="relative z-10">
+          <Tags post={post} />
+        </div>
         <Dateline post={post} link={false} />
       </div>
     </Card>

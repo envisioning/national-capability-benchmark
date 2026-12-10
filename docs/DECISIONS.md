@@ -11439,3 +11439,24 @@ in the small text. A gap wider than `GLYPH_GAP_HALF` reaches the edge.
 **Overturned by.** A published gap wider than the half, or readers reading
 the centre line as a score of 50.
 
+## D211 — A post card is one link, and its caption reads first
+
+*Recorded 2026-12-10. Amends D199's post card.*
+
+**Why.** Only the title opened a post, so most of a card on the front page
+(D209) was dead to a click. The lead figure's caption sat beside the
+number in small type, so the number read before what it counts.
+
+**Decision.**
+
+1. **The title's link stretches over the whole card.** The tags sit on a
+   layer above it and keep their own filter links, because a link inside a
+   link is invalid HTML.
+2. **The caption sits above the figure,** so the reader knows what the
+   number counts before reading it.
+
+**Cost.** Text on the card cannot be selected by dragging without
+starting a click on the link.
+
+**Overturned by.** Readers who try to select a figure on a card to quote it.
+
