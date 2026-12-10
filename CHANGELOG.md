@@ -9,6 +9,11 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.56.1 — 2026-12-10
+
+- **Grouped value counts on the sources page.** The values column of the
+  publishers table prints "4,298", like every other count.
+
 ## App 1.56.0 — 2026-12-10
 
 - **Completeness as one table.** `/countries/completeness` draws every
