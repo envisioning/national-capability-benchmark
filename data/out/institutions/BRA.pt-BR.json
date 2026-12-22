@@ -2,7 +2,7 @@
   "project": {
     "id": "ncb-institutions-bra",
     "title": "Brasil",
-    "summary": "381 instituições, 404 relações registradas",
+    "summary": "381 instituições, 403 relações registradas",
     "description": "Primeiro recorte da infraestrutura institucional brasileira: instituições previstas na Constituição, órgãos de controle e organizações que concentram financiamento, dados, formação, ciência, tecnologia e capacidade de entrega. São Paulo é o primeiro piloto subnacional."
   },
   "allJurisdictions": [
@@ -4988,66 +4988,7 @@
       "number": 110,
       "title": "PF",
       "summary": "Exerce a polícia judiciária da União e investiga crimes federais, interestaduais e internacionais.",
-      "description": "Polícia Federal\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** investiga, protege, coordena.\n\n**Capacidades relacionadas:** Agência, Coordenação, Confiança.\n\n**Autoridade.** é vinculada a MJSP; tem vínculo administrativo com PRF.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para PGR.",
-      "system": {
-        "id": "public_security_defense"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-3",
-        "value": 3
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 3,
-      "connections": [
-        {
-          "id": "bra.federal.mjsp",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.pgr",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        },
-        {
-          "id": "bra.federal.prf",
-          "strength": 1,
-          "label": "Autoridade"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/institucional/competencias",
-          "title": "Polícia Federal, competências",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/mj/pt-br",
-          "title": "Ministério da Justiça e Segurança Pública",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/prf/pt-br",
-          "title": "Polícia Rodoviária Federal",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.prf",
-      "number": 111,
-      "title": "PRF",
-      "summary": "Faz o policiamento das rodovias federais, protege usuários e apoia o combate a crimes transfronteiriços.",
-      "description": "Polícia Rodoviária Federal\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** protege, investiga, coordena.\n\n**Capacidades relacionadas:** Agência, Coordenação, Construção.\n\n**Autoridade.** é vinculada a MJSP; é vinculada a PF.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Polícia Federal\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** investiga, protege, coordena.\n\n**Capacidades relacionadas:** Agência, Coordenação, Confiança.\n\n**Autoridade.** é vinculada a MJSP.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para PGR.",
       "system": {
         "id": "public_security_defense"
       },
@@ -5073,7 +5014,51 @@
           "label": "Autoridade"
         },
         {
-          "id": "bra.federal.pf",
+          "id": "bra.federal.pgr",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/institucional/competencias",
+          "title": "Polícia Federal, competências",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/mj/pt-br",
+          "title": "Ministério da Justiça e Segurança Pública",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.prf",
+      "number": 111,
+      "title": "PRF",
+      "summary": "Faz o policiamento das rodovias federais, protege usuários e apoia o combate a crimes transfronteiriços.",
+      "description": "Polícia Rodoviária Federal\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** protege, investiga, coordena.\n\n**Capacidades relacionadas:** Agência, Coordenação, Construção.\n\n**Autoridade.** é vinculada a MJSP.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "system": {
+        "id": "public_security_defense"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.mjsp",
           "strength": 1,
           "label": "Autoridade"
         }

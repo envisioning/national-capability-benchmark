@@ -9,6 +9,12 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.67.2 — 2026-12-22
+
+- **The highway police is not attached to the federal police.** Brazil's
+  institutional map now shows both under the Ministry of Justice and Public
+  Security, side by side.
+
 ## App 1.67.1 — 2026-12-22
 
 - **Brazil's institutional map has every ministry.** Thirteen ministries,
