@@ -9,6 +9,12 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.67.3 — 2026-12-22
+
+- **The Central Bank does not regulate its fellow regulators.** Brazil's
+  institutional map no longer shows it above the securities commission (CVM)
+  and the insurance regulator (Susep). Both supervise their own markets.
+
 ## App 1.67.2 — 2026-12-22
 
 - **The highway police is not attached to the federal police.** Brazil's

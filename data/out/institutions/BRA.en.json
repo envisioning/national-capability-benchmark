@@ -2,7 +2,7 @@
   "project": {
     "id": "ncb-institutions-bra",
     "title": "Brazil",
-    "summary": "381 institutions, 403 recorded relations",
+    "summary": "381 institutions, 401 recorded relations",
     "description": "A first cut of Brazil's institutional capability infrastructure: constitutional anchors, oversight bodies, and organizations that concentrate finance, data, learning, science, technology and delivery capacity. Sao Paulo is the first subnational pilot."
   },
   "allJurisdictions": [
@@ -6833,7 +6833,7 @@
       "number": 150,
       "title": "CVM",
       "summary": "Regulates securities markets and protects investors through disclosure and market supervision.",
-      "description": "Comissão de Valores Mobiliários\n\nFederal · Autarchy · Regulation\n\n**What it does:** regulates, reviews public acts, produces evidence.\n\n**Capabilities it bears on:** Trust, Adaptability, Building.\n\n**Authority.** is attached to Fazenda.\n\n**Control.** is regulated by Banco Central.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** No joint work relation is recorded.",
+      "description": "Comissão de Valores Mobiliários\n\nFederal · Autarchy · Regulation\n\n**What it does:** regulates, reviews public acts, produces evidence.\n\n**Capabilities it bears on:** Trust, Adaptability, Building.\n\n**Authority.** is attached to Fazenda.\n\n**Control.** No control relation is recorded.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** No joint work relation is recorded.",
       "system": {
         "id": "regulation"
       },
@@ -6844,20 +6844,15 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-2",
-        "value": 2
+        "id": "reach-1",
+        "value": 1
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 2,
+      "relationCount": 1,
       "connections": [
-        {
-          "id": "bra.federal.bcb",
-          "strength": 0.8,
-          "label": "Control"
-        },
         {
           "id": "bra.federal.fazenda",
           "strength": 1,
@@ -6868,11 +6863,6 @@
         {
           "url": "https://www.gov.br/cvm/pt-br",
           "title": "Comissão de Valores Mobiliários",
-          "linkLabel": "Institutional source"
-        },
-        {
-          "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-          "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Institutional source"
         },
         {
@@ -6887,7 +6877,7 @@
       "number": 151,
       "title": "Susep",
       "summary": "Supervises private insurance, reinsurance, capitalization and open pension markets.",
-      "description": "Superintendência de Seguros Privados\n\nFederal · Autarchy · Regulation\n\n**What it does:** regulates, reviews public acts, produces evidence.\n\n**Capabilities it bears on:** Trust, Adaptability, Building.\n\n**Authority.** is attached to Fazenda.\n\n**Control.** is regulated by Banco Central.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** No joint work relation is recorded.",
+      "description": "Superintendência de Seguros Privados\n\nFederal · Autarchy · Regulation\n\n**What it does:** regulates, reviews public acts, produces evidence.\n\n**Capabilities it bears on:** Trust, Adaptability, Building.\n\n**Authority.** is attached to Fazenda.\n\n**Control.** No control relation is recorded.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** No joint work relation is recorded.",
       "system": {
         "id": "regulation"
       },
@@ -6898,20 +6888,15 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-2",
-        "value": 2
+        "id": "reach-1",
+        "value": 1
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 2,
+      "relationCount": 1,
       "connections": [
-        {
-          "id": "bra.federal.bcb",
-          "strength": 0.8,
-          "label": "Control"
-        },
         {
           "id": "bra.federal.fazenda",
           "strength": 1,
@@ -6922,11 +6907,6 @@
         {
           "url": "https://www.gov.br/susep/pt-br",
           "title": "Superintendência de Seguros Privados",
-          "linkLabel": "Institutional source"
-        },
-        {
-          "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-          "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Institutional source"
         },
         {
@@ -8156,7 +8136,7 @@
       "number": 167,
       "title": "Banco Central",
       "summary": "Runs monetary policy, regulates the financial system and operates core payment infrastructure.",
-      "description": "Banco Central do Brasil\n\nFederal · Autarchy · Finance and investment\n\n**What it does:** regulates, operates infrastructure, plans.\n\n**Capabilities it bears on:** Coordination, Building, Adaptability.\n\n**Authority.** has members appointed by Presidência; has appointments approved by Senado.\n\n**Control.** regulates CVM; regulates Susep; regulates Caixa; regulates Banco do Brasil; regulates BNDES.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** uses evidence produced by IMF.",
+      "description": "Banco Central do Brasil\n\nFederal · Autarchy · Finance and investment\n\n**What it does:** regulates, operates infrastructure, plans.\n\n**Capabilities it bears on:** Coordination, Building, Adaptability.\n\n**Authority.** has members appointed by Presidência; has appointments approved by Senado.\n\n**Control.** regulates Caixa; regulates Banco do Brasil; regulates BNDES.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** uses evidence produced by IMF.",
       "system": {
         "id": "finance_investment"
       },
@@ -8174,18 +8154,8 @@
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 8,
+      "relationCount": 6,
       "connections": [
-        {
-          "id": "bra.federal.cvm",
-          "strength": 0.8,
-          "label": "Control"
-        },
-        {
-          "id": "bra.federal.susep",
-          "strength": 0.8,
-          "label": "Control"
-        },
         {
           "id": "bra.federal.caixa",
           "strength": 0.8,
@@ -8221,11 +8191,6 @@
         {
           "url": "https://www.bcb.gov.br/estabilidadefinanceira",
           "title": "Estabilidade financeira",
-          "linkLabel": "Institutional source"
-        },
-        {
-          "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-          "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Institutional source"
         },
         {

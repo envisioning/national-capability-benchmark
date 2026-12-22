@@ -10578,36 +10578,6 @@
   ],
   "edges": [
     {
-      "id": "bcb-regulates-cvm",
-      "sourceId": "bra.federal.bcb",
-      "targetId": "bra.federal.cvm",
-      "relation": "regulates",
-      "dimensions": [
-        "trust",
-        "building"
-      ],
-      "source": {
-        "title": "Banco Central do Brasil, institucional",
-        "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-        "retrievedAt": "2026-08-28"
-      }
-    },
-    {
-      "id": "bcb-regulates-susep",
-      "sourceId": "bra.federal.bcb",
-      "targetId": "bra.federal.susep",
-      "relation": "regulates",
-      "dimensions": [
-        "trust",
-        "building"
-      ],
-      "source": {
-        "title": "Banco Central do Brasil, institucional",
-        "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-        "retrievedAt": "2026-08-28"
-      }
-    },
-    {
       "id": "sp-civil-police-evidence-prosecution",
       "sourceId": "bra.sp.civil_police",
       "targetId": "bra.sp.mpsp",

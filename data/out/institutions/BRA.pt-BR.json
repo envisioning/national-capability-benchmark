@@ -2,7 +2,7 @@
   "project": {
     "id": "ncb-institutions-bra",
     "title": "Brasil",
-    "summary": "381 instituições, 403 relações registradas",
+    "summary": "381 instituições, 401 relações registradas",
     "description": "Primeiro recorte da infraestrutura institucional brasileira: instituições previstas na Constituição, órgãos de controle e organizações que concentram financiamento, dados, formação, ciência, tecnologia e capacidade de entrega. São Paulo é o primeiro piloto subnacional."
   },
   "allJurisdictions": [
@@ -6833,7 +6833,7 @@
       "number": 150,
       "title": "CVM",
       "summary": "Regula o mercado de valores mobiliários e protege investidores com transparência e supervisão.",
-      "description": "Comissão de Valores Mobiliários\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** é regulada por Banco Central.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Comissão de Valores Mobiliários\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6844,20 +6844,15 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-2",
-        "value": 2
+        "id": "reach-1",
+        "value": 1
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 2,
+      "relationCount": 1,
       "connections": [
-        {
-          "id": "bra.federal.bcb",
-          "strength": 0.8,
-          "label": "Controle"
-        },
         {
           "id": "bra.federal.fazenda",
           "strength": 1,
@@ -6868,11 +6863,6 @@
         {
           "url": "https://www.gov.br/cvm/pt-br",
           "title": "Comissão de Valores Mobiliários",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-          "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Fonte institucional"
         },
         {
@@ -6887,7 +6877,7 @@
       "number": 151,
       "title": "Susep",
       "summary": "Supervisiona seguros, resseguros, capitalização e previdência aberta.",
-      "description": "Superintendência de Seguros Privados\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** é regulada por Banco Central.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Superintendência de Seguros Privados\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6898,20 +6888,15 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-2",
-        "value": 2
+        "id": "reach-1",
+        "value": 1
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 2,
+      "relationCount": 1,
       "connections": [
-        {
-          "id": "bra.federal.bcb",
-          "strength": 0.8,
-          "label": "Controle"
-        },
         {
           "id": "bra.federal.fazenda",
           "strength": 1,
@@ -6922,11 +6907,6 @@
         {
           "url": "https://www.gov.br/susep/pt-br",
           "title": "Superintendência de Seguros Privados",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-          "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Fonte institucional"
         },
         {
@@ -8156,7 +8136,7 @@
       "number": 167,
       "title": "Banco Central",
       "summary": "Conduz a política monetária, regula o sistema financeiro e opera partes centrais da infraestrutura de pagamentos.",
-      "description": "Banco Central do Brasil\n\nFederal · Autarquia · Financiamento e investimento\n\n**O que faz:** regula, opera infraestrutura, planeja.\n\n**Capacidades relacionadas:** Coordenação, Construção, Adaptação.\n\n**Autoridade.** tem integrantes nomeados por Presidência; tem nomeações aprovadas por Senado.\n\n**Controle.** regula CVM; regula Susep; regula Caixa; regula Banco do Brasil; regula BNDES.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por FMI.",
+      "description": "Banco Central do Brasil\n\nFederal · Autarquia · Financiamento e investimento\n\n**O que faz:** regula, opera infraestrutura, planeja.\n\n**Capacidades relacionadas:** Coordenação, Construção, Adaptação.\n\n**Autoridade.** tem integrantes nomeados por Presidência; tem nomeações aprovadas por Senado.\n\n**Controle.** regula Caixa; regula Banco do Brasil; regula BNDES.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por FMI.",
       "system": {
         "id": "finance_investment"
       },
@@ -8174,18 +8154,8 @@
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 8,
+      "relationCount": 6,
       "connections": [
-        {
-          "id": "bra.federal.cvm",
-          "strength": 0.8,
-          "label": "Controle"
-        },
-        {
-          "id": "bra.federal.susep",
-          "strength": 0.8,
-          "label": "Controle"
-        },
         {
           "id": "bra.federal.caixa",
           "strength": 0.8,
@@ -8221,11 +8191,6 @@
         {
           "url": "https://www.bcb.gov.br/estabilidadefinanceira",
           "title": "Estabilidade financeira",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
-          "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Fonte institucional"
         },
         {
