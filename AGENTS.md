@@ -770,6 +770,14 @@ below, serves production.
   both hosts.
 - The objection ledger (`POST /api/challenge/...`) appends to
   `data/disputes`. The Worker cannot write files, so there it answers 503.
+- `apps/web/worker.js` is the Worker entry. It wraps the OpenNext handler and
+  lets Cloudflare keep every 200 page for a day (`cache` in `wrangler.jsonc`),
+  keyed by path, query and Worker version, so a deploy empties the cache.
+  `Cf-Cache-Status: HIT` means the Worker did not run. A page must not depend
+  on a cookie, a header or the reader's country: everybody gets the same copy.
+  A route that must run every time goes in `cacheable()`.
+- `worker.js` logs every 5xx and 1% of the other requests that reach it.
+  Request logs per invocation are off, because logs are billed by volume.
 - The adapter needs Next >= 16.4.5. Bump Next and the adapter together.
 
 ### Vercel
