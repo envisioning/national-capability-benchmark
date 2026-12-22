@@ -2,7 +2,7 @@
   "project": {
     "id": "ncb-institutions-bra",
     "title": "Brasil",
-    "summary": "366 instituições, 382 relações registradas",
+    "summary": "381 instituições, 404 relações registradas",
     "description": "Primeiro recorte da infraestrutura institucional brasileira: instituições previstas na Constituição, órgãos de controle e organizações que concentram financiamento, dados, formação, ciência, tecnologia e capacidade de entrega. São Paulo é o primeiro piloto subnacional."
   },
   "allJurisdictions": [
@@ -258,7 +258,7 @@
       "label": "Estadual",
       "summary": "",
       "color": {
-        "hex": "#8b93b5"
+        "hex": "#959aab"
       }
     },
     {
@@ -266,7 +266,7 @@
       "label": "Municipal",
       "summary": "",
       "color": {
-        "hex": "#c9cfe6"
+        "hex": "#d0d3df"
       }
     },
     {
@@ -274,7 +274,7 @@
       "label": "Fora do Estado",
       "summary": "",
       "color": {
-        "hex": "#5c6180"
+        "hex": "#656877"
       }
     },
     {
@@ -282,7 +282,7 @@
       "label": "Global",
       "summary": "",
       "color": {
-        "hex": "#3b3f5c"
+        "hex": "#434554"
       }
     }
   ],
@@ -4904,7 +4904,7 @@
       "number": 109,
       "title": "MJSP",
       "summary": "Coordena a política federal de justiça e segurança pública e articula o sistema nacional de segurança.",
-      "description": "Ministério da Justiça e Segurança Pública\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Coordenação, Confiança, Adaptação.\n\n**Autoridade.** tem vínculo administrativo com PF; tem vínculo administrativo com PRF.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "description": "Ministério da Justiça e Segurança Pública\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Coordenação, Confiança, Adaptação.\n\n**Autoridade.** tem vínculo administrativo com PF; tem vínculo administrativo com PRF; tem vínculo administrativo com Cade; tem vínculo administrativo com ANPD; tem vínculo administrativo com Abin.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
       "system": {
         "id": "public_security_defense"
       },
@@ -4915,14 +4915,14 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-3",
-        "value": 3
+        "id": "reach-4",
+        "value": 4
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 3,
+      "relationCount": 6,
       "connections": [
         {
           "id": "bra.federal.presidency",
@@ -4938,6 +4938,21 @@
           "id": "bra.federal.prf",
           "strength": 1,
           "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.cade",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.anpd",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.abin",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -4949,6 +4964,21 @@
         {
           "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
           "title": "Constituição da República Federativa do Brasil",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12881.htm",
+          "title": "Decreto nº 12.881, ANPD",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1405.htm",
+          "title": "Medida Provisória nº 1.405, ABIN",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -5066,7 +5096,7 @@
       "number": 112,
       "title": "Defesa",
       "summary": "Coordena a política de defesa nacional e a administração das Forças Armadas.",
-      "description": "Ministério da Defesa\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** governa, coordena, defende o país.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Construção.\n\n**Autoridade.** é vinculada a GSI.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "description": "Ministério da Defesa\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** governa, coordena, defende o país.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
       "system": {
         "id": "public_security_defense"
       },
@@ -5077,24 +5107,19 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-2",
-        "value": 2
+        "id": "reach-1",
+        "value": 1
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 2,
+      "relationCount": 1,
       "connections": [
         {
           "id": "bra.federal.presidency",
           "strength": 0.35,
           "label": "Trabalho conjunto"
-        },
-        {
-          "id": "bra.federal.gsi",
-          "strength": 1,
-          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -5115,9 +5140,146 @@
       "number": 113,
       "title": "GSI",
       "summary": "Assessora a Presidência em segurança institucional, infraestrutura crítica e coordenação de inteligência.",
-      "description": "Gabinete de Segurança Institucional da Presidência da República\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** coordena, protege, produz inteligência.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Confiança.\n\n**Autoridade.** tem vínculo administrativo com Defesa; é vinculada a Abin.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "description": "Gabinete de Segurança Institucional da Presidência da República\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** coordena, protege, produz inteligência.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Confiança.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
       "system": {
         "id": "public_security_defense"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/gsi/pt-br",
+          "title": "Gabinete de Segurança Institucional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "title": "Constituição da República Federativa do Brasil",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.abin",
+      "number": 114,
+      "title": "Abin",
+      "summary": "Produz inteligência para decisões de Estado e coordena o sistema brasileiro de inteligência.",
+      "description": "Agência Brasileira de Inteligência\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** produz inteligência, produz evidência, coordena.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Confiança.\n\n**Autoridade.** é vinculada a MJSP.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "system": {
+        "id": "public_security_defense"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.mjsp",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/abin/pt-br",
+          "title": "Agência Brasileira de Inteligência",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1405.htm",
+          "title": "Medida Provisória nº 1.405, ABIN",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.tse",
+      "number": 115,
+      "title": "TSE",
+      "summary": "Organiza as eleições, administra a Justiça Eleitoral e julga conflitos eleitorais.",
+      "description": "Tribunal Superior Eleitoral\n\nFederal · Órgão constitucional · Autoridade democrática\n\n**O que faz:** coordena, julga conflitos, controla atos públicos.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Propósito compartilhado.\n\n**Autoridade.** tem integrantes nomeados por Presidência.\n\n**Controle.** tem atos controlados por CNJ.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "system": {
+        "id": "democratic_authority"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-2",
+        "value": 2
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 2,
+      "connections": [
+        {
+          "id": "bra.federal.cnj",
+          "strength": 0.8,
+          "label": "Controle"
+        },
+        {
+          "id": "bra.federal.presidency",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tse.jus.br/institucional",
+          "title": "Tribunal Superior Eleitoral, institucional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "title": "Constituição da República Federativa do Brasil",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.cnj",
+      "number": 116,
+      "title": "CNJ",
+      "summary": "Supervisiona a gestão administrativa e financeira do Judiciário e publica dados da Justiça.",
+      "description": "Conselho Nacional de Justiça\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** controla atos públicos, coordena, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** controla atos de STJ; controla atos de TST; controla atos de TSE.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "system": {
+        "id": "justice_rights"
       },
       "level": {
         "id": "federal"
@@ -5136,149 +5298,17 @@
       "relationCount": 3,
       "connections": [
         {
-          "id": "bra.federal.presidency",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        },
-        {
-          "id": "bra.federal.defesa",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.abin",
-          "strength": 1,
-          "label": "Autoridade"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/gsi/pt-br",
-          "title": "Gabinete de Segurança Institucional",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-          "title": "Constituição da República Federativa do Brasil",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/defesa/pt-br",
-          "title": "Ministério da Defesa",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.abin",
-      "number": 114,
-      "title": "Abin",
-      "summary": "Produz inteligência para decisões de Estado e coordena o sistema brasileiro de inteligência.",
-      "description": "Agência Brasileira de Inteligência\n\nFederal · Administração direta · Segurança pública e defesa\n\n**O que faz:** produz inteligência, produz evidência, coordena.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Confiança.\n\n**Autoridade.** tem vínculo administrativo com GSI.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
-      "system": {
-        "id": "public_security_defense"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-1",
-        "value": 1
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 1,
-      "connections": [
-        {
-          "id": "bra.federal.gsi",
-          "strength": 1,
-          "label": "Autoridade"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/abin/pt-br",
-          "title": "Agência Brasileira de Inteligência",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/gsi/pt-br",
-          "title": "Gabinete de Segurança Institucional",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.tse",
-      "number": 115,
-      "title": "TSE",
-      "summary": "Organiza as eleições, administra a Justiça Eleitoral e julga conflitos eleitorais.",
-      "description": "Tribunal Superior Eleitoral\n\nFederal · Órgão constitucional · Autoridade democrática\n\n**O que faz:** coordena, julga conflitos, controla atos públicos.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Propósito compartilhado.\n\n**Autoridade.** é vinculada a STF.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
-      "system": {
-        "id": "democratic_authority"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-1",
-        "value": 1
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 1,
-      "connections": [
-        {
-          "id": "bra.federal.stf",
-          "strength": 1,
-          "label": "Autoridade"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.tse.jus.br/institucional",
-          "title": "Tribunal Superior Eleitoral, institucional",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.cnj",
-      "number": 116,
-      "title": "CNJ",
-      "summary": "Supervisiona a gestão administrativa e financeira do Judiciário e publica dados da Justiça.",
-      "description": "Conselho Nacional de Justiça\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** controla atos públicos, coordena, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** controla atos de STJ.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
-      "system": {
-        "id": "justice_rights"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-1",
-        "value": 1
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 1,
-      "connections": [
-        {
           "id": "bra.federal.stj",
+          "strength": 0.8,
+          "label": "Controle"
+        },
+        {
+          "id": "bra.federal.tst",
+          "strength": 0.8,
+          "label": "Controle"
+        },
+        {
+          "id": "bra.federal.tse",
           "strength": 0.8,
           "label": "Controle"
         }
@@ -5287,6 +5317,11 @@
         {
           "url": "https://www.cnj.jus.br/sobre-o-cnj/",
           "title": "Conselho Nacional de Justiça, sobre o CNJ",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "title": "Constituição da República Federativa do Brasil",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -5335,7 +5370,7 @@
       "number": 118,
       "title": "DPU",
       "summary": "Presta assistência jurídica e defende os direitos de pessoas sem recursos em questões federais.",
-      "description": "Defensoria Pública da União\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** defende direitos, presta serviços, coordena.\n\n**Capacidades relacionadas:** Agência, Confiança, Propósito compartilhado.\n\n**Autoridade.** é vinculada a STF.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Defensoria Pública da União\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** defende direitos, presta serviços, coordena.\n\n**Capacidades relacionadas:** Agência, Confiança, Propósito compartilhado.\n\n**Autoridade.** tem integrantes nomeados por Presidência.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "justice_rights"
       },
@@ -5356,7 +5391,7 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.stf",
+          "id": "bra.federal.presidency",
           "strength": 1,
           "label": "Autoridade"
         }
@@ -5366,6 +5401,11 @@
           "url": "https://www.dpu.def.br/",
           "title": "Defensoria Pública da União",
           "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm",
+          "title": "Lei Complementar nº 80, Defensoria Pública",
+          "linkLabel": "Fonte institucional"
         }
       ]
     },
@@ -5374,7 +5414,7 @@
       "number": 119,
       "title": "TST",
       "summary": "Uniformiza a orientação da Justiça do Trabalho e julga processos de sua competência constitucional.",
-      "description": "Tribunal Superior do Trabalho\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** julga conflitos, coordena, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Aprendizagem.\n\n**Autoridade.** é vinculada a MPT.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Tribunal Superior do Trabalho\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** julga conflitos, coordena, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** tem atos controlados por CNJ.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "justice_rights"
       },
@@ -5395,15 +5435,20 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.mpt",
-          "strength": 1,
-          "label": "Autoridade"
+          "id": "bra.federal.cnj",
+          "strength": 0.8,
+          "label": "Controle"
         }
       ],
       "sources": [
         {
           "url": "https://www.tst.jus.br/institucional",
           "title": "Tribunal Superior do Trabalho, institucional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "title": "Constituição da República Federativa do Brasil",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -5413,7 +5458,7 @@
       "number": 120,
       "title": "MPT",
       "summary": "Defende direitos trabalhistas e move ações coletivas contra violações no trabalho.",
-      "description": "Ministério Público do Trabalho\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** promove a ação penal pública, controla atos públicos, defende direitos.\n\n**Capacidades relacionadas:** Confiança, Agência, Propósito compartilhado.\n\n**Autoridade.** tem vínculo administrativo com TST.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Ministério Público do Trabalho\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** promove a ação penal pública, controla atos públicos, defende direitos.\n\n**Capacidades relacionadas:** Confiança, Agência, Propósito compartilhado.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por PGR.",
       "system": {
         "id": "justice_rights"
       },
@@ -5434,9 +5479,9 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.tst",
-          "strength": 1,
-          "label": "Autoridade"
+          "id": "bra.federal.pgr",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
         }
       ],
       "sources": [
@@ -5446,8 +5491,8 @@
           "linkLabel": "Fonte institucional"
         },
         {
-          "url": "https://www.tst.jus.br/institucional",
-          "title": "Tribunal Superior do Trabalho, institucional",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "title": "Constituição da República Federativa do Brasil",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -5457,7 +5502,208 @@
       "number": 121,
       "title": "Receita Federal",
       "summary": "Administra tributos federais e a aduana, apoia a política tributária e combate ilícitos fiscais.",
-      "description": "Secretaria Especial da Receita Federal do Brasil\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** administra, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Confiança, Construção.\n\n**Autoridade.** é vinculada a Tesouro Nacional; é vinculada a PGFN.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para MPO.",
+      "description": "Secretaria Especial da Receita Federal do Brasil\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** administra, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Confiança, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para MPO.",
+      "system": {
+        "id": "finance_investment"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-2",
+        "value": 2
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 2,
+      "connections": [
+        {
+          "id": "bra.federal.mpo",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/institucional/competencias",
+          "title": "Receita Federal, competências",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+          "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.tesouro",
+      "number": 122,
+      "title": "Tesouro Nacional",
+      "summary": "Administra a dívida pública federal, as contas fiscais e os padrões de informação financeira do setor público.",
+      "description": "Secretaria do Tesouro Nacional\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** administra, planeja, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Construção, Confiança.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para MPO.",
+      "system": {
+        "id": "finance_investment"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-2",
+        "value": 2
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 2,
+      "connections": [
+        {
+          "id": "bra.federal.mpo",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/tesouronacional/pt-br",
+          "title": "Tesouro Nacional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+          "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.pgfn",
+      "number": 123,
+      "title": "PGFN",
+      "summary": "Representa a União em matéria tributária e cobra a dívida ativa federal.",
+      "description": "Procuradoria-Geral da Fazenda Nacional\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** representa juridicamente o Estado, administra, controla atos públicos.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "system": {
+        "id": "finance_investment"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/pgfn/pt-br",
+          "title": "Procuradoria-Geral da Fazenda Nacional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+          "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.inss",
+      "number": 124,
+      "title": "INSS",
+      "summary": "Opera o sistema federal de benefícios previdenciários por meio de uma rede nacional de atendimento.",
+      "description": "Instituto Nacional do Seguro Social\n\nFederal · Autarquia · Execução territorial\n\n**O que faz:** administra, presta serviços, opera infraestrutura.\n\n**Capacidades relacionadas:** Construção, Confiança, Agência.\n\n**Autoridade.** é vinculada a Previdência Social.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** executa junto com MDS; usa infraestrutura operada por Dataprev.",
+      "system": {
+        "id": "territorial_delivery"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-3",
+        "value": 3
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 3,
+      "connections": [
+        {
+          "id": "bra.federal.mds",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.dataprev",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mps",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/inss/pt-br",
+          "title": "Instituto Nacional do Seguro Social",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.dataprev.gov.br/conheca-dataprev-empresa",
+          "title": "Dataprev, a empresa",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.caixa",
+      "number": 125,
+      "title": "Caixa",
+      "summary": "Oferece serviços bancários públicos, financiamento habitacional e infraestrutura de pagamentos de programas federais.",
+      "description": "Caixa Econômica Federal\n\nFederal · Empresa pública · Financiamento e investimento\n\n**O que faz:** financia, opera infraestrutura, presta serviços.\n\n**Capacidades relacionadas:** Construção, Agência, Coordenação.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** é regulada por Banco Central; é auditada por TCU.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "finance_investment"
       },
@@ -5478,197 +5724,6 @@
       "relationCount": 3,
       "connections": [
         {
-          "id": "bra.federal.tesouro",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.pgfn",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.mpo",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/institucional/competencias",
-          "title": "Receita Federal, competências",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.tesouro",
-      "number": 122,
-      "title": "Tesouro Nacional",
-      "summary": "Administra a dívida pública federal, as contas fiscais e os padrões de informação financeira do setor público.",
-      "description": "Secretaria do Tesouro Nacional\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** administra, planeja, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Construção, Confiança.\n\n**Autoridade.** tem vínculo administrativo com Receita Federal.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para MPO.",
-      "system": {
-        "id": "finance_investment"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-2",
-        "value": 2
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 2,
-      "connections": [
-        {
-          "id": "bra.federal.receita",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.mpo",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/tesouronacional/pt-br",
-          "title": "Tesouro Nacional",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/institucional/competencias",
-          "title": "Receita Federal, competências",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.pgfn",
-      "number": 123,
-      "title": "PGFN",
-      "summary": "Representa a União em matéria tributária e cobra a dívida ativa federal.",
-      "description": "Procuradoria-Geral da Fazenda Nacional\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** representa juridicamente o Estado, administra, controla atos públicos.\n\n**Capacidades relacionadas:** Confiança, Coordenação, Construção.\n\n**Autoridade.** tem vínculo administrativo com Receita Federal.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
-      "system": {
-        "id": "finance_investment"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-1",
-        "value": 1
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 1,
-      "connections": [
-        {
-          "id": "bra.federal.receita",
-          "strength": 1,
-          "label": "Autoridade"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/pgfn/pt-br",
-          "title": "Procuradoria-Geral da Fazenda Nacional",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/institucional/competencias",
-          "title": "Receita Federal, competências",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.inss",
-      "number": 124,
-      "title": "INSS",
-      "summary": "Opera o sistema federal de benefícios previdenciários por meio de uma rede nacional de atendimento.",
-      "description": "Instituto Nacional do Seguro Social\n\nFederal · Autarquia · Execução territorial\n\n**O que faz:** administra, presta serviços, opera infraestrutura.\n\n**Capacidades relacionadas:** Construção, Confiança, Agência.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** executa junto com MDS; usa infraestrutura operada por Dataprev.",
-      "system": {
-        "id": "territorial_delivery"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-2",
-        "value": 2
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 2,
-      "connections": [
-        {
-          "id": "bra.federal.mds",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        },
-        {
-          "id": "bra.federal.dataprev",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/inss/pt-br",
-          "title": "Instituto Nacional do Seguro Social",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.dataprev.gov.br/conheca-dataprev-empresa",
-          "title": "Dataprev, a empresa",
-          "linkLabel": "Fonte institucional"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.caixa",
-      "number": 125,
-      "title": "Caixa",
-      "summary": "Oferece serviços bancários públicos, financiamento habitacional e infraestrutura de pagamentos de programas federais.",
-      "description": "Caixa Econômica Federal\n\nFederal · Empresa pública · Financiamento e investimento\n\n**O que faz:** financia, opera infraestrutura, presta serviços.\n\n**Capacidades relacionadas:** Construção, Agência, Coordenação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** é regulada por Banco Central; é auditada por TCU.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
-      "system": {
-        "id": "finance_investment"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-2",
-        "value": 2
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 2,
-      "connections": [
-        {
           "id": "bra.federal.bcb",
           "strength": 0.8,
           "label": "Controle"
@@ -5677,6 +5732,11 @@
           "id": "bra.federal.tcu",
           "strength": 0.8,
           "label": "Controle"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -5694,6 +5754,11 @@
           "url": "https://portal.tcu.gov.br/institucional/conheca-o-tcu/competencias/",
           "title": "Competências do TCU",
           "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
+          "linkLabel": "Fonte institucional"
         }
       ]
     },
@@ -5702,7 +5767,7 @@
       "number": 126,
       "title": "Banco do Brasil",
       "summary": "Oferece serviços bancários, crédito agrícola e pagamentos com mandato público e rede nacional.",
-      "description": "Banco do Brasil\n\nFederal · Sociedade de economia mista · Financiamento e investimento\n\n**O que faz:** financia, opera infraestrutura, presta serviços.\n\n**Capacidades relacionadas:** Construção, Agência, Coordenação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** é regulada por Banco Central; é auditada por TCU.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Banco do Brasil\n\nFederal · Sociedade de economia mista · Financiamento e investimento\n\n**O que faz:** financia, opera infraestrutura, presta serviços.\n\n**Capacidades relacionadas:** Construção, Agência, Coordenação.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** é regulada por Banco Central; é auditada por TCU.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "finance_investment"
       },
@@ -5713,14 +5778,14 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-2",
-        "value": 2
+        "id": "reach-3",
+        "value": 3
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 2,
+      "relationCount": 3,
       "connections": [
         {
           "id": "bra.federal.bcb",
@@ -5731,6 +5796,11 @@
           "id": "bra.federal.tcu",
           "strength": 0.8,
           "label": "Controle"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -5747,6 +5817,11 @@
         {
           "url": "https://portal.tcu.gov.br/institucional/conheca-o-tcu/competencias/",
           "title": "Competências do TCU",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -6216,7 +6291,7 @@
       "number": 137,
       "title": "ANPD",
       "summary": "Orienta e fiscaliza a proteção de dados pessoais no Brasil.",
-      "description": "Autoridade Nacional de Proteção de Dados\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, coordena.\n\n**Capacidades relacionadas:** Confiança, Adaptação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por MGI.",
+      "description": "Agência Nacional de Proteção de Dados\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, coordena.\n\n**Capacidades relacionadas:** Confiança, Adaptação.\n\n**Autoridade.** é vinculada a MJSP.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6237,20 +6312,15 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.mgi",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
+          "id": "bra.federal.mjsp",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
         {
-          "url": "https://www.gov.br/anpd/pt-br",
-          "title": "Autoridade Nacional de Proteção de Dados",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/gestao/pt-br/acesso-a-informacao/institucional/competencias",
-          "title": "MGI, competências",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12881.htm",
+          "title": "Decreto nº 12.881, ANPD",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -6348,7 +6418,7 @@
       "number": 140,
       "title": "Transportes",
       "summary": "Coordena a política federal de transportes terrestres e o planejamento de infraestrutura.",
-      "description": "Ministério dos Transportes\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Construção, Coordenação, Adaptação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** coordena ANTT; coordena Anac; coordena Antaq.",
+      "description": "Ministério dos Transportes\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Construção, Coordenação, Adaptação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** coordena ANTT.",
       "system": {
         "id": "strategy_management"
       },
@@ -6359,27 +6429,17 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-3",
-        "value": 3
+        "id": "reach-1",
+        "value": 1
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 3,
+      "relationCount": 1,
       "connections": [
         {
           "id": "bra.federal.antt",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        },
-        {
-          "id": "bra.federal.anac",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        },
-        {
-          "id": "bra.federal.antaq",
           "strength": 0.35,
           "label": "Trabalho conjunto"
         }
@@ -6612,7 +6672,7 @@
       "number": 146,
       "title": "Anac",
       "summary": "Regula a segurança da aviação civil, o acesso ao mercado e as concessões aeroportuárias.",
-      "description": "Agência Nacional de Aviação Civil\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Transportes.",
+      "description": "Agência Nacional de Aviação Civil\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Portos e Aeroportos.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6633,9 +6693,9 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.transport",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
+          "id": "bra.federal.mpor",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -6645,8 +6705,8 @@
           "linkLabel": "Fonte institucional"
         },
         {
-          "url": "https://www.gov.br/transportes/pt-br",
-          "title": "Ministério dos Transportes",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11354.htm",
+          "title": "Decreto nº 11.354, estrutura do Ministério de Portos e Aeroportos",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -6656,7 +6716,7 @@
       "number": 147,
       "title": "Antaq",
       "summary": "Regula o transporte aquaviário e as instalações portuárias sob competência federal.",
-      "description": "Agência Nacional de Transportes Aquaviários\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Transportes.",
+      "description": "Agência Nacional de Transportes Aquaviários\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Portos e Aeroportos.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6677,9 +6737,9 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.transport",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
+          "id": "bra.federal.mpor",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -6689,8 +6749,8 @@
           "linkLabel": "Fonte institucional"
         },
         {
-          "url": "https://www.gov.br/transportes/pt-br",
-          "title": "Ministério dos Transportes",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11354.htm",
+          "title": "Decreto nº 11.354, estrutura do Ministério de Portos e Aeroportos",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -6788,7 +6848,7 @@
       "number": 150,
       "title": "CVM",
       "summary": "Regula o mercado de valores mobiliários e protege investidores com transparência e supervisão.",
-      "description": "Comissão de Valores Mobiliários\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** é regulada por Banco Central.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Comissão de Valores Mobiliários\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** é regulada por Banco Central.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6799,19 +6859,24 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-1",
-        "value": 1
+        "id": "reach-2",
+        "value": 2
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 1,
+      "relationCount": 2,
       "connections": [
         {
           "id": "bra.federal.bcb",
           "strength": 0.8,
           "label": "Controle"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -6824,6 +6889,11 @@
           "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
           "title": "Banco Central do Brasil, institucional",
           "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
+          "linkLabel": "Fonte institucional"
         }
       ]
     },
@@ -6832,7 +6902,7 @@
       "number": 151,
       "title": "Susep",
       "summary": "Supervisiona seguros, resseguros, capitalização e previdência aberta.",
-      "description": "Superintendência de Seguros Privados\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** é regulada por Banco Central.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Superintendência de Seguros Privados\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, controla atos públicos, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Construção.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** é regulada por Banco Central.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -6843,19 +6913,24 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-1",
-        "value": 1
+        "id": "reach-2",
+        "value": 2
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 1,
+      "relationCount": 2,
       "connections": [
         {
           "id": "bra.federal.bcb",
           "strength": 0.8,
           "label": "Controle"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -6867,6 +6942,11 @@
         {
           "url": "https://www.bcb.gov.br/estabilidadefinanceira/regulacao",
           "title": "Banco Central do Brasil, institucional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -6920,7 +7000,7 @@
       "number": 153,
       "title": "Presidência",
       "summary": "Dirige o Poder Executivo federal, coordena o governo e transforma prioridades políticas em decisões administrativas.",
-      "description": "Presidência da República\n\nFederal · Órgão constitucional · Autoridade democrática\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Propósito compartilhado.\n\n**Autoridade.** nomeia integrantes de STF; nomeia integrantes de STJ; nomeia integrantes de PGR; nomeia integrantes de AGU; nomeia integrantes de Banco Central.\n\n**Controle.** é auditada por TCU; é auditada por CGU.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** coordena MJSP; coordena Defesa; coordena GSI; coordena MTE; coordena MDS; coordena MMA; coordena MGI; coordena MPO; coordena MDIC; coordena MCTI; coordena MEC; coordena Mapa; coordena Saúde; tem pessoas formadas por Enap; usa evidência produzida por Ipea; executa junto com Governo de AC; executa junto com Governo de AL; executa junto com Governo de AP; executa junto com Governo de AM; executa junto com Governo de BA; executa junto com Governo de CE; executa junto com Governo do DF; executa junto com Governo de ES; executa junto com Governo de GO; executa junto com Governo de MA; executa junto com Governo de MT; executa junto com Governo de MS; executa junto com Governo de MG; executa junto com Governo de PA; executa junto com Governo de PB; executa junto com Governo de PR; executa junto com Governo de PE; executa junto com Governo de PI; executa junto com Governo de RJ; executa junto com Governo de RN; executa junto com Governo de RS; executa junto com Governo de RO; executa junto com Governo de RR; executa junto com Governo de SC; executa junto com Governo de SE; executa junto com Governo de TO.",
+      "description": "Presidência da República\n\nFederal · Órgão constitucional · Autoridade democrática\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Propósito compartilhado.\n\n**Autoridade.** nomeia integrantes de STF; nomeia integrantes de STJ; nomeia integrantes de PGR; nomeia integrantes de AGU; nomeia integrantes de Banco Central; nomeia integrantes de TSE; nomeia integrantes de DPU.\n\n**Controle.** é auditada por TCU; é auditada por CGU.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** coordena MJSP; coordena Defesa; coordena GSI; coordena MTE; coordena MDS; coordena MMA; coordena MGI; coordena MPO; coordena MDIC; coordena MCTI; coordena MEC; coordena Mapa; coordena Saúde; tem pessoas formadas por Enap; usa evidência produzida por Ipea; executa junto com Governo de AC; executa junto com Governo de AL; executa junto com Governo de AP; executa junto com Governo de AM; executa junto com Governo de BA; executa junto com Governo de CE; executa junto com Governo do DF; executa junto com Governo de ES; executa junto com Governo de GO; executa junto com Governo de MA; executa junto com Governo de MT; executa junto com Governo de MS; executa junto com Governo de MG; executa junto com Governo de PA; executa junto com Governo de PB; executa junto com Governo de PR; executa junto com Governo de PE; executa junto com Governo de PI; executa junto com Governo de RJ; executa junto com Governo de RN; executa junto com Governo de RS; executa junto com Governo de RO; executa junto com Governo de RR; executa junto com Governo de SC; executa junto com Governo de SE; executa junto com Governo de TO; coordena Casa Civil; coordena Secretaria-Geral; coordena Fazenda; coordena Itamaraty; coordena Previdência Social; coordena Portos e Aeroportos; coordena Cidades; coordena Cultura; coordena Direitos Humanos; coordena Igualdade Racial; coordena Mulheres; coordena Empreendedorismo; coordena Pesca; coordena Esporte; coordena Turismo.",
       "system": {
         "id": "democratic_authority"
       },
@@ -6938,7 +7018,7 @@
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 48,
+      "relationCount": 65,
       "connections": [
         {
           "id": "bra.federal.mjsp",
@@ -7179,6 +7259,91 @@
           "id": "bra.to.government",
           "strength": 0.35,
           "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.casacivil",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.secretariageral",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.fazenda",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mre",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mps",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mpor",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.cidades",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.minc",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mdhc",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mir",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mmulheres",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.memp",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mpa",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mesporte",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.mtur",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.tse",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.dpu",
+          "strength": 1,
+          "label": "Autoridade"
         }
       ],
       "sources": [
@@ -7220,6 +7385,11 @@
         {
           "url": "https://www.ipea.gov.br/portal/",
           "title": "Ipea, missão",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm",
+          "title": "Lei Complementar nº 80, Defensoria Pública",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -7347,7 +7517,7 @@
       "number": 156,
       "title": "STF",
       "summary": "Guarda a Constituição e decide se leis e atos dos governos respeitam seus limites.",
-      "description": "Supremo Tribunal Federal\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** julga conflitos, controla a constitucionalidade.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Coordenação.\n\n**Autoridade.** tem vínculo administrativo com TSE; tem vínculo administrativo com DPU; tem integrantes nomeados por Presidência; tem nomeações aprovadas por Senado.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Supremo Tribunal Federal\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** julga conflitos, controla a constitucionalidade.\n\n**Capacidades relacionadas:** Confiança, Adaptação, Coordenação.\n\n**Autoridade.** tem integrantes nomeados por Presidência; tem nomeações aprovadas por Senado.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "justice_rights"
       },
@@ -7358,25 +7528,15 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-3",
-        "value": 3
+        "id": "reach-2",
+        "value": 2
       },
       "mandate": {
         "id": "mandate-2",
         "value": 2
       },
-      "relationCount": 4,
+      "relationCount": 2,
       "connections": [
-        {
-          "id": "bra.federal.tse",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.dpu",
-          "strength": 1,
-          "label": "Autoridade"
-        },
         {
           "id": "bra.federal.presidency",
           "strength": 1,
@@ -7392,16 +7552,6 @@
         {
           "url": "https://portal.stf.jus.br/textos/verTexto.asp?servico=sobreStfConhecaStfinstitucional",
           "title": "STF, institucional",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.tse.jus.br/institucional",
-          "title": "Tribunal Superior Eleitoral, institucional",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.dpu.def.br/",
-          "title": "Defensoria Pública da União",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -7529,7 +7679,7 @@
       "number": 159,
       "title": "PGR",
       "summary": "Chefia o Ministério Público da União e atua em processos de interesse público perante os tribunais superiores.",
-      "description": "Procuradoria-Geral da República\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** promove a ação penal pública.\n\n**Capacidades relacionadas:** Confiança, Agência.\n\n**Autoridade.** tem integrantes nomeados por Presidência; tem nomeações aprovadas por Senado.\n\n**Controle.** tem atos controlados por CNMP.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por PF.",
+      "description": "Procuradoria-Geral da República\n\nFederal · Órgão constitucional · Justiça e direitos\n\n**O que faz:** promove a ação penal pública.\n\n**Capacidades relacionadas:** Confiança, Agência.\n\n**Autoridade.** tem integrantes nomeados por Presidência; tem nomeações aprovadas por Senado.\n\n**Controle.** tem atos controlados por CNMP.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por PF; coordena MPT.",
       "system": {
         "id": "justice_rights"
       },
@@ -7540,14 +7690,14 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-3",
-        "value": 3
+        "id": "reach-4",
+        "value": 4
       },
       "mandate": {
         "id": "mandate-1",
         "value": 1
       },
-      "relationCount": 4,
+      "relationCount": 5,
       "connections": [
         {
           "id": "bra.federal.pf",
@@ -7568,6 +7718,11 @@
           "id": "bra.federal.senate",
           "strength": 1,
           "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.mpt",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
         }
       ],
       "sources": [
@@ -7696,7 +7851,7 @@
       "number": 162,
       "title": "MGI",
       "summary": "Organiza a gestão federal, o serviço público, o governo digital e parte das empresas e sistemas administrativos da União.",
-      "description": "Ministério da Gestão e da Inovação em Serviços Públicos\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** coordena, planeja, opera infraestrutura.\n\n**Capacidades relacionadas:** Coordenação, Aprendizagem, Adaptação.\n\n**Autoridade.** tem vínculo administrativo com Enap; tem vínculo administrativo com IBGE; tem vínculo administrativo com Serpro; tem vínculo administrativo com Dataprev.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** coordena ANPD; é coordenada por Presidência.",
+      "description": "Ministério da Gestão e da Inovação em Serviços Públicos\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** coordena, planeja, opera infraestrutura.\n\n**Capacidades relacionadas:** Coordenação, Aprendizagem, Adaptação.\n\n**Autoridade.** tem vínculo administrativo com Enap; tem vínculo administrativo com Dataprev.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
       "system": {
         "id": "strategy_management"
       },
@@ -7707,20 +7862,15 @@
         "id": "BR"
       },
       "reach": {
-        "id": "reach-4",
-        "value": 4
+        "id": "reach-3",
+        "value": 3
       },
       "mandate": {
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 6,
+      "relationCount": 3,
       "connections": [
-        {
-          "id": "bra.federal.anpd",
-          "strength": 0.35,
-          "label": "Trabalho conjunto"
-        },
         {
           "id": "bra.federal.presidency",
           "strength": 0.35,
@@ -7728,16 +7878,6 @@
         },
         {
           "id": "bra.federal.enap",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.ibge",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.serpro",
           "strength": 1,
           "label": "Autoridade"
         },
@@ -7764,11 +7904,6 @@
           "linkLabel": "Fonte institucional"
         },
         {
-          "url": "https://www.serpro.gov.br/menu/quem-somos/a-empresa",
-          "title": "Serpro, a empresa",
-          "linkLabel": "Fonte institucional"
-        },
-        {
           "url": "https://www.dataprev.gov.br/conheca-dataprev-empresa",
           "title": "Dataprev, a empresa",
           "linkLabel": "Fonte institucional"
@@ -7780,7 +7915,7 @@
       "number": 163,
       "title": "MPO",
       "summary": "Coordena o planejamento e o orçamento federal e acompanha prioridades de médio prazo.",
-      "description": "Ministério do Planejamento e Orçamento\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** planeja, coordena.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Construção.\n\n**Autoridade.** tem vínculo administrativo com Ipea.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por Receita Federal; usa evidência produzida por Tesouro Nacional; é coordenada por Presidência; usa evidência produzida por IBGE.",
+      "description": "Ministério do Planejamento e Orçamento\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** planeja, coordena.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Construção.\n\n**Autoridade.** tem vínculo administrativo com Ipea; tem vínculo administrativo com IBGE.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por Receita Federal; usa evidência produzida por Tesouro Nacional; é coordenada por Presidência; usa evidência produzida por IBGE.",
       "system": {
         "id": "strategy_management"
       },
@@ -7798,7 +7933,7 @@
         "id": "mandate-2",
         "value": 2
       },
-      "relationCount": 5,
+      "relationCount": 6,
       "connections": [
         {
           "id": "bra.federal.receita",
@@ -7850,6 +7985,11 @@
         {
           "url": "https://www.ibge.gov.br/acesso-informacao/institucional/competencias.html",
           "title": "Competências do IBGE",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -7913,7 +8053,7 @@
       "number": 165,
       "title": "IBGE",
       "summary": "Produz as estatísticas, os censos e as informações geográficas oficiais usadas pelo país.",
-      "description": "Instituto Brasileiro de Geografia e Estatística\n\nFederal · Fundação pública · Dados e infraestrutura digital\n\n**O que faz:** produz evidência, faz pesquisa.\n\n**Capacidades relacionadas:** Antecipação, Aprendizagem, Coordenação.\n\n**Autoridade.** é vinculada a MGI.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para MPO; produz evidência para Governo de SP; produz evidência para ONU.",
+      "description": "Instituto Brasileiro de Geografia e Estatística\n\nFederal · Fundação pública · Dados e infraestrutura digital\n\n**O que faz:** produz evidência, faz pesquisa.\n\n**Capacidades relacionadas:** Antecipação, Aprendizagem, Coordenação.\n\n**Autoridade.** é vinculada a MPO.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para MPO; produz evidência para Governo de SP; produz evidência para ONU.",
       "system": {
         "id": "data_digital"
       },
@@ -7933,11 +8073,6 @@
       },
       "relationCount": 4,
       "connections": [
-        {
-          "id": "bra.federal.mgi",
-          "strength": 1,
-          "label": "Autoridade"
-        },
         {
           "id": "bra.federal.mpo",
           "strength": 0.35,
@@ -7961,13 +8096,13 @@
           "linkLabel": "Fonte institucional"
         },
         {
-          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
-          "title": "Órgãos do Governo",
+          "url": "https://odsbrasil.gov.br/",
+          "title": "Indicadores Brasileiros para os Objetivos de Desenvolvimento Sustentável, IBGE",
           "linkLabel": "Fonte institucional"
         },
         {
-          "url": "https://odsbrasil.gov.br/",
-          "title": "Indicadores Brasileiros para os Objetivos de Desenvolvimento Sustentável, IBGE",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -8130,7 +8265,7 @@
       "number": 168,
       "title": "MDIC",
       "summary": "Formula políticas de desenvolvimento produtivo, comércio exterior, indústria e serviços.",
-      "description": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** planeja, coordena, regula.\n\n**Capacidades relacionadas:** Construção, Agência, Antecipação.\n\n**Autoridade.** tem vínculo administrativo com BNDES; tem vínculo administrativo com INPI; tem vínculo administrativo com Cade.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "description": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** planeja, coordena, regula.\n\n**Capacidades relacionadas:** Construção, Agência, Antecipação.\n\n**Autoridade.** tem vínculo administrativo com BNDES; tem vínculo administrativo com INPI.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
       "system": {
         "id": "strategy_management"
       },
@@ -8148,7 +8283,7 @@
         "id": "mandate-3",
         "value": 3
       },
-      "relationCount": 4,
+      "relationCount": 3,
       "connections": [
         {
           "id": "bra.federal.presidency",
@@ -8162,11 +8297,6 @@
         },
         {
           "id": "bra.federal.inpi",
-          "strength": 1,
-          "label": "Autoridade"
-        },
-        {
-          "id": "bra.federal.cade",
           "strength": 1,
           "label": "Autoridade"
         }
@@ -8190,11 +8320,6 @@
         {
           "url": "https://www.gov.br/inpi/pt-br/acesso-a-informacao/institucional",
           "title": "INPI, institucional",
-          "linkLabel": "Fonte institucional"
-        },
-        {
-          "url": "https://www.gov.br/cade/pt-br/acesso-a-informacao/institucional",
-          "title": "Cade, institucional",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -8768,7 +8893,7 @@
       "number": 180,
       "title": "Serpro",
       "summary": "Constrói e opera sistemas digitais usados pela administração federal.",
-      "description": "Serviço Federal de Processamento de Dados\n\nFederal · Empresa pública · Dados e infraestrutura digital\n\n**O que faz:** opera infraestrutura, presta serviços.\n\n**Capacidades relacionadas:** Construção, Coordenação, Adaptação.\n\n**Autoridade.** é vinculada a MGI.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Serviço Federal de Processamento de Dados\n\nFederal · Empresa pública · Dados e infraestrutura digital\n\n**O que faz:** opera infraestrutura, presta serviços.\n\n**Capacidades relacionadas:** Construção, Coordenação, Adaptação.\n\n**Autoridade.** é vinculada a Fazenda.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "data_digital"
       },
@@ -8789,7 +8914,7 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.mgi",
+          "id": "bra.federal.fazenda",
           "strength": 1,
           "label": "Autoridade"
         }
@@ -8798,6 +8923,11 @@
         {
           "url": "https://www.serpro.gov.br/menu/quem-somos/a-empresa",
           "title": "Serpro, a empresa",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -8851,7 +8981,7 @@
       "number": 182,
       "title": "Cade",
       "summary": "Defende a concorrência e julga atos de concentração e condutas anticompetitivas.",
-      "description": "Conselho Administrativo de Defesa Econômica\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, julga conflitos.\n\n**Capacidades relacionadas:** Confiança, Agência, Adaptação.\n\n**Autoridade.** é vinculada a MDIC.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Conselho Administrativo de Defesa Econômica\n\nFederal · Autarquia · Regulação\n\n**O que faz:** regula, julga conflitos.\n\n**Capacidades relacionadas:** Confiança, Agência, Adaptação.\n\n**Autoridade.** é vinculada a MJSP.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -8872,7 +9002,7 @@
       "relationCount": 1,
       "connections": [
         {
-          "id": "bra.federal.mdic",
+          "id": "bra.federal.mjsp",
           "strength": 1,
           "label": "Autoridade"
         }
@@ -8881,6 +9011,11 @@
         {
           "url": "https://www.gov.br/cade/pt-br/acesso-a-informacao/institucional",
           "title": "Cade, institucional",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
           "linkLabel": "Fonte institucional"
         }
       ]
@@ -18199,11 +18334,746 @@
       ]
     },
     {
-      "id": "global.un",
+      "id": "bra.federal.casacivil",
       "number": 360,
+      "title": "Casa Civil",
+      "summary": "Coordena e integra a ação do governo e avalia propostas segundo as diretrizes governamentais.",
+      "description": "Casa Civil da Presidência da República\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** coordena, planeja.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-2",
+        "value": 2
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/casacivil/pt-br",
+          "title": "Casa Civil da Presidência da República",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.secretariageral",
+      "number": 361,
+      "title": "Secretaria-Geral",
+      "summary": "Coordena as relações com a sociedade civil e o sistema nacional de participação social.",
+      "description": "Secretaria-Geral da Presidência da República\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** coordena, planeja.\n\n**Capacidades relacionadas:** Confiança, Propósito compartilhado, Coordenação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-2",
+        "value": 2
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/secretariageral/pt-br",
+          "title": "Secretaria-Geral da Presidência da República",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.fazenda",
+      "number": 362,
+      "title": "Fazenda",
+      "summary": "Define a política tributária e aduaneira e administra as finanças e as dívidas públicas.",
+      "description": "Ministério da Fazenda\n\nFederal · Administração direta · Financiamento e investimento\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Coordenação, Construção, Confiança.\n\n**Autoridade.** tem vínculo administrativo com Receita Federal; tem vínculo administrativo com Tesouro Nacional; tem vínculo administrativo com PGFN; tem vínculo administrativo com CVM; tem vínculo administrativo com Susep; tem vínculo administrativo com Serpro; tem vínculo administrativo com Caixa; tem vínculo administrativo com Banco do Brasil.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "finance_investment"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-4",
+        "value": 4
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 9,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.receita",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.tesouro",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.pgfn",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.cvm",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.susep",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.serpro",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.caixa",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.bb",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/fazenda/pt-br",
+          "title": "Ministério da Fazenda",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+          "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mre",
+      "number": 363,
+      "title": "Itamaraty",
+      "summary": "Conduz a política internacional, as relações diplomáticas e os serviços consulares.",
+      "description": "Ministério das Relações Exteriores\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Antecipação, Coordenação, Propósito compartilhado.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/mre/pt-br",
+          "title": "Ministério das Relações Exteriores",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mps",
+      "number": 364,
+      "title": "Previdência Social",
+      "summary": "Coordena a política federal de previdência social e previdência complementar.",
+      "description": "Ministério da Previdência Social\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Confiança, Construção, Coordenação.\n\n**Autoridade.** tem vínculo administrativo com INSS.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-2",
+        "value": 2
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 2,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.inss",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/previdencia/pt-br",
+          "title": "Ministério da Previdência Social",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+          "title": "Decreto nº 11.401, vinculação das entidades federais",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mpor",
+      "number": 365,
+      "title": "Portos e Aeroportos",
+      "summary": "Coordena a política federal de portos, vias navegáveis e transporte aéreo.",
+      "description": "Ministério de Portos e Aeroportos\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Construção, Coordenação, Adaptação.\n\n**Autoridade.** tem vínculo administrativo com Anac; tem vínculo administrativo com Antaq.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-3",
+        "value": 3
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 3,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        },
+        {
+          "id": "bra.federal.anac",
+          "strength": 1,
+          "label": "Autoridade"
+        },
+        {
+          "id": "bra.federal.antaq",
+          "strength": 1,
+          "label": "Autoridade"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/portos-e-aeroportos/pt-br",
+          "title": "Ministério de Portos e Aeroportos",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11354.htm",
+          "title": "Decreto nº 11.354, estrutura do Ministério de Portos e Aeroportos",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.cidades",
+      "number": 366,
+      "title": "Cidades",
+      "summary": "Coordena a política federal de desenvolvimento urbano, habitação, saneamento e mobilidade urbana.",
+      "description": "Ministério das Cidades\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Construção, Coordenação, Propósito compartilhado.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/cidades/pt-br",
+          "title": "Ministério das Cidades",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.minc",
+      "number": 367,
+      "title": "Cultura",
+      "summary": "Coordena a política nacional de cultura e das artes e a proteção do patrimônio cultural.",
+      "description": "Ministério da Cultura\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Propósito compartilhado, Aprendizagem, Coordenação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/cultura/pt-br",
+          "title": "Ministério da Cultura",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mdhc",
+      "number": 368,
+      "title": "Direitos Humanos",
+      "summary": "Coordena a política federal de promoção e defesa dos direitos humanos.",
+      "description": "Ministério dos Direitos Humanos e da Cidadania\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Confiança, Agência, Propósito compartilhado.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/mdh/pt-br",
+          "title": "Ministério dos Direitos Humanos e da Cidadania",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mir",
+      "number": 369,
+      "title": "Igualdade Racial",
+      "summary": "Coordena a política federal de igualdade racial, ações afirmativas e combate ao racismo.",
+      "description": "Ministério da Igualdade Racial\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Confiança, Agência, Propósito compartilhado.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/igualdaderacial/pt-br",
+          "title": "Ministério da Igualdade Racial",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mmulheres",
+      "number": 370,
+      "title": "Mulheres",
+      "summary": "Coordena a política federal de garantia dos direitos das mulheres.",
+      "description": "Ministério das Mulheres\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Confiança, Agência, Propósito compartilhado.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/mulheres/pt-br",
+          "title": "Ministério das Mulheres",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.memp",
+      "number": 371,
+      "title": "Empreendedorismo",
+      "summary": "Coordena o apoio federal a empreendedores, micro e pequenas empresas e artesanato.",
+      "description": "Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Agência, Experimentação, Construção.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/memp/pt-br",
+          "title": "Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mpa",
+      "number": 372,
+      "title": "Pesca",
+      "summary": "Formula a política nacional de pesca e aquicultura e mantém o registro da atividade pesqueira.",
+      "description": "Ministério da Pesca e Aquicultura\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Construção, Coordenação, Adaptação.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/mpa/pt-br",
+          "title": "Ministério da Pesca e Aquicultura",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mesporte",
+      "number": 373,
+      "title": "Esporte",
+      "summary": "Coordena a política federal de esporte e a democratização da prática esportiva.",
+      "description": "Ministério do Esporte\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Propósito compartilhado, Coordenação, Agência.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/esporte/pt-br",
+          "title": "Ministério do Esporte",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.mtur",
+      "number": 374,
+      "title": "Turismo",
+      "summary": "Coordena a política nacional de desenvolvimento do turismo sustentável.",
+      "description": "Ministério do Turismo\n\nFederal · Administração direta · Estratégia e gestão\n\n**O que faz:** governa, coordena, planeja.\n\n**Capacidades relacionadas:** Construção, Coordenação, Agência.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** é coordenada por Presidência.",
+      "system": {
+        "id": "strategy_management"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.presidency",
+          "strength": 0.35,
+          "label": "Trabalho conjunto"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/turismo/pt-br",
+          "title": "Ministério do Turismo",
+          "linkLabel": "Fonte institucional"
+        },
+        {
+          "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+          "title": "Órgãos do Governo",
+          "linkLabel": "Fonte institucional"
+        }
+      ]
+    },
+    {
+      "id": "global.un",
+      "number": 375,
       "title": "ONU",
       "summary": "Organização intergovernamental fundada em 1945 e reunindo 193 Estados-membros; define normas, coordena ação coletiva e mantém o sistema estatístico e os programas de que os países participam.",
-      "description": "Organização das Nações Unidas\n\nGlobal · Organização internacional · Estratégia e gestão\n\n**Participação:** 125 dos 125 países do NCB são membros. Brasil é membro.\n\n**O que faz:** coordena, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Confiança.\n\n**Autoridade.** tem vínculo administrativo com PNUD.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por IBGE.",
+      "description": "Organização das Nações Unidas\n\nGlobal · Organização internacional · Estratégia e gestão\n\n**Participação:** 125 dos 135 países do NCB são membros. Brasil é membro.\n\n**O que faz:** coordena, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Confiança.\n\n**Autoridade.** tem vínculo administrativo com PNUD.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** usa evidência produzida por IBGE.",
       "system": {
         "id": "strategy_management"
       },
@@ -18254,7 +19124,7 @@
     },
     {
       "id": "global.undp",
-      "number": 361,
+      "number": 376,
       "title": "PNUD",
       "summary": "Programa das Nações Unidas presente em cerca de 170 países; financia e assessora reformas da administração pública e publica o Índice de Desenvolvimento Humano.",
       "description": "Programa das Nações Unidas para o Desenvolvimento\n\nGlobal · Organização internacional · Estratégia e gestão\n\n**O que faz:** financia, produz evidência, forma pessoas.\n\n**Capacidades relacionadas:** Aprendizagem, Coordenação.\n\n**Autoridade.** é vinculada a ONU.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** executa junto com Ipea.",
@@ -18303,10 +19173,10 @@
     },
     {
       "id": "global.world_bank",
-      "number": 362,
+      "number": 377,
       "title": "Banco Mundial",
       "summary": "Banco multilateral de desenvolvimento com 189 países-membros; empresta a governos nacionais e subnacionais e publica diagnósticos e dados por país.",
-      "description": "Grupo Banco Mundial\n\nGlobal · Organização internacional · Financiamento e investimento\n\n**Participação:** 124 dos 125 países do NCB são membros. Brasil é membro.\n\n**O que faz:** financia, produz evidência.\n\n**Capacidades relacionadas:** Construção, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Grupo Banco Mundial\n\nGlobal · Organização internacional · Financiamento e investimento\n\n**Participação:** 124 dos 135 países do NCB são membros. Brasil é membro.\n\n**O que faz:** financia, produz evidência.\n\n**Capacidades relacionadas:** Construção, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "finance_investment"
       },
@@ -18336,10 +19206,10 @@
     },
     {
       "id": "global.imf",
-      "number": 363,
+      "number": 378,
       "title": "FMI",
       "summary": "Instituição monetária multilateral de participação quase universal; avalia as políticas econômicas de cada membro nas consultas do Artigo IV e empresta em crises de balanço de pagamentos.",
-      "description": "Fundo Monetário Internacional\n\nGlobal · Organização internacional · Financiamento e investimento\n\n**Participação:** 124 dos 125 países do NCB são membros. Brasil é membro.\n\n**O que faz:** produz evidência, financia.\n\n**Capacidades relacionadas:** Coordenação, Confiança.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para Banco Central.",
+      "description": "Fundo Monetário Internacional\n\nGlobal · Organização internacional · Financiamento e investimento\n\n**Participação:** 124 dos 135 países do NCB são membros. Brasil é membro.\n\n**O que faz:** produz evidência, financia.\n\n**Capacidades relacionadas:** Coordenação, Confiança.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** produz evidência para Banco Central.",
       "system": {
         "id": "finance_investment"
       },
@@ -18380,10 +19250,10 @@
     },
     {
       "id": "global.wto",
-      "number": 364,
+      "number": 379,
       "title": "OMC",
       "summary": "Organização intergovernamental que administra as regras do comércio internacional e resolve disputas entre seus membros.",
-      "description": "Organização Mundial do Comércio\n\nGlobal · Organização internacional · Regulação\n\n**Participação:** 115 dos 125 países do NCB são membros. Brasil é membro.\n\n**O que faz:** regula, julga conflitos.\n\n**Capacidades relacionadas:** Coordenação, Confiança.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Organização Mundial do Comércio\n\nGlobal · Organização internacional · Regulação\n\n**Participação:** 115 dos 135 países do NCB são membros. Brasil é membro.\n\n**O que faz:** regula, julga conflitos.\n\n**Capacidades relacionadas:** Coordenação, Confiança.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -18413,10 +19283,10 @@
     },
     {
       "id": "global.who",
-      "number": 365,
+      "number": 380,
       "title": "OMS",
       "summary": "Agência das Nações Unidas para a saúde, com 194 Estados-membros; define normas sanitárias e coordena a resposta a emergências de saúde.",
-      "description": "Organização Mundial da Saúde\n\nGlobal · Organização internacional · Regulação\n\n**Participação:** 125 dos 125 países do NCB são membros. Brasil é membro.\n\n**O que faz:** regula, coordena, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Agência.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Organização Mundial da Saúde\n\nGlobal · Organização internacional · Regulação\n\n**Participação:** 125 dos 135 países do NCB são membros. Brasil é membro.\n\n**O que faz:** regula, coordena, produz evidência.\n\n**Capacidades relacionadas:** Coordenação, Agência.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },
@@ -18446,10 +19316,10 @@
     },
     {
       "id": "global.ilo",
-      "number": 366,
+      "number": 381,
       "title": "OIT",
       "summary": "Agência tripartite das Nações Unidas com 187 Estados-membros; fixa normas internacionais do trabalho e produz estatísticas do trabalho.",
-      "description": "Organização Internacional do Trabalho\n\nGlobal · Organização internacional · Regulação\n\n**Participação:** 125 dos 125 países do NCB são membros. Brasil é membro.\n\n**O que faz:** regula, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
+      "description": "Organização Internacional do Trabalho\n\nGlobal · Organização internacional · Regulação\n\n**Participação:** 125 dos 135 países do NCB são membros. Brasil é membro.\n\n**O que faz:** regula, produz evidência.\n\n**Capacidades relacionadas:** Confiança, Aprendizagem.\n\n**Autoridade.** Nenhuma relação de autoridade ou vínculo registrada.\n\n**Controle.** Nenhuma relação de controle registrada.\n\n**Financiamento.** Nenhuma relação de financiamento registrada.\n\n**Trabalho conjunto.** Nenhuma relação de trabalho conjunto registrada.",
       "system": {
         "id": "regulation"
       },

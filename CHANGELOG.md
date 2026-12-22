@@ -9,6 +9,18 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.67.1 — 2026-12-22
+
+- **Brazil's institutional map has every ministry.** Thirteen ministries,
+  the Casa Civil and the Secretaria-Geral were missing, the Ministry of
+  Finance among them. Each now carries its own page as its source.
+- **Thirteen federal links were wrong and are gone.** The aviation and
+  waterway regulators belong to Ports and Airports, not Transport. IBGE
+  belongs to Planning, Serpro to Finance, and Cade and the data protection
+  agency to Justice. Four courts and offices were shown as attached to each
+  other. The replacements cite the decree, law or Constitution behind them.
+  No score uses this map, so no score moves.
+
 ## App 1.67.0 — 2026-12-10
 
 - **The summary names every indicator.** `/api/summary` now lists each
