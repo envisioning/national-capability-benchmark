@@ -2,7 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ncb",
   "account_id": "54d050b7dd845592a4fe69c53822e9be",
-  "main": ".open-next/worker.js",
+  "main": "worker.js",
+  // Rendered pages stay in Cloudflare's cache until the next deploy (worker.js).
+  "cache": { "enabled": true },
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // The build output, plus the data files under /_files/ that
@@ -15,7 +17,8 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ncb" }],
   "workers_dev": true,
   "routes": [{ "pattern": "ncb.envisioning.com", "custom_domain": true }],
-  "observability": { "enabled": true },
+  // No log line per request: worker.js logs every 5xx and 1% of the rest.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   // Non-secret runtime vars. The build sets the same NEXT_PUBLIC_* values
   // (package.json "cf:build"), because client code reads them at build time.
   // Secrets: see AGENTS.md ("Deployment").
