@@ -2,7 +2,7 @@
   "project": {
     "id": "ncb-institutions-bra",
     "title": "Brazil",
-    "summary": "381 institutions, 404 recorded relations",
+    "summary": "381 institutions, 403 recorded relations",
     "description": "A first cut of Brazil's institutional capability infrastructure: constitutional anchors, oversight bodies, and organizations that concentrate finance, data, learning, science, technology and delivery capacity. Sao Paulo is the first subnational pilot."
   },
   "allJurisdictions": [
@@ -4988,66 +4988,7 @@
       "number": 110,
       "title": "PF",
       "summary": "Exercises federal judicial police functions and investigates crimes within federal, interstate and international jurisdiction.",
-      "description": "Polícia Federal\n\nFederal · Direct administration · Public security and defense\n\n**What it does:** investigates, protects, coordinates.\n\n**Capabilities it bears on:** Agency, Coordination, Trust.\n\n**Authority.** is attached to MJSP; has an administrative link with PRF.\n\n**Control.** No control relation is recorded.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** produces evidence for PGR.",
-      "system": {
-        "id": "public_security_defense"
-      },
-      "level": {
-        "id": "federal"
-      },
-      "jurisdiction": {
-        "id": "BR"
-      },
-      "reach": {
-        "id": "reach-3",
-        "value": 3
-      },
-      "mandate": {
-        "id": "mandate-3",
-        "value": 3
-      },
-      "relationCount": 3,
-      "connections": [
-        {
-          "id": "bra.federal.mjsp",
-          "strength": 1,
-          "label": "Authority"
-        },
-        {
-          "id": "bra.federal.pgr",
-          "strength": 0.35,
-          "label": "Joint work"
-        },
-        {
-          "id": "bra.federal.prf",
-          "strength": 1,
-          "label": "Authority"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/institucional/competencias",
-          "title": "Polícia Federal, competências",
-          "linkLabel": "Institutional source"
-        },
-        {
-          "url": "https://www.gov.br/mj/pt-br",
-          "title": "Ministério da Justiça e Segurança Pública",
-          "linkLabel": "Institutional source"
-        },
-        {
-          "url": "https://www.gov.br/prf/pt-br",
-          "title": "Polícia Rodoviária Federal",
-          "linkLabel": "Institutional source"
-        }
-      ]
-    },
-    {
-      "id": "bra.federal.prf",
-      "number": 111,
-      "title": "PRF",
-      "summary": "Polices federal highways, protects road users and supports the federal response to cross-border crime.",
-      "description": "Polícia Rodoviária Federal\n\nFederal · Direct administration · Public security and defense\n\n**What it does:** protects, investigates, coordinates.\n\n**Capabilities it bears on:** Agency, Coordination, Building.\n\n**Authority.** is attached to MJSP; is attached to PF.\n\n**Control.** No control relation is recorded.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** No joint work relation is recorded.",
+      "description": "Polícia Federal\n\nFederal · Direct administration · Public security and defense\n\n**What it does:** investigates, protects, coordinates.\n\n**Capabilities it bears on:** Agency, Coordination, Trust.\n\n**Authority.** is attached to MJSP.\n\n**Control.** No control relation is recorded.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** produces evidence for PGR.",
       "system": {
         "id": "public_security_defense"
       },
@@ -5073,7 +5014,51 @@
           "label": "Authority"
         },
         {
-          "id": "bra.federal.pf",
+          "id": "bra.federal.pgr",
+          "strength": 0.35,
+          "label": "Joint work"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/institucional/competencias",
+          "title": "Polícia Federal, competências",
+          "linkLabel": "Institutional source"
+        },
+        {
+          "url": "https://www.gov.br/mj/pt-br",
+          "title": "Ministério da Justiça e Segurança Pública",
+          "linkLabel": "Institutional source"
+        }
+      ]
+    },
+    {
+      "id": "bra.federal.prf",
+      "number": 111,
+      "title": "PRF",
+      "summary": "Polices federal highways, protects road users and supports the federal response to cross-border crime.",
+      "description": "Polícia Rodoviária Federal\n\nFederal · Direct administration · Public security and defense\n\n**What it does:** protects, investigates, coordinates.\n\n**Capabilities it bears on:** Agency, Coordination, Building.\n\n**Authority.** is attached to MJSP.\n\n**Control.** No control relation is recorded.\n\n**Funding.** No funding relation is recorded.\n\n**Joint work.** No joint work relation is recorded.",
+      "system": {
+        "id": "public_security_defense"
+      },
+      "level": {
+        "id": "federal"
+      },
+      "jurisdiction": {
+        "id": "BR"
+      },
+      "reach": {
+        "id": "reach-1",
+        "value": 1
+      },
+      "mandate": {
+        "id": "mandate-3",
+        "value": 3
+      },
+      "relationCount": 1,
+      "connections": [
+        {
+          "id": "bra.federal.mjsp",
           "strength": 1,
           "label": "Authority"
         }
