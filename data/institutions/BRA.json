@@ -3952,7 +3952,7 @@
       "id": "bra.federal.anpd",
       "iso3": "BRA",
       "jurisdictionCode": "BR",
-      "officialName": "Autoridade Nacional de Proteção de Dados",
+      "officialName": "Agência Nacional de Proteção de Dados",
       "shortName": "ANPD",
       "level": "federal",
       "system": "regulation",
@@ -3968,9 +3968,9 @@
       ],
       "summary": "Guides and enforces Brazil’s personal data protection framework.",
       "source": {
-        "title": "Autoridade Nacional de Proteção de Dados",
-        "url": "https://www.gov.br/anpd/pt-br",
-        "retrievedAt": "2026-08-29"
+        "title": "Decreto nº 12.881, ANPD",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12881.htm",
+        "retrievedAt": "2026-12-22"
       },
       "registry": {
         "kind": "manual"
@@ -10141,6 +10141,439 @@
       "registry": {
         "kind": "state_directory"
       }
+    },
+    {
+      "id": "bra.federal.casacivil",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Casa Civil da Presidência da República",
+      "shortName": "Casa Civil",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "anticipation",
+        "coordination",
+        "building"
+      ],
+      "summary": "Coordinates government action and assesses proposals against government priorities.",
+      "source": {
+        "title": "Casa Civil da Presidência da República",
+        "url": "https://www.gov.br/casacivil/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.secretariageral",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Secretaria-Geral da Presidência da República",
+      "shortName": "Secretaria-Geral",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "trust",
+        "shared_purpose",
+        "coordination"
+      ],
+      "summary": "Coordinates relations with civil society and the national system of social participation.",
+      "source": {
+        "title": "Secretaria-Geral da Presidência da República",
+        "url": "https://www.gov.br/secretariageral/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.fazenda",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério da Fazenda",
+      "shortName": "Fazenda",
+      "level": "federal",
+      "system": "finance_investment",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "coordination",
+        "building",
+        "trust"
+      ],
+      "summary": "Sets tax and customs policy and manages public finances and public debt.",
+      "source": {
+        "title": "Ministério da Fazenda",
+        "url": "https://www.gov.br/fazenda/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mre",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério das Relações Exteriores",
+      "shortName": "Itamaraty",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "anticipation",
+        "coordination",
+        "shared_purpose"
+      ],
+      "summary": "Conducts foreign policy, diplomatic relations and consular services.",
+      "source": {
+        "title": "Ministério das Relações Exteriores",
+        "url": "https://www.gov.br/mre/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mps",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério da Previdência Social",
+      "shortName": "Previdência Social",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "trust",
+        "building",
+        "coordination"
+      ],
+      "summary": "Coordinates federal policy for social security and supplementary pensions.",
+      "source": {
+        "title": "Ministério da Previdência Social",
+        "url": "https://www.gov.br/previdencia/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mpor",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério de Portos e Aeroportos",
+      "shortName": "Portos e Aeroportos",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "building",
+        "coordination",
+        "adaptability"
+      ],
+      "summary": "Coordinates federal policy for ports, waterways and air transport.",
+      "source": {
+        "title": "Ministério de Portos e Aeroportos",
+        "url": "https://www.gov.br/portos-e-aeroportos/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.cidades",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério das Cidades",
+      "shortName": "Cidades",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "building",
+        "coordination",
+        "shared_purpose"
+      ],
+      "summary": "Coordinates federal policy for urban development, housing, sanitation and urban mobility.",
+      "source": {
+        "title": "Ministério das Cidades",
+        "url": "https://www.gov.br/cidades/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.minc",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério da Cultura",
+      "shortName": "Cultura",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "shared_purpose",
+        "learning",
+        "coordination"
+      ],
+      "summary": "Coordinates national policy for culture and the arts and protects cultural heritage.",
+      "source": {
+        "title": "Ministério da Cultura",
+        "url": "https://www.gov.br/cultura/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mdhc",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério dos Direitos Humanos e da Cidadania",
+      "shortName": "Direitos Humanos",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "trust",
+        "agency",
+        "shared_purpose"
+      ],
+      "summary": "Coordinates federal policy to promote and defend human rights.",
+      "source": {
+        "title": "Ministério dos Direitos Humanos e da Cidadania",
+        "url": "https://www.gov.br/mdh/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mir",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério da Igualdade Racial",
+      "shortName": "Igualdade Racial",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "trust",
+        "agency",
+        "shared_purpose"
+      ],
+      "summary": "Coordinates federal policy for racial equality, affirmative action and fighting racism.",
+      "source": {
+        "title": "Ministério da Igualdade Racial",
+        "url": "https://www.gov.br/igualdaderacial/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mmulheres",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério das Mulheres",
+      "shortName": "Mulheres",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "trust",
+        "agency",
+        "shared_purpose"
+      ],
+      "summary": "Coordinates federal policy to guarantee women's rights.",
+      "source": {
+        "title": "Ministério das Mulheres",
+        "url": "https://www.gov.br/mulheres/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.memp",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte",
+      "shortName": "Empreendedorismo",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "agency",
+        "experimentation",
+        "building"
+      ],
+      "summary": "Coordinates federal support for entrepreneurs, micro-enterprises, small firms and crafts.",
+      "source": {
+        "title": "Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte",
+        "url": "https://www.gov.br/memp/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mpa",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério da Pesca e Aquicultura",
+      "shortName": "Pesca",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "building",
+        "coordination",
+        "adaptability"
+      ],
+      "summary": "Sets national policy for fishing and aquaculture and keeps the fishing registry.",
+      "source": {
+        "title": "Ministério da Pesca e Aquicultura",
+        "url": "https://www.gov.br/mpa/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mesporte",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério do Esporte",
+      "shortName": "Esporte",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "shared_purpose",
+        "coordination",
+        "agency"
+      ],
+      "summary": "Coordinates federal policy for sport and access to it.",
+      "source": {
+        "title": "Ministério do Esporte",
+        "url": "https://www.gov.br/esporte/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
+    },
+    {
+      "id": "bra.federal.mtur",
+      "iso3": "BRA",
+      "jurisdictionCode": "BR",
+      "officialName": "Ministério do Turismo",
+      "shortName": "Turismo",
+      "level": "federal",
+      "system": "strategy_management",
+      "legalNature": "direct_administration",
+      "roles": [
+        "governs",
+        "coordinates",
+        "plans"
+      ],
+      "dimensions": [
+        "building",
+        "coordination",
+        "agency"
+      ],
+      "summary": "Coordinates national policy for sustainable tourism.",
+      "source": {
+        "title": "Ministério do Turismo",
+        "url": "https://www.gov.br/turismo/pt-br",
+        "retrievedAt": "2026-12-22"
+      },
+      "registry": {
+        "kind": "manual"
+      }
     }
   ],
   "edges": [
@@ -11945,51 +12378,6 @@
       }
     },
     {
-      "id": "defesa-linked-gsi",
-      "sourceId": "bra.federal.defesa",
-      "targetId": "bra.federal.gsi",
-      "relation": "linked_to",
-      "dimensions": [
-        "anticipation",
-        "coordination"
-      ],
-      "source": {
-        "title": "Ministério da Defesa",
-        "url": "https://www.gov.br/defesa/pt-br",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "gsi-linked-abin",
-      "sourceId": "bra.federal.gsi",
-      "targetId": "bra.federal.abin",
-      "relation": "linked_to",
-      "dimensions": [
-        "anticipation",
-        "trust"
-      ],
-      "source": {
-        "title": "Gabinete de Segurança Institucional",
-        "url": "https://www.gov.br/gsi/pt-br",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "tse-linked-stf",
-      "sourceId": "bra.federal.tse",
-      "targetId": "bra.federal.stf",
-      "relation": "linked_to",
-      "dimensions": [
-        "trust",
-        "coordination"
-      ],
-      "source": {
-        "title": "Tribunal Superior Eleitoral, institucional",
-        "url": "https://www.tse.jus.br/institucional",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
       "id": "cnj-checks-stj",
       "sourceId": "bra.federal.cnj",
       "targetId": "bra.federal.stj",
@@ -12016,66 +12404,6 @@
       "source": {
         "title": "Conselho Nacional do Ministério Público",
         "url": "https://www.cnmp.mp.br/portal/institucional",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "dpu-linked-stf",
-      "sourceId": "bra.federal.dpu",
-      "targetId": "bra.federal.stf",
-      "relation": "linked_to",
-      "dimensions": [
-        "trust",
-        "agency"
-      ],
-      "source": {
-        "title": "Defensoria Pública da União",
-        "url": "https://www.dpu.def.br/",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "tst-linked-mpt",
-      "sourceId": "bra.federal.tst",
-      "targetId": "bra.federal.mpt",
-      "relation": "linked_to",
-      "dimensions": [
-        "trust",
-        "coordination"
-      ],
-      "source": {
-        "title": "Tribunal Superior do Trabalho, institucional",
-        "url": "https://www.tst.jus.br/institucional",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "receita-linked-tesouro",
-      "sourceId": "bra.federal.receita",
-      "targetId": "bra.federal.tesouro",
-      "relation": "linked_to",
-      "dimensions": [
-        "coordination",
-        "building"
-      ],
-      "source": {
-        "title": "Receita Federal, competências",
-        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/institucional/competencias",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "receita-linked-pgfn",
-      "sourceId": "bra.federal.receita",
-      "targetId": "bra.federal.pgfn",
-      "relation": "linked_to",
-      "dimensions": [
-        "trust",
-        "coordination"
-      ],
-      "source": {
-        "title": "Receita Federal, competências",
-        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/institucional/competencias",
         "retrievedAt": "2026-08-29"
       }
     },
@@ -12305,21 +12633,6 @@
       }
     },
     {
-      "id": "mgi-coordinates-anpd",
-      "sourceId": "bra.federal.mgi",
-      "targetId": "bra.federal.anpd",
-      "relation": "coordinates",
-      "dimensions": [
-        "trust",
-        "adaptability"
-      ],
-      "source": {
-        "title": "MGI, competências",
-        "url": "https://www.gov.br/gestao/pt-br/acesso-a-informacao/institucional/competencias",
-        "retrievedAt": "2026-08-28"
-      }
-    },
-    {
       "id": "mcom-coordinates-anatel",
       "sourceId": "bra.federal.mcom",
       "targetId": "bra.federal.anatel",
@@ -12383,36 +12696,6 @@
       "id": "transport-coordinates-antt",
       "sourceId": "bra.federal.transport",
       "targetId": "bra.federal.antt",
-      "relation": "coordinates",
-      "dimensions": [
-        "building",
-        "coordination"
-      ],
-      "source": {
-        "title": "Ministério dos Transportes",
-        "url": "https://www.gov.br/transportes/pt-br",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "transport-coordinates-anac",
-      "sourceId": "bra.federal.transport",
-      "targetId": "bra.federal.anac",
-      "relation": "coordinates",
-      "dimensions": [
-        "building",
-        "coordination"
-      ],
-      "source": {
-        "title": "Ministério dos Transportes",
-        "url": "https://www.gov.br/transportes/pt-br",
-        "retrievedAt": "2026-08-29"
-      }
-    },
-    {
-      "id": "transport-coordinates-antaq",
-      "sourceId": "bra.federal.transport",
-      "targetId": "bra.federal.antaq",
       "relation": "coordinates",
       "dimensions": [
         "building",
@@ -12742,34 +13025,6 @@
       }
     },
     {
-      "id": "mgi-linked-ibge",
-      "sourceId": "bra.federal.ibge",
-      "targetId": "bra.federal.mgi",
-      "relation": "linked_to",
-      "dimensions": [
-        "anticipation"
-      ],
-      "source": {
-        "title": "Órgãos do Governo",
-        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
-        "retrievedAt": "2026-08-28"
-      }
-    },
-    {
-      "id": "mgi-linked-serpro",
-      "sourceId": "bra.federal.serpro",
-      "targetId": "bra.federal.mgi",
-      "relation": "linked_to",
-      "dimensions": [
-        "building"
-      ],
-      "source": {
-        "title": "Serpro, a empresa",
-        "url": "https://www.serpro.gov.br/menu/quem-somos/a-empresa",
-        "retrievedAt": "2026-08-28"
-      }
-    },
-    {
       "id": "mgi-linked-dataprev",
       "sourceId": "bra.federal.dataprev",
       "targetId": "bra.federal.mgi",
@@ -13049,21 +13304,6 @@
       "source": {
         "title": "INPI, institucional",
         "url": "https://www.gov.br/inpi/pt-br/acesso-a-informacao/institucional",
-        "retrievedAt": "2026-08-28"
-      }
-    },
-    {
-      "id": "cade-linked-mdic",
-      "sourceId": "bra.federal.cade",
-      "targetId": "bra.federal.mdic",
-      "relation": "linked_to",
-      "dimensions": [
-        "agency",
-        "trust"
-      ],
-      "source": {
-        "title": "Cade, institucional",
-        "url": "https://www.gov.br/cade/pt-br/acesso-a-informacao/institucional",
         "retrievedAt": "2026-08-28"
       }
     },
@@ -15810,6 +16050,528 @@
         "title": "Indicadores Brasileiros para os Objetivos de Desenvolvimento Sustentável, IBGE",
         "url": "https://odsbrasil.gov.br/",
         "retrievedAt": "2026-09-02"
+      }
+    },
+    {
+      "id": "presidency-coordinates-casacivil",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.casacivil",
+      "relation": "coordinates",
+      "dimensions": [
+        "anticipation",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-secretariageral",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.secretariageral",
+      "relation": "coordinates",
+      "dimensions": [
+        "trust",
+        "shared_purpose"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-fazenda",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.fazenda",
+      "relation": "coordinates",
+      "dimensions": [
+        "coordination",
+        "building"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mre",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mre",
+      "relation": "coordinates",
+      "dimensions": [
+        "anticipation",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mps",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mps",
+      "relation": "coordinates",
+      "dimensions": [
+        "trust",
+        "building"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mpor",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mpor",
+      "relation": "coordinates",
+      "dimensions": [
+        "building",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-cidades",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.cidades",
+      "relation": "coordinates",
+      "dimensions": [
+        "building",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-minc",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.minc",
+      "relation": "coordinates",
+      "dimensions": [
+        "shared_purpose",
+        "learning"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mdhc",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mdhc",
+      "relation": "coordinates",
+      "dimensions": [
+        "trust",
+        "agency"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mir",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mir",
+      "relation": "coordinates",
+      "dimensions": [
+        "trust",
+        "agency"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mmulheres",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mmulheres",
+      "relation": "coordinates",
+      "dimensions": [
+        "trust",
+        "agency"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-memp",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.memp",
+      "relation": "coordinates",
+      "dimensions": [
+        "agency",
+        "experimentation"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mpa",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mpa",
+      "relation": "coordinates",
+      "dimensions": [
+        "building",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mesporte",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mesporte",
+      "relation": "coordinates",
+      "dimensions": [
+        "shared_purpose",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-coordinates-mtur",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.mtur",
+      "relation": "coordinates",
+      "dimensions": [
+        "building",
+        "coordination"
+      ],
+      "source": {
+        "title": "Órgãos do Governo",
+        "url": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-receita",
+      "sourceId": "bra.federal.receita",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "coordination",
+        "building"
+      ],
+      "source": {
+        "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-tesouro",
+      "sourceId": "bra.federal.tesouro",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "coordination",
+        "building"
+      ],
+      "source": {
+        "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-pgfn",
+      "sourceId": "bra.federal.pgfn",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "trust",
+        "coordination"
+      ],
+      "source": {
+        "title": "Decreto nº 11.344, estrutura do Ministério da Fazenda",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11344.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-cvm",
+      "sourceId": "bra.federal.cvm",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "trust",
+        "building"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-susep",
+      "sourceId": "bra.federal.susep",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "trust",
+        "building"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-serpro",
+      "sourceId": "bra.federal.serpro",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "building"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-caixa",
+      "sourceId": "bra.federal.caixa",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "building",
+        "agency"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fazenda-linked-bb",
+      "sourceId": "bra.federal.bb",
+      "targetId": "bra.federal.fazenda",
+      "relation": "linked_to",
+      "dimensions": [
+        "building",
+        "agency"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mpo-linked-ibge",
+      "sourceId": "bra.federal.ibge",
+      "targetId": "bra.federal.mpo",
+      "relation": "linked_to",
+      "dimensions": [
+        "anticipation"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mjsp-linked-cade",
+      "sourceId": "bra.federal.cade",
+      "targetId": "bra.federal.mjsp",
+      "relation": "linked_to",
+      "dimensions": [
+        "agency",
+        "trust"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mjsp-linked-anpd",
+      "sourceId": "bra.federal.anpd",
+      "targetId": "bra.federal.mjsp",
+      "relation": "linked_to",
+      "dimensions": [
+        "trust",
+        "adaptability"
+      ],
+      "source": {
+        "title": "Decreto nº 12.881, ANPD",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12881.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mjsp-linked-abin",
+      "sourceId": "bra.federal.abin",
+      "targetId": "bra.federal.mjsp",
+      "relation": "linked_to",
+      "dimensions": [
+        "anticipation",
+        "trust"
+      ],
+      "source": {
+        "title": "Medida Provisória nº 1.405, ABIN",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1405.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mps-linked-inss",
+      "sourceId": "bra.federal.inss",
+      "targetId": "bra.federal.mps",
+      "relation": "linked_to",
+      "dimensions": [
+        "building",
+        "trust"
+      ],
+      "source": {
+        "title": "Decreto nº 11.401, vinculação das entidades federais",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11401.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mpor-linked-anac",
+      "sourceId": "bra.federal.anac",
+      "targetId": "bra.federal.mpor",
+      "relation": "linked_to",
+      "dimensions": [
+        "building",
+        "coordination"
+      ],
+      "source": {
+        "title": "Decreto nº 11.354, estrutura do Ministério de Portos e Aeroportos",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11354.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "mpor-linked-antaq",
+      "sourceId": "bra.federal.antaq",
+      "targetId": "bra.federal.mpor",
+      "relation": "linked_to",
+      "dimensions": [
+        "building",
+        "coordination"
+      ],
+      "source": {
+        "title": "Decreto nº 11.354, estrutura do Ministério de Portos e Aeroportos",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11354.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "cnj-checks-tst",
+      "sourceId": "bra.federal.cnj",
+      "targetId": "bra.federal.tst",
+      "relation": "checks",
+      "dimensions": [
+        "trust",
+        "coordination"
+      ],
+      "source": {
+        "title": "Constituição da República Federativa do Brasil",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "cnj-checks-tse",
+      "sourceId": "bra.federal.cnj",
+      "targetId": "bra.federal.tse",
+      "relation": "checks",
+      "dimensions": [
+        "trust",
+        "coordination"
+      ],
+      "source": {
+        "title": "Constituição da República Federativa do Brasil",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-appoints-tse",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.tse",
+      "relation": "appoints",
+      "dimensions": [
+        "trust"
+      ],
+      "source": {
+        "title": "Constituição da República Federativa do Brasil",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "pgr-coordinates-mpt",
+      "sourceId": "bra.federal.pgr",
+      "targetId": "bra.federal.mpt",
+      "relation": "coordinates",
+      "dimensions": [
+        "trust",
+        "agency"
+      ],
+      "source": {
+        "title": "Constituição da República Federativa do Brasil",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "presidency-appoints-dpu",
+      "sourceId": "bra.federal.presidency",
+      "targetId": "bra.federal.dpu",
+      "relation": "appoints",
+      "dimensions": [
+        "trust",
+        "agency"
+      ],
+      "source": {
+        "title": "Lei Complementar nº 80, Defensoria Pública",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm",
+        "retrievedAt": "2026-12-22"
       }
     }
   ],
