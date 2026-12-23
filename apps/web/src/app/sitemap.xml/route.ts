@@ -25,6 +25,7 @@ import {
   countryMapHref,
   countryProfileHref,
   digestHref,
+  lastingHref,
   layerSectionHref,
   pressHref,
   postHref,
@@ -90,6 +91,7 @@ export async function GET(): Promise<Response> {
   add(aboutHref)
   add(pressHref)
   add(postsHref)
+  add(lastingHref)
   for (const post of await loadPosts()) add(postHref(post.slug))
   add(changelogHref)
   add(supportHref)

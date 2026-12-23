@@ -9,6 +9,16 @@ The entries before App 1.0.0 are retrospective, high-level summaries
 reconstructed from the repository history. They document explicit version bumps
 and may skip versions that were never committed.
 
+## App 1.68.0 — 2026-12-23
+
+- **Which exceptions last.** A new page under Findings reads every country
+  that breaks from its income again, five and ten years back and without each
+  of its indicators. It lists the ones that hold up.
+- **Every case says how long it has stood.** Each gap in a finding prints
+  what it was five and ten years before, or says that one indicator carries it.
+- **The next findings start from the ones that last.** Country findings take
+  lasting exceptions first. Decision D214.
+
 ## App 1.67.3 — 2026-12-22
 
 - **The Central Bank does not regulate its fellow regulators.** Brazil's

@@ -2,6 +2,7 @@ import { DIMENSIONS } from '../model/index.js'
 import type { Dimension, PostFile, PostKind } from '../model/index.js'
 import { countryArtefactsFor } from './income-gaps.js'
 import type { GapCell } from './income-gaps.js'
+import type { LastingCase } from './lasting-reading.js'
 
 /**
  * Which post comes next, and which cases it holds. The daily run reads this
@@ -71,10 +72,14 @@ export function capabilityCases(cells: readonly GapCell[], dimension: Dimension,
  * Country order: the country whose widest usable gap is widest comes first.
  * A country with no usable gap on either side never gets a country post.
  */
-export function countryQueue(cells: readonly GapCell[]): string[] {
-  const widest = new Map<string, number>()
-  for (const c of cells) if (usable(c)) widest.set(c.iso3, Math.max(widest.get(c.iso3) ?? 0, Math.abs(c.gap)))
-  return [...widest.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([iso3]) => iso3)
+export function countryQueue(cells: readonly GapCell[], lasting: readonly LastingCase[] = []): string[] {
+  const rank = (list: ReadonlyArray<{ iso3: string; gap: number }>): string[] => {
+    const widest = new Map<string, number>()
+    for (const c of list) widest.set(c.iso3, Math.max(widest.get(c.iso3) ?? 0, Math.abs(c.gap)))
+    return [...widest.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([iso3]) => iso3)
+  }
+  /* Countries with an exception that lasts come first, then the rest (D214). */
+  return [...new Set([...rank(lasting.filter((c) => c.reading === 'lasting')), ...rank(cells.filter(usable))])]
 }
 
 /** The capability a country's widest usable gap is on. */
@@ -96,10 +101,15 @@ export type NextPost = { kind: Extract<PostKind, 'country' | 'capability'>; subj
  * and takes the first subject no post of that kind has had. When a queue is
  * spent it starts again from the subject posted longest ago.
  */
-export function nextPost(date: string, posts: readonly PostFile[], cells: readonly GapCell[]): NextPost {
+export function nextPost(
+  date: string,
+  posts: readonly PostFile[],
+  cells: readonly GapCell[],
+  lasting: readonly LastingCase[] = [],
+): NextPost {
   const monday = new Date(`${date}T12:00:00Z`).getUTCDay() === 1
   const kind: NextPost['kind'] = monday ? 'capability' : 'country'
-  const queue: string[] = monday ? [...DIMENSIONS] : countryQueue(cells)
+  const queue: string[] = monday ? [...DIMENSIONS] : countryQueue(cells, lasting)
   const last = new Map<string, string>()
   for (const p of posts) if (p.kind === kind && p.subject && p.date < date) last.set(p.subject, p.date)
   /* A country post skips a country that would lead on the same capability as

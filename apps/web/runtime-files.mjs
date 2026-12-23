@@ -19,6 +19,7 @@ export const RUNTIME_FILES = [
   'data/out/leverage.json',
   'data/out/residual.json',
   'data/out/factor-history.json',
+  'data/out/lasting.json',
   'data/out/history/*.json',
   'data/out/countries/*.json',
   'data/out/agenda/*.json',

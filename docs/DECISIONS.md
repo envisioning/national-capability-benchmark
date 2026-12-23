@@ -11532,3 +11532,60 @@ all well below it.
 **Overturned by.** Readers who search for the word post and do not find
 the list.
 
+
+## D214 — An exception is a finding when it lasts and more than one row carries it
+
+*Recorded 2026-12-23. Builds on D22, D130, D195, D196 and D209. Respects D65:
+a gap is a distance from the median of income peers, never a residual. The
+reading rules below were committed before the test was run on the data.*
+
+**Why.** The strong and the weaker claim both read fails (D137, D138). What
+the benchmark adds to an income table is its exceptions, and nothing says
+which of them are real. A gap can come from one odd row, or from one year. The
+owner set the direction on 2026-12-23: research goes where there are findings
+to share. The question changes from "is capability separate from wealth?" to
+"when a country breaks from its income, is that real, does it last, and what
+did its institutions do?"
+
+**Decision.**
+
+1. **The unit is a case:** one country on one capability, with a gap of at
+   least `GAP_FLOOR` points, usable evidence, `MIN_GAP_PEERS` scored peers
+   and no artefact that names the country there. These are the cases a post
+   may hold today.
+2. **The row test.** Leave out each row the country's score counts, for the
+   country and for its peers, and read the gap again. The case passes when
+   every such gap keeps its side and stays at least half of `GAP_FLOOR` wide.
+   A case that fails rests on **one row**.
+3. **The time test.** Read the gap 5 and 10 years before the current year.
+   The peers are the `MAP_PEER_COUNT` countries nearest in income in that
+   year. The basket is the rows the country's score counts today that also
+   have an observation for that year, no more than five years old (D22) and
+   older than the one used today, so one observation is never compared with
+   itself. It needs two rows and half of today's rows. A peer enters with at
+   least two of the basket's rows. Every value sits on today's frame. The gap
+   **held** when it is on the same side and at least half of `GAP_FLOOR`
+   wide. A year without a basket or without `MIN_GAP_PEERS` peers is
+   **not readable**, which is not the same as not held.
+4. **The reading.** In this order: **one row** when the row test fails;
+   **recent** when a readable year did not hold; **lasting** when both years
+   held; **unread** when a year is not readable.
+5. **Chance is printed beside it.** Slow series persist, and half of all gaps
+   share a side by luck. For each case with both years readable, the same
+   test runs against the past gaps of every other country on that
+   capability. The mean share that would pass is the chance level.
+   Lasting exceptions are more than luck when the observed share is above it.
+6. **What it changes.** Country posts take lasting cases first. A capability
+   with new rows is no longer the default work: the queue in
+   `docs/RESEARCH-ROADMAP.md` opens on explaining lasting exceptions through
+   the institution network. Adding countries or indicators for coverage, and
+   new panel runs, wait until a finding needs one. Nothing is closed.
+
+**Cost.** Countries with ten years of data are richer, so "unread" falls
+mostly on poorer countries and says nothing against them. Half of
+`GAP_FLOOR` and the five-year steps are choices, fixed here so that a result
+cannot move them. A lasting gap is a fact about the rows. It names no cause.
+
+**Overturned by.** An observed share at or below chance, which would mean the
+exceptions are noise and the scores have done their work. Lasting cases that
+an outside reviewer traces to how a source is built.

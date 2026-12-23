@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { COUNTRY_NAMES, EN, MAP_PEER_COUNT, countWord, indicatorName } from '@ncb/core'
-import type { Dimension, GapExplanation, Pair, PostFile } from '@ncb/core'
+import type { Dimension, GapExplanation, LastingCase, Pair, PostFile } from '@ncb/core'
 import { Card, CountryLabel, Headline, PageTitle, Score, Confidence, ConfidenceText } from '@/components/ui'
 import { GapGlyph } from '@/components/posts/GapGlyph'
 import { ChartFrame } from '@/components/chart/Kit'
@@ -11,7 +11,7 @@ import { PairRows } from '@/components/posts/PairRows'
 import { RowEchoes } from '@/components/posts/RowEchoes'
 import { PeerField } from '@/components/posts/PeerField'
 import { dimensionLabel } from '@/lib/labels'
-import { artefactHref, countryMapDimensionHref, decisionHref, postBlocksHref, postHref, postsTagHref } from '@/lib/links'
+import { artefactHref, countryMapDimensionHref, decisionHref, lastingHref, postBlocksHref, postHref, postsTagHref } from '@/lib/links'
 
 /**
  * The posts: dated explainers that open the data. Every number on these pages
@@ -263,7 +263,34 @@ export function PairBlock({ pair, why }: { pair: Pair; why: string }) {
   )
 }
 
-export function GapBlock({ gap, why }: { gap: GapExplanation; why: string }) {
+/** Whether the gap is an old one, in one line under the case. See D214. */
+function LastingLine({ item }: { item: LastingCase }) {
+  const read = item.years.filter((y) => y.gap !== null)
+  const words =
+    item.reading === 'lasting'
+      ? 'This gap lasts.'
+      : item.reading === 'recent'
+        ? 'This gap is recent.'
+        : item.reading === 'one-row'
+          ? `Without ${listed(item.carriedBy.map((id) => indicatorName(EN, id)))}, this gap closes.`
+          : 'Older data is missing, so nobody can say yet if this gap lasts.'
+  return (
+    <p className="mt-6 max-w-3xl text-lg leading-relaxed">
+      {words}
+      {read.length > 0 && item.reading !== 'unread'
+        ? ` It was ${read.map((y) => `${signed(y.gap as number)} in ${y.year}`).reverse().join(' and ')}.`
+        : null}{' '}
+      <Link href={lastingHref} className="underline underline-offset-4">
+        Which exceptions last
+      </Link>
+    </p>
+  )
+}
+
+const listed = (names: string[]): string =>
+  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}`
+
+export function GapBlock({ gap, why, lasting }: { gap: GapExplanation; why: string; lasting?: LastingCase | undefined }) {
   const limits = [...gap.countryArtefacts, ...gap.dimensionArtefacts]
   return (
     <section className="mb-14 border-t border-[var(--rule)] pt-6">
@@ -311,6 +338,7 @@ export function GapBlock({ gap, why }: { gap: GapExplanation; why: string }) {
       <div className="mt-8">
         <GapWaterfall gap={gap} />
       </div>
+      {lasting ? <LastingLine item={lasting} /> : null}
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs">
         <Link href={countryMapDimensionHref(gap.iso3, gap.dimension)} className="underline underline-offset-2">
           {countryName(gap.iso3)} on {dimensionLabel(gap.dimension).toLowerCase()}, against its peers
@@ -372,7 +400,15 @@ export function PostTop({ post }: { post: PostFile }) {
   )
 }
 
-export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: PostFile[] }) {
+export function PostArticle({
+  post,
+  posts = [],
+  lasting = [],
+}: {
+  post: PostFile
+  posts?: PostFile[]
+  lasting?: LastingCase[]
+}) {
   return (
     <article>
       <PostTop post={post} />
@@ -393,7 +429,14 @@ export function PostArticle({ post, posts = [] }: { post: PostFile; posts?: Post
               </h2>
             )
           case 'gap':
-            return <GapBlock key={i} gap={block.gap} why={block.why} />
+            return (
+              <GapBlock
+                key={i}
+                gap={block.gap}
+                why={block.why}
+                lasting={lasting.find((c) => c.iso3 === block.gap.iso3 && c.dimension === block.gap.dimension)}
+              />
+            )
           case 'pair':
             return <PairBlock key={i} pair={block.pair} why={block.why} />
           case 'profile':

@@ -30,6 +30,7 @@ import type {
   EvidenceRecord,
   IndicatorAcrossCountries,
   DisputeRecord,
+  LastingFile,
   LeverageFile,
   ResidualFile,
   VelocityFile,
@@ -60,6 +61,7 @@ const PATHS = {
   leverage: 'data/out/leverage.json',
   residual: 'data/out/residual.json',
   factorHistory: 'data/out/factor-history.json',
+  lasting: 'data/out/lasting.json',
   historyDir: 'data/out/history',
   historyIndex: 'data/out/history/index.json',
   history: (iso3: string) => `data/out/history/${iso3.toUpperCase()}.json`,
@@ -95,6 +97,15 @@ export async function loadCountry(iso3: string): Promise<CountryResult | null> {
 
 export async function loadDiagnostics(): Promise<Diagnostics | null> {
   return readJson(PATHS.diagnostics)
+}
+
+/**
+ * Which exceptions last (D214). Null when the file was made from another
+ * dataset than the one published, because its gaps would not match the pages.
+ */
+export async function loadLasting(): Promise<LastingFile | null> {
+  const [file, index] = await Promise.all([readJson<LastingFile>(PATHS.lasting), loadIndex()])
+  return file && file.datasetVersion === index?.version ? file : null
 }
 
 /** The provisional velocity fixture, validated before the sandbox reads it. */

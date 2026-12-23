@@ -18,6 +18,7 @@ import {
   countryMapHref,
   countryProfileHref,
   exploreHref,
+  lastingHref,
   gapsHref,
   hasLocalDestination,
   institutionNetworkHref,
@@ -141,7 +142,14 @@ const COUNTRY_MENU: NavNode[] = COUNTRY_INDEX_PAGES.filter((page) => page.href !
  * About. See D208, which supersedes the About half of D80.
  */
 export const FINDINGS_PAGES: NavNode[] = [
-  { href: postsHref, label: 'All findings' },
+  {
+    href: postsHref,
+    label: 'All findings',
+    exact: true,
+    /* Every finding's own page, but not the page beside it in this list. */
+    claims: (path) => path.startsWith(`${postsHref}/`) && path !== lastingHref,
+  },
+  { href: lastingHref, label: 'What lasts' },
   { href: thesisHref, label: 'Thesis' },
   { href: briefHref, label: 'Brief' },
 ]

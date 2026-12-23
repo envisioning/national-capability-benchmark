@@ -250,6 +250,9 @@ export const briefHref = '/brief'
 /** The posts: dated explainers, newest first. See D195. */
 export const postsHref = '/findings'
 
+/** The exceptions that hold up five and ten years back. See D214. */
+export const lastingHref = `${postsHref}/lasting`
+
 /** Every block a post is drawn from, shown with real data. See D197. */
 export const postBlocksHref = `${postsHref}/blocks`
 
