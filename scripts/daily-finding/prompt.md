@@ -17,6 +17,8 @@ model finding and the humanizer rules. The paths are at the end.
 - Find the insight: a contrast, a surprise, what the numbers mean together. A
   `why` says what the rows mean in their own units ("two procedures", "4.8% of
   GDP"). It never walks the points each row adds; the bars draw that.
+- Name what the rows measure, never what the capability's name suggests:
+  Anticipation rows count statistics and research, not forecasts.
 - Never guess a cause the data does not hold. Describe, never prescribe. Say
   nothing about how long a gap has stood: the page prints that itself.
 - Any other number the prose quotes goes into `figures`.
