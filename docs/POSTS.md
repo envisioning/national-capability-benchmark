@@ -121,7 +121,8 @@ One post a day. The subject is a rule, `nextPost` in
 
 - Monday is a `capability` post, in registry order.
 - Every other day is a `country` post. Countries queue by their widest usable
-  gap, widest first.
+  gap, widest first, and countries with an exception that lasts come before
+  the rest (`data/out/lasting.json`, D214).
 - Each queue takes the first subject no post of its kind has had, and starts
   again from the oldest when it is spent.
 - A country post skips a country whose widest gap is on the capability one of

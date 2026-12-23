@@ -28,6 +28,7 @@ import {
   limitsHref,
   methodHref,
   objectionsHref,
+  lastingHref,
   postsHref,
   supportHref,
   thesisHref,
@@ -181,6 +182,9 @@ export default async function Page() {
           <p className="mt-6 text-xs">
             <Link href={postsHref} className="underline underline-offset-4">
               Every finding
+            </Link>
+            <Link href={lastingHref} className="ml-6 underline underline-offset-4">
+              Which exceptions last
             </Link>
           </p>
         </Section>

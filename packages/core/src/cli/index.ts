@@ -83,6 +83,7 @@ import { writeResidual } from '../pipeline/residual.js'
 import { writeHistory } from '../pipeline/history.js'
 import { writeMovers } from '../pipeline/movers.js'
 import { buildLasting, writeLasting } from '../pipeline/lasting.js'
+import type { LastingFile } from '../pipeline/lasting-reading.js'
 import { writeSubnationalOutputs } from '../pipeline/br-subnational.js'
 import { writeInstitutionExplorer } from '../pipeline/institution-explorer-out.js'
 import {
@@ -288,7 +289,8 @@ async function postFacts(args: Args): Promise<void> {
   if (kind === 'next') {
     date = str(args, 'date', new Date().toISOString().slice(0, 10))
     const posts = await loadPostFiles()
-    const next = nextPost(date, posts, cells)
+    const lasting = await read<LastingFile>(FILES.lasting)
+    const next = nextPost(date, posts, cells, lasting.datasetVersion === index.version ? lasting.cases : [])
     kind = next.kind
     subject = next.subject
   }
@@ -1416,6 +1418,7 @@ async function main() {
 
     case 'report': {
       const { countries, diag, delphi } = await diagnose(args)
+      await runLasting()
       await writeOut(FILES.report, buildReport(countries, diag, delphi))
       console.log(`report      -> ${FILES.report}`)
       break

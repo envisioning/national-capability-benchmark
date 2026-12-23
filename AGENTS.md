@@ -27,6 +27,7 @@ pnpm bench brief       write the two-page brief from the release files: data/out
 pnpm bench cost        measure the panel prompts and price a run before making it
 pnpm bench residual    write the provisional wealth-residual fixture, one number per dimension
 pnpm bench history     write the provisional reconstructed history: replay, fill, holdout test, cohorts (D174)
+pnpm bench lasting     read every exception again without each of its rows, and 5 and 10 years back, into data/out/lasting.json (D214); part of `bench all`, and rerun it after any rescore: the viewer hides a file from another dataset
 pnpm bench movers      read capability change against income change, in aggregate, into data/out/history/movers.json (D175, D177); run `bench history` first for the D174 check
 pnpm bench institutions project the institution map into the explorer feed: one JSON per lexicon
 pnpm bench probe       test candidate World Bank series before wiring them: --series a,b[@db]
@@ -334,6 +335,11 @@ port 3888. That entry starts Next directly and does not use the proxy.
   `meaning`, what the exception shows the rest of the world, which may
   interpret and never prescribes (D212). The playbook is
   `docs/POSTS.md`. See D195 to D201.
+- **An exception is a finding when it lasts.** `buildLasting` in
+  `packages/core/src/pipeline/lasting.ts` is the only place a gap is read as
+  lasting, recent, one row or unread. Its rules were committed before the
+  first run, so a change is a new decision made before its result is read.
+  "Unread" means missing older data and never "did not last". See D214.
 - The wealth residual is never summed across dimensions. `ResidualFile` has no
   country-level field, `buildResidual` in
   `packages/core/src/pipeline/residual.ts` computes one fit per dimension, and

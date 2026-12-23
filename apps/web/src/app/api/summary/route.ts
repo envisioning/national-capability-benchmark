@@ -11,7 +11,8 @@ import {
   isScored,
   readResidualStructure,
 } from '@ncb/core'
-import { loadDiagnostics, loadIndex, loadWorld } from '@/lib/data'
+import { loadDiagnostics, loadIndex, loadLasting, loadPosts, loadWorld } from '@/lib/data'
+import { absoluteHref, postHref } from '@/lib/links'
 
 /**
  * The benchmark in one small document, for pages outside this site that
@@ -24,7 +25,13 @@ import { loadDiagnostics, loadIndex, loadWorld } from '@/lib/data'
  * page that quotes them cannot keep a verdict the data has dropped.
  */
 export async function GET() {
-  const [index, diag, world] = await Promise.all([loadIndex(), loadDiagnostics(), loadWorld()])
+  const [index, diag, world, posts, lasting] = await Promise.all([
+    loadIndex(),
+    loadDiagnostics(),
+    loadWorld(),
+    loadPosts(),
+    loadLasting(),
+  ])
   if (!index) return NextResponse.json({ error: 'no scored output' }, { status: 404 })
 
   const publishers = [
@@ -34,6 +41,7 @@ export async function GET() {
   const factor = diag?.factorStructure ? headlineFactor(diag.factorStructure) : null
   const residual = diag ? readResidualStructure(diag) : null
   const completeness = world ? buildCompleteness(world, index.countries) : null
+  const newest = posts[0] ?? null
   const band = factorIncomeBand(factor?.solution.income?.r ?? null)
 
   return NextResponse.json(
@@ -71,6 +79,13 @@ export async function GET() {
             worldListedAt: completeness.worldGeneratedAt,
           }
         : null,
+      /** The published findings: how many, and the newest. */
+      findings: {
+        count: posts.length,
+        latest: newest ? { title: newest.title, url: absoluteHref(postHref(newest.slug)), date: newest.date } : null,
+      },
+      /** How many exceptions to income hold up five and ten years back. See D214. */
+      exceptions: lasting?.summary ?? null,
       claim: {
         /** Strong claim: capability is separate from wealth. From the shared factor (D137). */
         strong:

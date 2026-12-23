@@ -145,6 +145,29 @@ low-income countries mostly lack or read near zero. Learning is 0.71 on the
 Human Capital Index, firm training and citation impact. Agency crosses O1 on
 perceived control (D127), with the regime and response-style caveats in A15.
 
+## What comes first since D214
+
+The owner set the direction on 2026-12-23: research goes where there are
+findings to share. The question is no longer whether capability is separate
+from wealth. It is: when a country breaks from its income, is that real, does
+it last, and what did its institutions do?
+
+`pnpm bench lasting` answers the first two and writes `data/out/lasting.json`,
+which `/findings/lasting` draws. Work in this order:
+
+1. **Explain a lasting exception.** Take the widest one without a finding
+   (`bench post next` picks it). Trace it to named institutions and dated
+   decisions in the institution network, each with its source.
+2. **Attack a lasting exception.** Look for a way the source, not the
+   country, makes the gap. A gap that falls becomes an entry in
+   `docs/KNOWN-ARTEFACTS.md`, and that is a finding too.
+3. **Make an unread case readable**, when an existing row has an older
+   history that was never fetched.
+4. **Find the outside reviewer** (#90) for the lasting list.
+
+New countries, new rows for coverage and new panel runs wait until a finding
+needs one. The queue below keeps its order and stays open.
+
 ## The queue
 
 Ordered by what the Brazil adaptability report needs first, then by expected
