@@ -47,7 +47,8 @@ git switch -q main
 git reset -q --hard "$REF"
 git clean -qfd
 
-if ls data/posts/"$TODAY"-*.json >/dev/null 2>&1; then
+TODAYS=(data/posts/"$TODAY"-*.json(N))
+if (( ${#TODAYS} )); then
   echo "today already has a finding"
   status true "already published"
   exit 0
@@ -87,7 +88,8 @@ write_post() {
 check_post() {
   local n
   n="$(git status --porcelain --untracked-files=all | wc -l | tr -d ' ')"
-  POST="$(ls data/posts/"$TODAY"-*.json 2>/dev/null | head -1 || true)"
+  TODAYS=(data/posts/"$TODAY"-*.json(N))
+  POST="${TODAYS[1]:-}"
   if [[ -z "$POST" || "$n" != 1 ]]; then
     echo "Expected exactly one new file, data/posts/$TODAY-<slug>.json. The tree has:"
     git status --porcelain --untracked-files=all
