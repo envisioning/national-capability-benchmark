@@ -128,15 +128,24 @@ One post a day. The subject is a rule, `nextPost` in
 - A country post skips a country whose widest gap is on the capability one of
   the last three posts led on, unless every fresh country would (D201).
 
-The run, in a fresh checkout of `main`:
+The run is `scripts/daily-finding/run.sh`, on the Mac mini at 06:30
+(LaunchAgent `work.mz.ncb-daily-finding`, its own clone
+`~/Dev/Envisioning/_ncb-daily`). The script does every step but the writing:
 
-1. `pnpm bench post next --date <today> > /tmp/facts.json`. It prints the
-   kind, the subject and the facts.
-2. Write the post as above, dated today, with `subject` set.
-3. `pnpm bench validate` and `pnpm typecheck`. Both must pass. If the
-   facts hold no case (a country with no gap of at least 10 points), skip
-   the day and say so; never pick another subject.
-4. Commit to a branch, open a pull request titled with the post's title,
-   squash-merge it, and check the Vercel status on the merge commit. The
-   post is live when `/findings/<slug>` answers 200.
+1. It resets the clone to `main`, and stops if today has a finding.
+2. `pnpm bench post next --date <today>` prints the kind, the subject and the
+   facts. With no case (no gap of at least 10 points) it skips the day.
+3. Claude writes the JSON file from `scripts/daily-finding/prompt.md`. It has
+   file tools only: no shell, no GitHub.
+4. `pnpm bench validate` checks it, with the errors handed back twice at most.
+   Then `pnpm typecheck`.
+5. It opens a pull request titled with the finding's title, waits for CI,
+   squash-merges, and waits until `/findings/<slug>` answers 200.
 
+A failure at any step emails mz. The log and `last-run.json` are in
+`~/Library/Logs/ncb-daily-finding`. `DRY_RUN=1` writes and checks a finding
+and publishes nothing.
+
+To install it: clone the repository to `~/Dev/Envisioning/_ncb-daily`, copy the
+plist from `scripts/daily-finding` to `~/Library/LaunchAgents`, and
+`launchctl bootstrap gui/$(id -u)` it.
