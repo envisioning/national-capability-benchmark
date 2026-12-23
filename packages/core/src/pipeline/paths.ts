@@ -73,6 +73,8 @@ export const FILES = {
   historyIndex: resolve(HISTORY_OUT_DIR, 'index.json'),
   /** Capability change read against income change, in aggregate. See D175. */
   movers: resolve(HISTORY_OUT_DIR, 'movers.json'),
+  /** Every exception, read again row by row and 5 and 10 years back. See D214. */
+  lasting: resolve(OUT_DIR, 'lasting.json'),
   datapackage: resolve(OUT_DIR, 'datapackage.json'),
   subnationalIndex: resolve(SUBNATIONAL_OUT_DIR, 'index.json'),
 }

@@ -82,6 +82,7 @@ import { writeLeverage } from '../pipeline/leverage.js'
 import { writeResidual } from '../pipeline/residual.js'
 import { writeHistory } from '../pipeline/history.js'
 import { writeMovers } from '../pipeline/movers.js'
+import { buildLasting, writeLasting } from '../pipeline/lasting.js'
 import { writeSubnationalOutputs } from '../pipeline/br-subnational.js'
 import { writeInstitutionExplorer } from '../pipeline/institution-explorer-out.js'
 import {
@@ -254,6 +255,19 @@ async function score(args: Args): Promise<CountryResult[]> {
   console.log(`flat table-> ${FILES.flatTable}`)
   console.log(`schemas   -> ${SCHEMA_OUT_DIR} (${Object.keys(jsonSchemas()).length} files) and ${FILES.datapackage}`)
   return countries
+}
+
+/** Read every exception again without each of its rows, and 5 and 10 years back. See D214. */
+async function runLasting() {
+  const read = async <T>(path: string): Promise<T> => JSON.parse(await readFile(path, 'utf8')) as T
+  const index = await read<{ version: string }>(FILES.index)
+  const diag = await read<Diagnostics>(FILES.diagnostics)
+  const countries = await Promise.all(
+    COUNTRY_ISO3.map(async (iso3) => (await read<{ country: CountryResult }>(resolve(COUNTRY_OUT_DIR, `${iso3}.json`))).country),
+  )
+  const output = buildLasting(await loadObservations(), countries, diag.income ?? [], CURRENT_YEAR, index.version)
+  await writeLasting(output)
+  return output
 }
 
 /**
@@ -1291,6 +1305,15 @@ async function main() {
       break
     }
 
+    case 'lasting': {
+      const output = await runLasting()
+      const s = output.summary
+      console.log(`lasting    -> ${FILES.lasting} (dataset ${output.datasetVersion}, ${s.cases} cases)`)
+      console.log(`  lasting ${s.lasting}, recent ${s.recent}, one row ${s.oneRow}, unread ${s.unread}`)
+      console.log(`  time test: ${s.heldShare} of ${s.timeTested} held, chance ${s.chanceShare}`)
+      break
+    }
+
     case 'movers': {
       const output = await writeMovers(CURRENT_YEAR)
       const s = output.synthetic
@@ -1895,6 +1918,7 @@ Start with file 1.
   pnpm bench leverage                     write the provisional leverage fixture
   pnpm bench residual                     write the provisional wealth-residual fixture
   pnpm bench history                      write the provisional reconstructed history: replay, fill, holdout test, cohorts
+  pnpm bench lasting                      read every exception again, row by row and 5 and 10 years back (D214)
   pnpm bench movers                       read capability change against income change, in aggregate, offline (D175)
   pnpm bench br-subnational [--year 2024]          fetch the registered Brazil subnational series
   pnpm bench institutions [--country BRA]  project the institution map into the explorer feed, one file per lexicon
