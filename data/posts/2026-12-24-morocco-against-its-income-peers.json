@@ -1,0 +1,607 @@
+{
+  "slug": "morocco-against-its-income-peers",
+  "date": "2026-12-24",
+  "kind": "country",
+  "subject": "MAR",
+  "question": "Is Morocco more capable than its income suggests?",
+  "title": "Morocco files far more industrial designs than Laos",
+  "dek": "Morocco scores 31 on Experimentation, 24.1 points above its income peers. It files 143 industrial designs per million people. Laos, at a similar income, files 0.4.",
+  "lead": {
+    "figure": "+24.1",
+    "caption": "points above its income peers on Experimentation, the widest gap Morocco has"
+  },
+  "meaning": "Similar incomes do not mean similar output of inventions. Morocco files 143 industrial designs per million people, and Laos files 0.4.",
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {},
+  "tags": {
+    "countries": [
+      "MAR"
+    ],
+    "dimensions": [
+      "experimentation",
+      "agency",
+      "learning"
+    ],
+    "indicators": [
+      "resident_industrial_designs_per_million",
+      "insolvency_efficiency",
+      "business_start_procedures",
+      "business_entry_efficiency",
+      "firm_training_incidence",
+      "research_citation_impact"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "profile",
+      "profile": {
+        "iso3": "MAR",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 35.9,
+            "peerMedian": 26.4,
+            "gap": 9.5,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 55.4,
+            "peerMedian": 36.7,
+            "gap": 18.7,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 82.1,
+            "peerMedian": 72.2,
+            "gap": 9.9,
+            "confidence": 0.48
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 24.8,
+            "peerMedian": 37.2,
+            "gap": -12.4,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 31,
+            "peerMedian": 6.9,
+            "gap": 24.1,
+            "confidence": 0.465
+          },
+          {
+            "dimension": "adaptability",
+            "score": 49.4,
+            "peerMedian": 56.9,
+            "gap": -7.5,
+            "confidence": 0.591
+          },
+          {
+            "dimension": "building",
+            "score": 36.8,
+            "peerMedian": 28.6,
+            "gap": 8.2,
+            "confidence": 0.62
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "MAR",
+        "country": "Morocco",
+        "dimension": "experimentation",
+        "score": 31,
+        "confidence": 0.465,
+        "peerMedian": 6.9,
+        "peersScored": 10,
+        "gap": 24.1,
+        "peers": [
+          "IND",
+          "LAO",
+          "NAM",
+          "AGO",
+          "BGD",
+          "LBN",
+          "SWZ",
+          "PHL",
+          "JOR",
+          "BOL"
+        ],
+        "peerScores": [
+          {
+            "iso3": "IND",
+            "score": 16.2,
+            "confidence": 0.54
+          },
+          {
+            "iso3": "LAO",
+            "score": 1.1,
+            "confidence": 0.45
+          },
+          {
+            "iso3": "NAM",
+            "score": 7.4,
+            "confidence": 0.465
+          },
+          {
+            "iso3": "AGO",
+            "score": 0.8,
+            "confidence": 0.411
+          },
+          {
+            "iso3": "BGD",
+            "score": 5.2,
+            "confidence": 0.465
+          },
+          {
+            "iso3": "LBN",
+            "score": 10.6,
+            "confidence": 0.138
+          },
+          {
+            "iso3": "SWZ",
+            "score": 22.1,
+            "confidence": 0.18
+          },
+          {
+            "iso3": "PHL",
+            "score": 6.4,
+            "confidence": 0.465
+          },
+          {
+            "iso3": "JOR",
+            "score": 12.2,
+            "confidence": 0.465
+          },
+          {
+            "iso3": "BOL",
+            "score": 6.4,
+            "confidence": 0.324
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "resident_industrial_designs_per_million",
+            "unit": "per million people",
+            "value": 143.115,
+            "year": 2024,
+            "position": 72.7,
+            "peerPosition": 2.4,
+            "contribution": 14.1
+          },
+          {
+            "indicatorId": "insolvency_efficiency",
+            "unit": "score 0-100",
+            "value": 44.037,
+            "year": 2025,
+            "position": 44.7,
+            "peerPosition": 11.9,
+            "contribution": 6.6
+          },
+          {
+            "indicatorId": "resident_trademarks_per_million",
+            "unit": "per million people",
+            "value": 728.602,
+            "year": 2024,
+            "position": 14.2,
+            "peerPosition": 3.7,
+            "contribution": 2.1
+          },
+          {
+            "indicatorId": "new_repositories_per_million",
+            "unit": "per million people",
+            "value": 10293.002,
+            "year": 2026,
+            "position": 18.1,
+            "peerPosition": 11.4,
+            "contribution": 1.3
+          },
+          {
+            "indicatorId": "resident_patents_per_million",
+            "unit": "per million people",
+            "value": 9.007,
+            "year": 2024,
+            "position": 5.3,
+            "peerPosition": 0.5,
+            "contribution": 1
+          }
+        ],
+        "rowsCounted": 5,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A1"
+        ]
+      },
+      "why": "It files 143 industrial designs and 729 resident trademarks per million people, and its insolvency system scores 44 out of 100. All three sit above the peers."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "MAR",
+        "country": "Morocco",
+        "dimension": "agency",
+        "score": 55.4,
+        "confidence": 0.491,
+        "peerMedian": 36.7,
+        "peersScored": 9,
+        "gap": 18.7,
+        "peers": [
+          "IND",
+          "LAO",
+          "NAM",
+          "AGO",
+          "BGD",
+          "LBN",
+          "SWZ",
+          "PHL",
+          "JOR",
+          "BOL"
+        ],
+        "peerScores": [
+          {
+            "iso3": "IND",
+            "score": 26.7,
+            "confidence": 0.301
+          },
+          {
+            "iso3": "LAO",
+            "score": 35.4,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "NAM",
+            "score": 42.5,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "AGO",
+            "score": 52.5,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "BGD",
+            "score": 36.7,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "SWZ",
+            "score": 52,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "PHL",
+            "score": 13.2,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "JOR",
+            "score": 38,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "BOL",
+            "score": 22.3,
+            "confidence": 0.285
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "business_start_procedures",
+            "unit": "count",
+            "value": 4,
+            "year": 2019,
+            "position": 84.2,
+            "peerPosition": 55.3,
+            "contribution": 9.6
+          },
+          {
+            "indicatorId": "business_entry_efficiency",
+            "unit": "score 0-100",
+            "value": 74.3,
+            "year": 2025,
+            "position": 66.3,
+            "peerPosition": 41.9,
+            "contribution": 8.1
+          },
+          {
+            "indicatorId": "new_business_density",
+            "unit": "per 1,000 aged 15-64",
+            "value": 2.662,
+            "year": 2024,
+            "position": 15.7,
+            "peerPosition": 3.7,
+            "contribution": 4
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A14",
+          "A15"
+        ]
+      },
+      "why": "Starting a business takes four procedures, its entry system scores 74.3 out of 100, and it has 2.7 new businesses per 1,000 working-age people. All three sit above the peers."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "MAR",
+        "country": "Morocco",
+        "dimension": "learning",
+        "score": 24.8,
+        "confidence": 0.535,
+        "peerMedian": 37.2,
+        "peersScored": 10,
+        "gap": -12.4,
+        "peers": [
+          "IND",
+          "LAO",
+          "NAM",
+          "AGO",
+          "BGD",
+          "LBN",
+          "SWZ",
+          "PHL",
+          "JOR",
+          "BOL"
+        ],
+        "peerScores": [
+          {
+            "iso3": "IND",
+            "score": 22,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "LAO",
+            "score": 38.5,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "NAM",
+            "score": 52.8,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "AGO",
+            "score": 21.9,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "BGD",
+            "score": 29.9,
+            "confidence": 0.516
+          },
+          {
+            "iso3": "LBN",
+            "score": 40.7,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "SWZ",
+            "score": 32.2,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "PHL",
+            "score": 44.6,
+            "confidence": 0.535
+          },
+          {
+            "iso3": "JOR",
+            "score": 51,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "BOL",
+            "score": 35.9,
+            "confidence": 0.394
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "firm_training_incidence",
+            "unit": "% of firms",
+            "value": 8.816,
+            "year": 2023,
+            "position": 7.8,
+            "peerPosition": 38.3,
+            "contribution": -10.2
+          },
+          {
+            "indicatorId": "research_citation_impact",
+            "unit": "ratio to world average",
+            "value": 0.738,
+            "year": 2021,
+            "position": 30.4,
+            "peerPosition": 48.4,
+            "contribution": -6
+          },
+          {
+            "indicatorId": "human_capital_index",
+            "unit": "index 0-1",
+            "value": 0.504,
+            "year": 2020,
+            "position": 36.2,
+            "peerPosition": 29.3,
+            "contribution": 2.3
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A7"
+        ]
+      },
+      "why": "Only 8.8% of firms train staff, and its research is cited at 0.74 times the world average. Both sit below the peers, while its human capital index of 0.504 sits above."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "experimentation",
+        "a": {
+          "iso3": "MAR",
+          "score": 31,
+          "confidence": 0.465,
+          "gdpPerCapita": 9495,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "LAO",
+          "score": 1.1,
+          "confidence": 0.45,
+          "gdpPerCapita": 8873,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "resident_industrial_designs_per_million",
+            "unit": "per million people",
+            "a": {
+              "value": 143.115,
+              "year": 2024,
+              "position": 72.7
+            },
+            "b": {
+              "value": 0.391,
+              "year": 2023,
+              "position": 0.2
+            },
+            "ends": {
+              "zero": {
+                "value": 3,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 1005,
+                "beyond": true
+              }
+            }
+          },
+          {
+            "indicatorId": "insolvency_efficiency",
+            "unit": "score 0-100",
+            "a": {
+              "value": 44.037,
+              "year": 2025,
+              "position": 44.7
+            },
+            "b": {
+              "value": 0,
+              "year": 2025,
+              "position": 0
+            },
+            "ends": {
+              "zero": {
+                "value": 0,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 98.57,
+                "beyond": false
+              }
+            }
+          },
+          {
+            "indicatorId": "new_repositories_per_million",
+            "unit": "per million people",
+            "a": {
+              "value": 10293.002,
+              "year": 2026,
+              "position": 18.1
+            },
+            "b": {
+              "value": 1487.226,
+              "year": 2026,
+              "position": 2.5
+            },
+            "ends": {
+              "zero": {
+                "value": 470,
+                "beyond": false
+              },
+              "hundred": {
+                "value": 133868,
+                "beyond": true
+              }
+            }
+          },
+          {
+            "indicatorId": "resident_trademarks_per_million",
+            "unit": "per million people",
+            "a": {
+              "value": 728.602,
+              "year": 2024,
+              "position": 14.2
+            },
+            "b": {
+              "value": 142.732,
+              "year": 2024,
+              "position": 2.8
+            },
+            "ends": {
+              "zero": {
+                "value": 405,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 265457,
+                "beyond": false
+              }
+            }
+          },
+          {
+            "indicatorId": "resident_patents_per_million",
+            "unit": "per million people",
+            "a": {
+              "value": 9.007,
+              "year": 2024,
+              "position": 5.3
+            },
+            "b": {
+              "value": 0.13,
+              "year": 2023,
+              "position": 0.1
+            },
+            "ends": {
+              "zero": {
+                "value": 3,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 1676,
+                "beyond": true
+              }
+            }
+          }
+        ]
+      },
+      "why": "Morocco earns $9,495 a person to Laos's $8,873 and scores 31 to 1.1. It files 143 industrial designs per million people to 0.4, and its insolvency system scores 44 to 0."
+    },
+    {
+      "type": "text",
+      "text": "Morocco has scores on seven capabilities. It sits above its peers on two, level on four and behind on Learning."
+    }
+  ]
+}
