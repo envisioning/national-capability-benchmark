@@ -1,0 +1,537 @@
+{
+  "slug": "eswatini-unemployment-against-india",
+  "date": "2026-12-25",
+  "kind": "country",
+  "subject": "SWZ",
+  "question": "Is Eswatini less capable than its income suggests?",
+  "title": "Eswatini has 34.2% unemployment, India at a similar income 4.2%",
+  "dek": "Eswatini scores 29.4 on Adaptability, 29.5 points below its income peers. Unemployment is 34.2% of its labour force. India, at a similar income, has 4.2%.",
+  "lead": {
+    "figure": "-29.5",
+    "caption": "points below its income peers on Adaptability, the widest gap Eswatini has"
+  },
+  "meaning": "Similar incomes can sit beside very different labour markets. Eswatini has 34.2% unemployment and India has 4.2%.",
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {},
+  "tags": {
+    "countries": [
+      "SWZ"
+    ],
+    "dimensions": [
+      "adaptability",
+      "agency",
+      "anticipation"
+    ],
+    "indicators": [
+      "unemployment_rate",
+      "new_export_products_rate",
+      "business_entry_efficiency",
+      "new_business_density",
+      "statistical_performance",
+      "sci_articles_per_million"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "profile",
+      "profile": {
+        "iso3": "SWZ",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 20.5,
+            "peerMedian": 33.5,
+            "gap": -13,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 52,
+            "peerMedian": 38,
+            "gap": 14,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 69.9,
+            "peerMedian": 74.9,
+            "gap": -5,
+            "confidence": 0.467
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 32.2,
+            "peerMedian": 37.8,
+            "gap": -5.6,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 29.4,
+            "peerMedian": 58.9,
+            "gap": -29.5,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 33.2,
+            "peerMedian": 28,
+            "gap": 5.2,
+            "confidence": 0.62
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "SWZ",
+        "country": "Eswatini",
+        "dimension": "adaptability",
+        "score": 29.4,
+        "confidence": 0.617,
+        "peerMedian": 58.9,
+        "peersScored": 10,
+        "gap": -29.5,
+        "peers": [
+          "PHL",
+          "JOR",
+          "LBN",
+          "BOL",
+          "NAM",
+          "JAM",
+          "IND",
+          "UZB",
+          "SLV",
+          "MAR"
+        ],
+        "peerScores": [
+          {
+            "iso3": "PHL",
+            "score": 71.4,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "JOR",
+            "score": 47.6,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "LBN",
+            "score": 53.6,
+            "confidence": 0.54
+          },
+          {
+            "iso3": "BOL",
+            "score": 65,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "NAM",
+            "score": 36,
+            "confidence": 0.54
+          },
+          {
+            "iso3": "JAM",
+            "score": 53.2,
+            "confidence": 0.617
+          },
+          {
+            "iso3": "IND",
+            "score": 82.9,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "UZB",
+            "score": 82.4,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "SLV",
+            "score": 64.1,
+            "confidence": 0.459
+          },
+          {
+            "iso3": "MAR",
+            "score": 49.4,
+            "confidence": 0.591
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "value": 34.202,
+            "year": 2025,
+            "position": 0,
+            "peerPosition": 81.6,
+            "contribution": -20.4
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "value": 0.69,
+            "year": 2024,
+            "position": 7.7,
+            "peerPosition": 31.8,
+            "contribution": -6
+          },
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "value": 0.309,
+            "year": 2025,
+            "position": 67.8,
+            "peerPosition": 76.4,
+            "contribution": -2.2
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "value": 58.6,
+            "year": 2025,
+            "position": 42.2,
+            "peerPosition": 49.9,
+            "contribution": -1.9
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Unemployment is 34.2% of the labour force, and 0.7% of products not yet exported competitively start to be. Both sit below the peers."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "SWZ",
+        "country": "Eswatini",
+        "dimension": "agency",
+        "score": 52,
+        "confidence": 0.491,
+        "peerMedian": 38,
+        "peersScored": 9,
+        "gap": 14,
+        "peers": [
+          "PHL",
+          "JOR",
+          "LBN",
+          "BOL",
+          "NAM",
+          "JAM",
+          "IND",
+          "UZB",
+          "SLV",
+          "MAR"
+        ],
+        "peerScores": [
+          {
+            "iso3": "PHL",
+            "score": 13.2,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "JOR",
+            "score": 38,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "BOL",
+            "score": 22.3,
+            "confidence": 0.285
+          },
+          {
+            "iso3": "NAM",
+            "score": 42.5,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "JAM",
+            "score": 65.4,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "IND",
+            "score": 26.7,
+            "confidence": 0.301
+          },
+          {
+            "iso3": "UZB",
+            "score": 66.7,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "SLV",
+            "score": 30.4,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "MAR",
+            "score": 55.4,
+            "confidence": 0.491
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "business_entry_efficiency",
+            "unit": "score 0-100",
+            "value": 90.611,
+            "year": 2025,
+            "position": 87.7,
+            "peerPosition": 41.9,
+            "contribution": 15.3
+          },
+          {
+            "indicatorId": "new_business_density",
+            "unit": "per 1,000 aged 15-64",
+            "value": 4.392,
+            "year": 2024,
+            "position": 26.1,
+            "peerPosition": 6.6,
+            "contribution": 6.5
+          },
+          {
+            "indicatorId": "business_start_procedures",
+            "unit": "count",
+            "value": 12,
+            "year": 2019,
+            "position": 42.1,
+            "peerPosition": 60.6,
+            "contribution": -6.2
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A14",
+          "A15"
+        ]
+      },
+      "why": "Its entry system scores 90.6 out of 100, and it has 4.4 new businesses per 1,000 working-age people. Starting one takes 12 procedures, more than the peers."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "SWZ",
+        "country": "Eswatini",
+        "dimension": "anticipation",
+        "score": 20.5,
+        "confidence": 0.455,
+        "peerMedian": 33.5,
+        "peersScored": 10,
+        "gap": -13,
+        "peers": [
+          "PHL",
+          "JOR",
+          "LBN",
+          "BOL",
+          "NAM",
+          "JAM",
+          "IND",
+          "UZB",
+          "SLV",
+          "MAR"
+        ],
+        "peerScores": [
+          {
+            "iso3": "PHL",
+            "score": 41.5,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "JOR",
+            "score": 45.2,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "LBN",
+            "score": 24.1,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "BOL",
+            "score": 28.7,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "NAM",
+            "score": 16.7,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "JAM",
+            "score": 32.4,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "IND",
+            "score": 34.6,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "UZB",
+            "score": 41,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "SLV",
+            "score": 31.8,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "MAR",
+            "score": 35.9,
+            "confidence": 0.455
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "statistical_performance",
+            "unit": "index 0-100",
+            "value": 60.965,
+            "year": 2024,
+            "position": 40.1,
+            "peerPosition": 62.9,
+            "contribution": -11.4
+          },
+          {
+            "indicatorId": "sci_articles_per_million",
+            "unit": "articles per million people",
+            "value": 25.144,
+            "year": 2023,
+            "position": 0.9,
+            "peerPosition": 3.9,
+            "contribution": -1.5
+          }
+        ],
+        "rowsCounted": 2,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Its statistical performance index is 61 out of 100, and it publishes 25 science articles per million people. Both sit below the peers."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "adaptability",
+        "a": {
+          "iso3": "SWZ",
+          "score": 29.4,
+          "confidence": 0.617,
+          "gdpPerCapita": 10707,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "IND",
+          "score": 82.9,
+          "confidence": 0.459,
+          "gdpPerCapita": 10039,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "a": {
+              "value": 34.202,
+              "year": 2025,
+              "position": 0
+            },
+            "b": {
+              "value": 4.219,
+              "year": 2025,
+              "position": 82.6
+            },
+            "ends": {
+              "zero": {
+                "value": 24.48,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 0.78,
+                "beyond": false
+              }
+            }
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "a": {
+              "value": 0.69,
+              "year": 2024,
+              "position": 7.7
+            },
+            "b": {
+              "value": 6.64,
+              "year": 2024,
+              "position": 74.1
+            },
+            "ends": {
+              "zero": {
+                "value": 0,
+                "beyond": false
+              },
+              "hundred": {
+                "value": 8.96,
+                "beyond": false
+              }
+            }
+          },
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "a": {
+              "value": 0.309,
+              "year": 2025,
+              "position": 67.8
+            },
+            "b": {
+              "value": 0.121,
+              "year": 2025,
+              "position": 92
+            },
+            "ends": {
+              "zero": {
+                "value": 0.84,
+                "beyond": false
+              },
+              "hundred": {
+                "value": 0.06,
+                "beyond": false
+              }
+            }
+          }
+        ]
+      },
+      "why": "Eswatini earns $10,707 a person to India's $10,039 and scores 29.4 to 82.9. Unemployment is 34.2% to 4.2%, and 0.7% of products start exporting competitively to 6.6%."
+    },
+    {
+      "type": "text",
+      "text": "Eswatini has scores on six capabilities. It sits above its peers on one, level on three and behind on two."
+    }
+  ]
+}
