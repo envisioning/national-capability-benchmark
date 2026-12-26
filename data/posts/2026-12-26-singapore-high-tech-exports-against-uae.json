@@ -1,0 +1,441 @@
+{
+  "slug": "singapore-high-tech-exports-against-uae",
+  "date": "2026-12-26",
+  "kind": "country",
+  "subject": "SGP",
+  "question": "Is Singapore more capable than its income suggests?",
+  "title": "Singapore's exports are 59.4% high tech, the UAE's 9.0%",
+  "dek": "Singapore scores 79.2 on Building, 31.4 points above its income peers. High-tech goods are 59.4% of its manufactured exports. The UAE has 9.0%.",
+  "lead": {
+    "figure": "+31.4",
+    "caption": "points above its income peers on Building, the widest gap Singapore has"
+  },
+  "meaning": "High incomes can sit beside very different export mixes. High-tech goods are 59.4% of Singapore's manufactured exports and 9.0% of the UAE's.",
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {},
+  "tags": {
+    "countries": [
+      "SGP"
+    ],
+    "dimensions": [
+      "building",
+      "agency"
+    ],
+    "indicators": [
+      "high_tech_exports_share",
+      "utility_connection_efficiency",
+      "new_business_density",
+      "business_entry_efficiency"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "profile",
+      "profile": {
+        "iso3": "SGP",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 83,
+            "peerMedian": 76.1,
+            "gap": 6.9,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": 88,
+            "peerMedian": 61.6,
+            "gap": 26.4,
+            "confidence": 0.491
+          },
+          {
+            "dimension": "coordination",
+            "score": 71,
+            "peerMedian": 92.3,
+            "gap": -21.3,
+            "confidence": 0.467
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 84.2,
+            "peerMedian": 79,
+            "gap": 5.2,
+            "confidence": 0.535
+          },
+          {
+            "dimension": "experimentation",
+            "score": 63.7,
+            "peerMedian": 49.3,
+            "gap": 14.4,
+            "confidence": 0.484
+          },
+          {
+            "dimension": "adaptability",
+            "score": 72.1,
+            "peerMedian": 71.4,
+            "gap": 0.7,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 79.2,
+            "peerMedian": 47.8,
+            "gap": 31.4,
+            "confidence": 0.634
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "SGP",
+        "country": "Singapore",
+        "dimension": "building",
+        "score": 79.2,
+        "confidence": 0.634,
+        "peerMedian": 47.8,
+        "peersScored": 10,
+        "gap": 31.4,
+        "peers": [
+          "IRL",
+          "NOR",
+          "CHE",
+          "USA",
+          "DNK",
+          "NLD",
+          "ARE",
+          "AUT",
+          "BEL",
+          "SWE"
+        ],
+        "peerScores": [
+          {
+            "iso3": "IRL",
+            "score": 79.7,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "NOR",
+            "score": 23.7,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "CHE",
+            "score": 67.6,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "USA",
+            "score": 62.4,
+            "confidence": 0.594
+          },
+          {
+            "iso3": "DNK",
+            "score": 42.9,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "NLD",
+            "score": 55.1,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "ARE",
+            "score": 22.5,
+            "confidence": 0.462
+          },
+          {
+            "iso3": "AUT",
+            "score": 42.5,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "BEL",
+            "score": 52.8,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "SWE",
+            "score": 40.4,
+            "confidence": 0.634
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "value": 59.43,
+            "year": 2024,
+            "position": 98.4,
+            "peerPosition": 35.8,
+            "contribution": 15.7
+          },
+          {
+            "indicatorId": "utility_connection_efficiency",
+            "unit": "score 0-100",
+            "value": 97.911,
+            "year": 2025,
+            "position": 100,
+            "peerPosition": 56.2,
+            "contribution": 11
+          },
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "value": 17.43,
+            "year": 2025,
+            "position": 49.2,
+            "peerPosition": 32,
+            "contribution": 4.3
+          },
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "value": 2.041,
+            "year": 2024,
+            "position": 69,
+            "peerPosition": 65.8,
+            "contribution": 0.8
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A11"
+        ]
+      },
+      "why": "High-tech goods are 59.4% of its manufactured exports, and its utility connection system scores 97.9 out of 100. Both sit above the peers."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "SGP",
+        "country": "Singapore",
+        "dimension": "agency",
+        "score": 88,
+        "confidence": 0.491,
+        "peerMedian": 61.6,
+        "peersScored": 10,
+        "gap": 26.4,
+        "peers": [
+          "IRL",
+          "NOR",
+          "CHE",
+          "USA",
+          "DNK",
+          "NLD",
+          "ARE",
+          "AUT",
+          "BEL",
+          "SWE"
+        ],
+        "peerScores": [
+          {
+            "iso3": "IRL",
+            "score": 69.3,
+            "confidence": 0.491
+          },
+          {
+            "iso3": "NOR",
+            "score": 66.9,
+            "confidence": 0.301
+          },
+          {
+            "iso3": "CHE",
+            "score": 46.1,
+            "confidence": 0.269
+          },
+          {
+            "iso3": "USA",
+            "score": 71.3,
+            "confidence": 0.301
+          },
+          {
+            "iso3": "DNK",
+            "score": 59.9,
+            "confidence": 0.301
+          },
+          {
+            "iso3": "NLD",
+            "score": 52.2,
+            "confidence": 0.269
+          },
+          {
+            "iso3": "ARE",
+            "score": 54.6,
+            "confidence": 0.238
+          },
+          {
+            "iso3": "AUT",
+            "score": 34.4,
+            "confidence": 0.285
+          },
+          {
+            "iso3": "BEL",
+            "score": 66.3,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "SWE",
+            "score": 63.2,
+            "confidence": 0.491
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "new_business_density",
+            "unit": "per 1,000 aged 15-64",
+            "value": 11.593,
+            "year": 2024,
+            "position": 69.3,
+            "peerPosition": 31.6,
+            "contribution": 12.6
+          },
+          {
+            "indicatorId": "business_entry_efficiency",
+            "unit": "score 0-100",
+            "value": 100,
+            "year": 2025,
+            "position": 100,
+            "peerPosition": 73.9,
+            "contribution": 8.7
+          },
+          {
+            "indicatorId": "business_start_procedures",
+            "unit": "count",
+            "value": 2,
+            "year": 2019,
+            "position": 94.7,
+            "peerPosition": 81.6,
+            "contribution": 4.4
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A14",
+          "A15"
+        ]
+      },
+      "why": "It has 11.6 new businesses per 1,000 working-age people, and its business entry system scores 100 out of 100. Starting one takes two procedures."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "building",
+        "a": {
+          "iso3": "SGP",
+          "score": 79.2,
+          "confidence": 0.634,
+          "gdpPerCapita": 139593,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "ARE",
+          "score": 22.5,
+          "confidence": 0.462,
+          "gdpPerCapita": 69702,
+          "incomeYear": 2024
+        },
+        "rows": [
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "a": {
+              "value": 59.43,
+              "year": 2024,
+              "position": 98.4
+            },
+            "b": {
+              "value": 8.96,
+              "year": 2023,
+              "position": 14.7
+            },
+            "ends": {
+              "zero": {
+                "value": 0.12,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 60.4,
+                "beyond": false
+              }
+            }
+          },
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "a": {
+              "value": 2.041,
+              "year": 2024,
+              "position": 69
+            },
+            "b": {
+              "value": 0.839,
+              "year": 2024,
+              "position": 28.4
+            },
+            "ends": {
+              "zero": {
+                "value": 0,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 3.23,
+                "beyond": true
+              }
+            }
+          },
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "a": {
+              "value": 17.43,
+              "year": 2025,
+              "position": 49.2
+            },
+            "b": {
+              "value": 9.374,
+              "year": 2024,
+              "position": 24.5
+            },
+            "ends": {
+              "zero": {
+                "value": 1.43,
+                "beyond": false
+              },
+              "hundred": {
+                "value": 33.92,
+                "beyond": false
+              }
+            }
+          }
+        ]
+      },
+      "why": "Singapore earns $139,593 a person to the UAE's $69,702 and scores 79.2 to 22.5. High-tech goods are 59.4% of manufactured exports to 9.0%, and economic complexity is 2.041 to 0.839."
+    },
+    {
+      "type": "text",
+      "text": "Singapore has scores on seven capabilities. It sits above its peers on three, level on three and behind on one."
+    }
+  ]
+}
