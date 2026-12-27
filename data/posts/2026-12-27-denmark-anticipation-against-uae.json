@@ -1,0 +1,513 @@
+{
+  "slug": "denmark-anticipation-against-uae",
+  "date": "2026-12-27",
+  "kind": "country",
+  "subject": "DNK",
+  "question": "Is Denmark more capable than its income suggests?",
+  "title": "Denmark scores 98.1 on Anticipation, the UAE 49.3",
+  "dek": "Denmark scores 98.1 on Anticipation, 22.7 points above its income peers. It publishes 2,624 science articles per million people. The UAE, at a similar income, publishes 675.",
+  "lead": {
+    "figure": "+22.7",
+    "caption": "points above its income peers on Anticipation, the widest gap Denmark has"
+  },
+  "meaning": "At a similar income, research output can differ widely: Denmark scores 98.1 on Anticipation and the UAE 49.3.",
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "denmarkArticlesPerMillion": 2624,
+    "uaeArticlesPerMillion": 675
+  },
+  "tags": {
+    "countries": [
+      "DNK"
+    ],
+    "dimensions": [
+      "anticipation",
+      "building",
+      "learning"
+    ],
+    "indicators": [
+      "sci_articles_per_million",
+      "statistical_performance",
+      "economic_complexity",
+      "high_tech_exports_share",
+      "firm_training_incidence",
+      "research_citation_impact"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "profile",
+      "profile": {
+        "iso3": "DNK",
+        "gapFloor": 10,
+        "rows": [
+          {
+            "dimension": "anticipation",
+            "score": 98.1,
+            "peerMedian": 75.4,
+            "gap": 22.7,
+            "confidence": 0.455
+          },
+          {
+            "dimension": "agency",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "coordination",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "trust",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "learning",
+            "score": 67.2,
+            "peerMedian": 77.4,
+            "gap": -10.2,
+            "confidence": 0.554
+          },
+          {
+            "dimension": "experimentation",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          },
+          {
+            "dimension": "adaptability",
+            "score": 78.6,
+            "peerMedian": 72.1,
+            "gap": 6.5,
+            "confidence": 0.617
+          },
+          {
+            "dimension": "building",
+            "score": 42.9,
+            "peerMedian": 54,
+            "gap": -11.1,
+            "confidence": 0.475
+          },
+          {
+            "dimension": "shared_purpose",
+            "score": null,
+            "peerMedian": null,
+            "gap": null,
+            "confidence": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "DNK",
+        "country": "Denmark",
+        "dimension": "anticipation",
+        "score": 98.1,
+        "confidence": 0.455,
+        "peerMedian": 75.4,
+        "peersScored": 10,
+        "gap": 22.7,
+        "peers": [
+          "NLD",
+          "ARE",
+          "USA",
+          "AUT",
+          "BEL",
+          "SWE",
+          "DEU",
+          "CHE",
+          "AUS",
+          "CAN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "NLD",
+            "score": 76.2,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "ARE",
+            "score": 49.3,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "USA",
+            "score": 70.7,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "AUT",
+            "score": 74.6,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "BEL",
+            "score": 71,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "SWE",
+            "score": 87.1,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "DEU",
+            "score": 71.2,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "CHE",
+            "score": 94,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "AUS",
+            "score": 84.3,
+            "confidence": 0.455
+          },
+          {
+            "iso3": "CAN",
+            "score": 78.7,
+            "confidence": 0.455
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "sci_articles_per_million",
+            "unit": "articles per million people",
+            "value": 2623.71,
+            "year": 2023,
+            "position": 100,
+            "peerPosition": 59.2,
+            "contribution": 20.4
+          },
+          {
+            "indicatorId": "statistical_performance",
+            "unit": "index 0-100",
+            "value": 92.05,
+            "year": 2024,
+            "position": 96.2,
+            "peerPosition": 91,
+            "contribution": 2.6
+          }
+        ],
+        "rowsCounted": 2,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Its science output is 2,624 articles per million people, the top of the scale. Its statistics system also scores above the peers."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "DNK",
+        "country": "Denmark",
+        "dimension": "building",
+        "score": 42.9,
+        "confidence": 0.475,
+        "peerMedian": 54,
+        "peersScored": 10,
+        "gap": -11.1,
+        "peers": [
+          "NLD",
+          "ARE",
+          "USA",
+          "AUT",
+          "BEL",
+          "SWE",
+          "DEU",
+          "CHE",
+          "AUS",
+          "CAN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "NLD",
+            "score": 55.1,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "ARE",
+            "score": 22.5,
+            "confidence": 0.462
+          },
+          {
+            "iso3": "USA",
+            "score": 62.4,
+            "confidence": 0.594
+          },
+          {
+            "iso3": "AUT",
+            "score": 42.5,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "BEL",
+            "score": 52.8,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "SWE",
+            "score": 40.4,
+            "confidence": 0.634
+          },
+          {
+            "iso3": "DEU",
+            "score": 59.8,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "CHE",
+            "score": 67.6,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "AUS",
+            "score": 29.9,
+            "confidence": 0.475
+          },
+          {
+            "iso3": "CAN",
+            "score": 56.1,
+            "confidence": 0.607
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "value": 1.37,
+            "year": 2024,
+            "position": 46.3,
+            "peerPosition": 98.1,
+            "contribution": -17.3
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "value": 17.579,
+            "year": 2024,
+            "position": 29,
+            "peerPosition": 31.6,
+            "contribution": -0.9
+          },
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "value": 18.737,
+            "year": 2025,
+            "position": 53.3,
+            "peerPosition": 29,
+            "contribution": 8.1
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A6",
+          "A11"
+        ]
+      },
+      "why": "Its economic complexity index is 1.37, far below the peers. Manufacturing is 18.7% of GDP, above them."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "DNK",
+        "country": "Denmark",
+        "dimension": "learning",
+        "score": 67.2,
+        "confidence": 0.554,
+        "peerMedian": 77.4,
+        "peersScored": 10,
+        "gap": -10.2,
+        "peers": [
+          "NLD",
+          "ARE",
+          "USA",
+          "AUT",
+          "BEL",
+          "SWE",
+          "DEU",
+          "CHE",
+          "AUS",
+          "CAN"
+        ],
+        "peerScores": [
+          {
+            "iso3": "NLD",
+            "score": 77.6,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "ARE",
+            "score": 76.8,
+            "confidence": 0.319
+          },
+          {
+            "iso3": "USA",
+            "score": 63.1,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "AUT",
+            "score": 65,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "BEL",
+            "score": 80.4,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "SWE",
+            "score": 80.9,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "DEU",
+            "score": 66.6,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "CHE",
+            "score": 80.6,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "AUS",
+            "score": 81.8,
+            "confidence": 0.554
+          },
+          {
+            "iso3": "CAN",
+            "score": 77.2,
+            "confidence": 0.554
+          }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "firm_training_incidence",
+            "unit": "% of firms",
+            "value": 32.73,
+            "year": 2025,
+            "position": 39.2,
+            "peerPosition": 60.7,
+            "contribution": -7.2
+          },
+          {
+            "indicatorId": "research_citation_impact",
+            "unit": "ratio to world average",
+            "value": 1.739,
+            "year": 2021,
+            "position": 83.7,
+            "peerPosition": 86.3,
+            "contribution": -0.9
+          },
+          {
+            "indicatorId": "human_capital_index",
+            "unit": "index 0-1",
+            "value": 0.755,
+            "year": 2020,
+            "position": 78.9,
+            "peerPosition": 79.4,
+            "contribution": -0.2
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": [
+          "A7"
+        ]
+      },
+      "why": "Firms that train staff are 32.7% of the total, below the peers. Research papers are cited 1.739 times the world average, close to them."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "anticipation",
+        "a": {
+          "iso3": "DNK",
+          "score": 98.1,
+          "confidence": 0.455,
+          "gdpPerCapita": 72723,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "ARE",
+          "score": 49.3,
+          "confidence": 0.455,
+          "gdpPerCapita": 69702,
+          "incomeYear": 2024
+        },
+        "rows": [
+          {
+            "indicatorId": "sci_articles_per_million",
+            "unit": "articles per million people",
+            "a": {
+              "value": 2623.71,
+              "year": 2023,
+              "position": 100
+            },
+            "b": {
+              "value": 674.867,
+              "year": 2023,
+              "position": 25.7
+            },
+            "ends": {
+              "zero": {
+                "value": 243.06,
+                "beyond": true
+              },
+              "hundred": {
+                "value": 15603.08,
+                "beyond": false
+              }
+            }
+          },
+          {
+            "indicatorId": "statistical_performance",
+            "unit": "index 0-100",
+            "a": {
+              "value": 92.05,
+              "year": 2024,
+              "position": 96.2
+            },
+            "b": {
+              "value": 79.15,
+              "year": 2024,
+              "position": 72.9
+            },
+            "ends": {
+              "zero": {
+                "value": 38.74,
+                "beyond": false
+              },
+              "hundred": {
+                "value": 94.14,
+                "beyond": false
+              }
+            }
+          }
+        ]
+      },
+      "why": "Denmark earns $72,723 a person to the UAE's $69,702 and scores 98.1 to 49.3. Science output is 2,624 articles per million people to 675, and statistical performance is 92.05 to 79.15."
+    },
+    {
+      "type": "text",
+      "text": "Denmark has scores on four capabilities. It sits above its peers on one, level on one and behind on two."
+    }
+  ]
+}
