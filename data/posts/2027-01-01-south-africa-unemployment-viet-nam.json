@@ -1,0 +1,187 @@
+{
+  "slug": "south-africa-unemployment-viet-nam",
+  "date": "2027-01-01",
+  "kind": "country",
+  "subject": "ZAF",
+  "question": "Is South Africa more capable than its income suggests?",
+  "title": "South Africa has 32.4% unemployment, Viet Nam 1.5%",
+  "dek": "South Africa's unemployment is 32.4% of the labour force. It scores 37.8 on Adaptability, against a median of 66.2 among its income peers.",
+  "lead": {
+    "figure": "32.4%",
+    "caption": "of the labour force in South Africa is unemployed"
+  },
+  "meaning": "At a similar income, a diversified export basket and low unemployment can be separate things.",
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "scoredCapabilities": 5,
+    "levelCapabilities": 4
+  },
+  "tags": {
+    "countries": [
+      "ZAF"
+    ],
+    "dimensions": [
+      "adaptability"
+    ],
+    "indicators": [
+      "unemployment_rate",
+      "long_term_unemployment_share"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "profile",
+      "profile": {
+        "iso3": "ZAF",
+        "gapFloor": 10,
+        "rows": [
+          { "dimension": "anticipation", "score": 42.9, "peerMedian": 38.8, "gap": 4.1, "confidence": 0.455 },
+          { "dimension": "agency", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "coordination", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "trust", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "learning", "score": 34, "peerMedian": 34, "gap": 0, "confidence": 0.477 },
+          { "dimension": "experimentation", "score": 14.9, "peerMedian": 16.2, "gap": -1.3, "confidence": 0.54 },
+          { "dimension": "adaptability", "score": 37.8, "peerMedian": 66.2, "gap": -28.4, "confidence": 0.617 },
+          { "dimension": "building", "score": 20, "peerMedian": 27.1, "gap": -7.1, "confidence": 0.475 },
+          { "dimension": "shared_purpose", "score": null, "peerMedian": null, "gap": null, "confidence": null }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "ZAF",
+        "country": "South Africa",
+        "dimension": "adaptability",
+        "score": 37.8,
+        "confidence": 0.617,
+        "peerMedian": 66.2,
+        "peersScored": 10,
+        "gap": -28.4,
+        "peers": ["TUN", "GTM", "ECU", "LKA", "IDN", "IRQ", "SLV", "VNM", "UZB", "PER"],
+        "peerScores": [
+          { "iso3": "TUN", "score": 45.7, "confidence": 0.579 },
+          { "iso3": "GTM", "score": 74.6, "confidence": 0.617 },
+          { "iso3": "ECU", "score": 63.9, "confidence": 0.617 },
+          { "iso3": "LKA", "score": 68.2, "confidence": 0.617 },
+          { "iso3": "IDN", "score": 74.7, "confidence": 0.604 },
+          { "iso3": "IRQ", "score": 25.9, "confidence": 0.579 },
+          { "iso3": "SLV", "score": 64.1, "confidence": 0.459 },
+          { "iso3": "VNM", "score": 87, "confidence": 0.617 },
+          { "iso3": "UZB", "score": 82.4, "confidence": 0.459 },
+          { "iso3": "PER", "score": 53.3, "confidence": 0.459 }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "value": 32.391,
+            "year": 2025,
+            "position": 0,
+            "peerPosition": 85.5,
+            "contribution": -21.4
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "value": 77.9,
+            "year": 2025,
+            "position": 21.5,
+            "peerPosition": 71.5,
+            "contribution": -12.5
+          },
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "value": 0.153,
+            "year": 2025,
+            "position": 87.9,
+            "peerPosition": 85.7,
+            "contribution": 0.6
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "value": 3.75,
+            "year": 2024,
+            "position": 41.9,
+            "peerPosition": 32.2,
+            "contribution": 2.4
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Unemployment is 32.4% of the labour force, and 77.9% of the unemployed are long-term cases. The export rows hold up: diversification is close to the peers, and the rate of new export products is ahead."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "adaptability",
+        "a": {
+          "iso3": "ZAF",
+          "score": 37.8,
+          "confidence": 0.617,
+          "gdpPerCapita": 13592,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "VNM",
+          "score": 87,
+          "confidence": 0.617,
+          "gdpPerCapita": 15457,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "a": { "value": 32.391, "year": 2025, "position": 0 },
+            "b": { "value": 1.523, "year": 2025, "position": 96.2 },
+            "ends": {
+              "zero": { "value": 24.48, "beyond": true },
+              "hundred": { "value": 0.78, "beyond": false }
+            }
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "a": { "value": 77.9, "year": 2025, "position": 21.5 },
+            "b": { "value": 19.4, "year": 2024, "position": 84.3 },
+            "ends": {
+              "zero": { "value": 97.9, "beyond": false },
+              "hundred": { "value": 4.8, "beyond": false }
+            }
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "a": { "value": 3.75, "year": 2024, "position": 41.9 },
+            "b": { "value": 7.26, "year": 2024, "position": 81 },
+            "ends": {
+              "zero": { "value": 0, "beyond": false },
+              "hundred": { "value": 8.96, "beyond": false }
+            }
+          },
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "a": { "value": 0.153, "year": 2025, "position": 87.9 },
+            "b": { "value": 0.164, "year": 2025, "position": 86.4 },
+            "ends": {
+              "zero": { "value": 0.84, "beyond": false },
+              "hundred": { "value": 0.06, "beyond": false }
+            }
+          }
+        ]
+      },
+      "why": "South Africa earns $13,592 a person to Viet Nam's $15,457 and scores 37.8 to 87. Unemployment is 32.4% against 1.5%, and the long-term share of the unemployed 77.9% against 19.4%."
+    },
+    {
+      "type": "text",
+      "text": "Of five scored capabilities, South Africa is level with its peers on four. It trails them on Adaptability."
+    }
+  ]
+}
