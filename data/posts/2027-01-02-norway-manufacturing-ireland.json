@@ -1,0 +1,292 @@
+{
+  "slug": "norway-manufacturing-ireland",
+  "date": "2027-01-02",
+  "kind": "country",
+  "subject": "NOR",
+  "question": "Is Norway more capable than its income suggests?",
+  "title": "Norway's manufacturing is 6.1% of GDP, Ireland's 33.9%",
+  "dek": "Manufacturing is 6.1% of Norway's GDP. The country scores 23.7 on Building, against a median of 54 among its income peers.",
+  "lead": {
+    "figure": "6.1%",
+    "caption": "of Norway's GDP is manufacturing value added"
+  },
+  "meaning": "A high income and a large research output can sit beside a small manufacturing sector and low economic complexity.",
+  "datasetVersion": "10.2.0",
+  "dataGeneratedAt": "2026-11-05T11:52:10.760Z",
+  "figures": {
+    "scoredCapabilities": 4,
+    "levelCapabilities": 1
+  },
+  "tags": {
+    "countries": [
+      "NOR"
+    ],
+    "dimensions": [
+      "anticipation",
+      "building",
+      "adaptability"
+    ],
+    "indicators": [
+      "sci_articles_per_million",
+      "statistical_performance",
+      "economic_complexity",
+      "manufacturing_value_added",
+      "export_diversification",
+      "new_export_products_rate"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "profile",
+      "profile": {
+        "iso3": "NOR",
+        "gapFloor": 10,
+        "rows": [
+          { "dimension": "anticipation", "score": 97.5, "peerMedian": 76.1, "gap": 21.4, "confidence": 0.455 },
+          { "dimension": "agency", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "coordination", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "trust", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "learning", "score": 85.4, "peerMedian": 79, "gap": 6.4, "confidence": 0.554 },
+          { "dimension": "experimentation", "score": null, "peerMedian": null, "gap": null, "confidence": null },
+          { "dimension": "adaptability", "score": 58.6, "peerMedian": 72.3, "gap": -13.7, "confidence": 0.617 },
+          { "dimension": "building", "score": 23.7, "peerMedian": 54, "gap": -30.3, "confidence": 0.475 },
+          { "dimension": "shared_purpose", "score": null, "peerMedian": null, "gap": null, "confidence": null }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "NOR",
+        "country": "Norway",
+        "dimension": "anticipation",
+        "score": 97.5,
+        "confidence": 0.455,
+        "peerMedian": 76.1,
+        "peersScored": 10,
+        "gap": 21.4,
+        "peers": ["CHE", "USA", "DNK", "NLD", "ARE", "IRL", "SGP", "AUT", "BEL", "SWE"],
+        "peerScores": [
+          { "iso3": "CHE", "score": 94, "confidence": 0.455 },
+          { "iso3": "USA", "score": 70.7, "confidence": 0.455 },
+          { "iso3": "DNK", "score": 98.1, "confidence": 0.455 },
+          { "iso3": "NLD", "score": 76.2, "confidence": 0.455 },
+          { "iso3": "ARE", "score": 49.3, "confidence": 0.455 },
+          { "iso3": "IRL", "score": 76, "confidence": 0.455 },
+          { "iso3": "SGP", "score": 83, "confidence": 0.455 },
+          { "iso3": "AUT", "score": 74.6, "confidence": 0.455 },
+          { "iso3": "BEL", "score": 71, "confidence": 0.455 },
+          { "iso3": "SWE", "score": 87.1, "confidence": 0.455 }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "sci_articles_per_million",
+            "unit": "articles per million people",
+            "value": 2492.236,
+            "year": 2023,
+            "position": 95,
+            "peerPosition": 65.6,
+            "contribution": 14.7
+          },
+          {
+            "indicatorId": "statistical_performance",
+            "unit": "index 0-100",
+            "value": 94.143,
+            "year": 2024,
+            "position": 100,
+            "peerPosition": 89.9,
+            "contribution": 5
+          }
+        ],
+        "rowsCounted": 2,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Norway has 2,492 scientific articles per million people, which carries most of the lead. Its statistical performance reads 94.1 out of 100."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "NOR",
+        "country": "Norway",
+        "dimension": "building",
+        "score": 23.7,
+        "confidence": 0.475,
+        "peerMedian": 54,
+        "peersScored": 10,
+        "gap": -30.3,
+        "peers": ["CHE", "USA", "DNK", "NLD", "ARE", "IRL", "SGP", "AUT", "BEL", "SWE"],
+        "peerScores": [
+          { "iso3": "CHE", "score": 67.6, "confidence": 0.475 },
+          { "iso3": "USA", "score": 62.4, "confidence": 0.594 },
+          { "iso3": "DNK", "score": 42.9, "confidence": 0.475 },
+          { "iso3": "NLD", "score": 55.1, "confidence": 0.475 },
+          { "iso3": "ARE", "score": 22.5, "confidence": 0.462 },
+          { "iso3": "IRL", "score": 79.7, "confidence": 0.634 },
+          { "iso3": "SGP", "score": 79.2, "confidence": 0.634 },
+          { "iso3": "AUT", "score": 42.5, "confidence": 0.475 },
+          { "iso3": "BEL", "score": 52.8, "confidence": 0.634 },
+          { "iso3": "SWE", "score": 40.4, "confidence": 0.634 }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "value": 0.438,
+            "year": 2024,
+            "position": 14.8,
+            "peerPosition": 72.9,
+            "contribution": -19.4
+          },
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "value": 6.115,
+            "year": 2025,
+            "position": 14.4,
+            "peerPosition": 38.2,
+            "contribution": -7.9
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "value": 25.387,
+            "year": 2024,
+            "position": 41.9,
+            "peerPosition": 35.8,
+            "contribution": 2
+          }
+        ],
+        "rowsCounted": 3,
+        "countryArtefacts": [],
+        "dimensionArtefacts": ["A6", "A11"]
+      },
+      "why": "Economic complexity reads 0.44 and manufacturing is 6.1% of GDP, both well behind the peers. High technology, at 25.4% of manufactured exports, is slightly ahead."
+    },
+    {
+      "type": "gap",
+      "gap": {
+        "iso3": "NOR",
+        "country": "Norway",
+        "dimension": "adaptability",
+        "score": 58.6,
+        "confidence": 0.617,
+        "peerMedian": 72.3,
+        "peersScored": 10,
+        "gap": -13.7,
+        "peers": ["CHE", "USA", "DNK", "NLD", "ARE", "IRL", "SGP", "AUT", "BEL", "SWE"],
+        "peerScores": [
+          { "iso3": "CHE", "score": 55.2, "confidence": 0.617 },
+          { "iso3": "USA", "score": 72.4, "confidence": 0.617 },
+          { "iso3": "DNK", "score": 78.6, "confidence": 0.617 },
+          { "iso3": "NLD", "score": 81.6, "confidence": 0.617 },
+          { "iso3": "ARE", "score": 74, "confidence": 0.617 },
+          { "iso3": "IRL", "score": 59.9, "confidence": 0.617 },
+          { "iso3": "SGP", "score": 72.1, "confidence": 0.617 },
+          { "iso3": "AUT", "score": 75.4, "confidence": 0.617 },
+          { "iso3": "BEL", "score": 70.3, "confidence": 0.617 },
+          { "iso3": "SWE", "score": 68.5, "confidence": 0.617 }
+        ],
+        "drivers": [
+          {
+            "indicatorId": "export_diversification",
+            "unit": "index 0-1, lower = more diversified",
+            "value": 0.38,
+            "year": 2025,
+            "position": 58.7,
+            "peerPosition": 93.9,
+            "contribution": -8.8
+          },
+          {
+            "indicatorId": "new_export_products_rate",
+            "unit": "% of products not exported competitively at the start",
+            "value": 0.58,
+            "year": 2024,
+            "position": 6.5,
+            "peerPosition": 38.3,
+            "contribution": -7.9
+          },
+          {
+            "indicatorId": "unemployment_rate",
+            "unit": "% of labour force",
+            "value": 4.637,
+            "year": 2025,
+            "position": 80.5,
+            "peerPosition": 79.9,
+            "contribution": 0.1
+          },
+          {
+            "indicatorId": "long_term_unemployment_share",
+            "unit": "% of unemployed",
+            "value": 15.3,
+            "year": 2025,
+            "position": 88.7,
+            "peerPosition": 84.1,
+            "contribution": 1.2
+          }
+        ],
+        "rowsCounted": 4,
+        "countryArtefacts": [],
+        "dimensionArtefacts": []
+      },
+      "why": "Export diversification reads 0.38, where lower means more diversified. New export products reached 0.58% of those not exported competitively at the start. Both unemployment rows are close to the peers."
+    },
+    {
+      "type": "pair",
+      "pair": {
+        "dimension": "building",
+        "a": {
+          "iso3": "NOR",
+          "score": 23.7,
+          "confidence": 0.475,
+          "gdpPerCapita": 95173,
+          "incomeYear": 2025
+        },
+        "b": {
+          "iso3": "IRL",
+          "score": 79.7,
+          "confidence": 0.634,
+          "gdpPerCapita": 131338,
+          "incomeYear": 2025
+        },
+        "rows": [
+          {
+            "indicatorId": "manufacturing_value_added",
+            "unit": "% of GDP",
+            "a": { "value": 6.115, "year": 2025, "position": 14.4 },
+            "b": { "value": 33.925, "year": 2025, "position": 100 },
+            "ends": {
+              "zero": { "value": 1.43, "beyond": false },
+              "hundred": { "value": 33.92, "beyond": false }
+            }
+          },
+          {
+            "indicatorId": "economic_complexity",
+            "unit": "index",
+            "a": { "value": 0.438, "year": 2024, "position": 14.8 },
+            "b": { "value": 2.271, "year": 2024, "position": 76.8 },
+            "ends": {
+              "zero": { "value": 0, "beyond": true },
+              "hundred": { "value": 3.23, "beyond": true }
+            }
+          },
+          {
+            "indicatorId": "high_tech_exports_share",
+            "unit": "% of manufactured exports",
+            "a": { "value": 25.387, "year": 2024, "position": 41.9 },
+            "b": { "value": 53.518, "year": 2024, "position": 88.6 },
+            "ends": {
+              "zero": { "value": 0.12, "beyond": true },
+              "hundred": { "value": 60.4, "beyond": false }
+            }
+          }
+        ]
+      },
+      "why": "Norway earns $95,173 a person to Ireland's $131,338 and scores 23.7 to 79.7. Manufacturing is 6.1% of GDP against 33.9%, and economic complexity 0.44 against 2.27."
+    },
+    {
+      "type": "text",
+      "text": "Norway has four scored capabilities. It is ahead of its peers on one, behind on two and level on Learning."
+    }
+  ]
+}
